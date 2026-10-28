@@ -13,11 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as EcosystemeRouteImport } from './routes/ecosysteme'
 import { Route as FavorisRouteImport } from './routes/favoris'
 import { Route as FormationsRouteImport } from './routes/formations'
+import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as InvestisseurRouteImport } from './routes/investisseur'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProfilRouteImport } from './routes/profil'
@@ -47,6 +49,11 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnexionRoute = ConnexionRouteImport.update({
+  id: '/connexion',
+  path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -70,6 +77,11 @@ const FavorisRoute = FavorisRouteImport.update({
 const FormationsRoute = FormationsRouteImport.update({
   id: '/formations',
   path: '/formations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvestisseurRoute = InvestisseurRouteImport.update({
@@ -118,11 +130,13 @@ export interface FileRoutesByFullPath {
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
   '/admin': typeof AdminRoute
+  '/connexion': typeof ConnexionRoute
   '/dashboard': typeof DashboardRoute
   '/diagnostic': typeof DiagnosticRoute
   '/ecosysteme': typeof EcosystemeRoute
   '/favoris': typeof FavorisRoute
   '/formations': typeof FormationsRoute
+  '/inscription': typeof InscriptionRoute
   '/investisseur': typeof InvestisseurRoute
   '/notifications': typeof NotificationsRoute
   '/profil': typeof ProfilRoute
@@ -137,11 +151,13 @@ export interface FileRoutesByTo {
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
   '/admin': typeof AdminRoute
+  '/connexion': typeof ConnexionRoute
   '/dashboard': typeof DashboardRoute
   '/diagnostic': typeof DiagnosticRoute
   '/ecosysteme': typeof EcosystemeRoute
   '/favoris': typeof FavorisRoute
   '/formations': typeof FormationsRoute
+  '/inscription': typeof InscriptionRoute
   '/investisseur': typeof InvestisseurRoute
   '/notifications': typeof NotificationsRoute
   '/profil': typeof ProfilRoute
@@ -157,11 +173,13 @@ export interface FileRoutesById {
   '/a-propos': typeof AProposRoute
   '/actualites': typeof ActualitesRoute
   '/admin': typeof AdminRoute
+  '/connexion': typeof ConnexionRoute
   '/dashboard': typeof DashboardRoute
   '/diagnostic': typeof DiagnosticRoute
   '/ecosysteme': typeof EcosystemeRoute
   '/favoris': typeof FavorisRoute
   '/formations': typeof FormationsRoute
+  '/inscription': typeof InscriptionRoute
   '/investisseur': typeof InvestisseurRoute
   '/notifications': typeof NotificationsRoute
   '/profil': typeof ProfilRoute
@@ -178,11 +196,13 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/actualites'
     | '/admin'
+    | '/connexion'
     | '/dashboard'
     | '/diagnostic'
     | '/ecosysteme'
     | '/favoris'
     | '/formations'
+    | '/inscription'
     | '/investisseur'
     | '/notifications'
     | '/profil'
@@ -197,11 +217,13 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/actualites'
     | '/admin'
+    | '/connexion'
     | '/dashboard'
     | '/diagnostic'
     | '/ecosysteme'
     | '/favoris'
     | '/formations'
+    | '/inscription'
     | '/investisseur'
     | '/notifications'
     | '/profil'
@@ -216,11 +238,13 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/actualites'
     | '/admin'
+    | '/connexion'
     | '/dashboard'
     | '/diagnostic'
     | '/ecosysteme'
     | '/favoris'
     | '/formations'
+    | '/inscription'
     | '/investisseur'
     | '/notifications'
     | '/profil'
@@ -236,11 +260,13 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   ActualitesRoute: typeof ActualitesRoute
   AdminRoute: typeof AdminRoute
+  ConnexionRoute: typeof ConnexionRoute
   DashboardRoute: typeof DashboardRoute
   DiagnosticRoute: typeof DiagnosticRoute
   EcosystemeRoute: typeof EcosystemeRoute
   FavorisRoute: typeof FavorisRoute
   FormationsRoute: typeof FormationsRoute
+  InscriptionRoute: typeof InscriptionRoute
   InvestisseurRoute: typeof InvestisseurRoute
   NotificationsRoute: typeof NotificationsRoute
   ProfilRoute: typeof ProfilRoute
@@ -281,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connexion': {
+      id: '/connexion'
+      path: '/connexion'
+      fullPath: '/connexion'
+      preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -314,6 +347,13 @@ declare module '@tanstack/react-router' {
       path: '/formations'
       fullPath: '/formations'
       preLoaderRoute: typeof FormationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/investisseur': {
@@ -380,11 +420,13 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   ActualitesRoute: ActualitesRoute,
   AdminRoute: AdminRoute,
+  ConnexionRoute: ConnexionRoute,
   DashboardRoute: DashboardRoute,
   DiagnosticRoute: DiagnosticRoute,
   EcosystemeRoute: EcosystemeRoute,
   FavorisRoute: FavorisRoute,
   FormationsRoute: FormationsRoute,
+  InscriptionRoute: InscriptionRoute,
   InvestisseurRoute: InvestisseurRoute,
   NotificationsRoute: NotificationsRoute,
   ProfilRoute: ProfilRoute,

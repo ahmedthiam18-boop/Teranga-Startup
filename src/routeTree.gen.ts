@@ -10,33 +10,271 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ActualitesRouteImport } from './routes/actualites'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DiagnosticRouteImport } from './routes/diagnostic'
+import { Route as EcosystemeRouteImport } from './routes/ecosysteme'
+import { Route as FavorisRouteImport } from './routes/favoris'
+import { Route as FormationsRouteImport } from './routes/formations'
+import { Route as InscriptionRouteImport } from './routes/inscription'
+import { Route as InvestisseurRouteImport } from './routes/investisseur'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as RessourcesRouteImport } from './routes/ressources'
+import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
+import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
+import { Route as StartupsIndexRouteImport } from './routes/startups.index'
+import { Route as StartupsIdRouteImport } from './routes/startups.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualitesRoute = ActualitesRouteImport.update({
+  id: '/actualites',
+  path: '/actualites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnexionRoute = ConnexionRouteImport.update({
+  id: '/connexion',
+  path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticRoute = DiagnosticRouteImport.update({
+  id: '/diagnostic',
+  path: '/diagnostic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcosystemeRoute = EcosystemeRouteImport.update({
+  id: '/ecosysteme',
+  path: '/ecosysteme',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavorisRoute = FavorisRouteImport.update({
+  id: '/favoris',
+  path: '/favoris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationsRoute = FormationsRouteImport.update({
+  id: '/formations',
+  path: '/formations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestisseurRoute = InvestisseurRouteImport.update({
+  id: '/investisseur',
+  path: '/investisseur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RessourcesRoute = RessourcesRouteImport.update({
+  id: '/ressources',
+  path: '/ressources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
+  id: '/opportunites/',
+  path: '/opportunites/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitesIdRoute = OpportunitesIdRouteImport.update({
+  id: '/opportunites/$id',
+  path: '/opportunites/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartupsIndexRoute = StartupsIndexRouteImport.update({
+  id: '/startups/',
+  path: '/startups/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartupsIdRoute = StartupsIdRouteImport.update({
+  id: '/startups/$id',
+  path: '/startups/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/actualites': typeof ActualitesRoute
+  '/admin': typeof AdminRoute
+  '/connexion': typeof ConnexionRoute
+  '/dashboard': typeof DashboardRoute
+  '/diagnostic': typeof DiagnosticRoute
+  '/ecosysteme': typeof EcosystemeRoute
+  '/favoris': typeof FavorisRoute
+  '/formations': typeof FormationsRoute
+  '/inscription': typeof InscriptionRoute
+  '/investisseur': typeof InvestisseurRoute
+  '/notifications': typeof NotificationsRoute
+  '/profil': typeof ProfilRoute
+  '/ressources': typeof RessourcesRoute
+  '/opportunites/$id': typeof OpportunitesIdRoute
+  '/startups/$id': typeof StartupsIdRoute
+  '/opportunites/': typeof OpportunitesIndexRoute
+  '/startups/': typeof StartupsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/actualites': typeof ActualitesRoute
+  '/admin': typeof AdminRoute
+  '/connexion': typeof ConnexionRoute
+  '/dashboard': typeof DashboardRoute
+  '/diagnostic': typeof DiagnosticRoute
+  '/ecosysteme': typeof EcosystemeRoute
+  '/favoris': typeof FavorisRoute
+  '/formations': typeof FormationsRoute
+  '/inscription': typeof InscriptionRoute
+  '/investisseur': typeof InvestisseurRoute
+  '/notifications': typeof NotificationsRoute
+  '/profil': typeof ProfilRoute
+  '/ressources': typeof RessourcesRoute
+  '/opportunites/$id': typeof OpportunitesIdRoute
+  '/startups/$id': typeof StartupsIdRoute
+  '/opportunites': typeof OpportunitesIndexRoute
+  '/startups': typeof StartupsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/actualites': typeof ActualitesRoute
+  '/admin': typeof AdminRoute
+  '/connexion': typeof ConnexionRoute
+  '/dashboard': typeof DashboardRoute
+  '/diagnostic': typeof DiagnosticRoute
+  '/ecosysteme': typeof EcosystemeRoute
+  '/favoris': typeof FavorisRoute
+  '/formations': typeof FormationsRoute
+  '/inscription': typeof InscriptionRoute
+  '/investisseur': typeof InvestisseurRoute
+  '/notifications': typeof NotificationsRoute
+  '/profil': typeof ProfilRoute
+  '/ressources': typeof RessourcesRoute
+  '/opportunites/$id': typeof OpportunitesIdRoute
+  '/startups/$id': typeof StartupsIdRoute
+  '/opportunites/': typeof OpportunitesIndexRoute
+  '/startups/': typeof StartupsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/actualites'
+    | '/admin'
+    | '/connexion'
+    | '/dashboard'
+    | '/diagnostic'
+    | '/ecosysteme'
+    | '/favoris'
+    | '/formations'
+    | '/inscription'
+    | '/investisseur'
+    | '/notifications'
+    | '/profil'
+    | '/ressources'
+    | '/opportunites/$id'
+    | '/startups/$id'
+    | '/opportunites/'
+    | '/startups/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/actualites'
+    | '/admin'
+    | '/connexion'
+    | '/dashboard'
+    | '/diagnostic'
+    | '/ecosysteme'
+    | '/favoris'
+    | '/formations'
+    | '/inscription'
+    | '/investisseur'
+    | '/notifications'
+    | '/profil'
+    | '/ressources'
+    | '/opportunites/$id'
+    | '/startups/$id'
+    | '/opportunites'
+    | '/startups'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/actualites'
+    | '/admin'
+    | '/connexion'
+    | '/dashboard'
+    | '/diagnostic'
+    | '/ecosysteme'
+    | '/favoris'
+    | '/formations'
+    | '/inscription'
+    | '/investisseur'
+    | '/notifications'
+    | '/profil'
+    | '/ressources'
+    | '/opportunites/$id'
+    | '/startups/$id'
+    | '/opportunites/'
+    | '/startups/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ActualitesRoute: typeof ActualitesRoute
+  AdminRoute: typeof AdminRoute
+  ConnexionRoute: typeof ConnexionRoute
+  DashboardRoute: typeof DashboardRoute
+  DiagnosticRoute: typeof DiagnosticRoute
+  EcosystemeRoute: typeof EcosystemeRoute
+  FavorisRoute: typeof FavorisRoute
+  FormationsRoute: typeof FormationsRoute
+  InscriptionRoute: typeof InscriptionRoute
+  InvestisseurRoute: typeof InvestisseurRoute
+  NotificationsRoute: typeof NotificationsRoute
+  ProfilRoute: typeof ProfilRoute
+  RessourcesRoute: typeof RessourcesRoute
+  OpportunitesIdRoute: typeof OpportunitesIdRoute
+  StartupsIdRoute: typeof StartupsIdRoute
+  OpportunitesIndexRoute: typeof OpportunitesIndexRoute
+  StartupsIndexRoute: typeof StartupsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +286,155 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualites': {
+      id: '/actualites'
+      path: '/actualites'
+      fullPath: '/actualites'
+      preLoaderRoute: typeof ActualitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connexion': {
+      id: '/connexion'
+      path: '/connexion'
+      fullPath: '/connexion'
+      preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostic': {
+      id: '/diagnostic'
+      path: '/diagnostic'
+      fullPath: '/diagnostic'
+      preLoaderRoute: typeof DiagnosticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecosysteme': {
+      id: '/ecosysteme'
+      path: '/ecosysteme'
+      fullPath: '/ecosysteme'
+      preLoaderRoute: typeof EcosystemeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoris': {
+      id: '/favoris'
+      path: '/favoris'
+      fullPath: '/favoris'
+      preLoaderRoute: typeof FavorisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formations': {
+      id: '/formations'
+      path: '/formations'
+      fullPath: '/formations'
+      preLoaderRoute: typeof FormationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investisseur': {
+      id: '/investisseur'
+      path: '/investisseur'
+      fullPath: '/investisseur'
+      preLoaderRoute: typeof InvestisseurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources': {
+      id: '/ressources'
+      path: '/ressources'
+      fullPath: '/ressources'
+      preLoaderRoute: typeof RessourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunites/': {
+      id: '/opportunites/'
+      path: '/opportunites'
+      fullPath: '/opportunites/'
+      preLoaderRoute: typeof OpportunitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunites/$id': {
+      id: '/opportunites/$id'
+      path: '/opportunites/$id'
+      fullPath: '/opportunites/$id'
+      preLoaderRoute: typeof OpportunitesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/startups/': {
+      id: '/startups/'
+      path: '/startups'
+      fullPath: '/startups/'
+      preLoaderRoute: typeof StartupsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/startups/$id': {
+      id: '/startups/$id'
+      path: '/startups/$id'
+      fullPath: '/startups/$id'
+      preLoaderRoute: typeof StartupsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ActualitesRoute: ActualitesRoute,
+  AdminRoute: AdminRoute,
+  ConnexionRoute: ConnexionRoute,
+  DashboardRoute: DashboardRoute,
+  DiagnosticRoute: DiagnosticRoute,
+  EcosystemeRoute: EcosystemeRoute,
+  FavorisRoute: FavorisRoute,
+  FormationsRoute: FormationsRoute,
+  InscriptionRoute: InscriptionRoute,
+  InvestisseurRoute: InvestisseurRoute,
+  NotificationsRoute: NotificationsRoute,
+  ProfilRoute: ProfilRoute,
+  RessourcesRoute: RessourcesRoute,
+  OpportunitesIdRoute: OpportunitesIdRoute,
+  StartupsIdRoute: StartupsIdRoute,
+  OpportunitesIndexRoute: OpportunitesIndexRoute,
+  StartupsIndexRoute: StartupsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

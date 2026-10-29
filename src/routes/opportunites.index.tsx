@@ -7,10 +7,10 @@ import { OpportunityCard } from "@/components/teranga/OpportunityCard";
 import { EmptyState } from "@/components/teranga/EmptyState";
 import { opportunities, type OpportunityType } from "@/lib/demo-data";
 
-const TYPES: (OpportunityType | "Tous")[] = ["Tous", "Financement", "Appel à projets", "Incubation", "Concours", "Formation"];
+const TYPES: (OpportunityType | "Tous")[] = ["Tous", "Financement", "Appel à projets", "Accompagnement", "Incubation", "Concours", "Formation"];
 
 export const Route = createFileRoute("/opportunites/")({
-  validateSearch: (s: Record<string, unknown>): { q?: string } => ({ q: typeof s.q === "string" ? s.q : undefined }),
+  validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
   head: () => ({
     meta: [
       { title: "Opportunités — TERANGA STARTUP" },

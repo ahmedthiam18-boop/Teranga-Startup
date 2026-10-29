@@ -1,7 +1,7 @@
 // DONNÉES DE DÉMONSTRATION — fictives, à remplacer par la base de données.
 // Ne jamais présenter ces éléments comme de vraies opportunités.
 
-export type OpportunityType = "Financement" | "Appel à projets" | "Formation" | "Concours" | "Incubation";
+export type OpportunityType = "Financement" | "Appel à projets" | "Formation" | "Concours" | "Incubation" | "Accompagnement";
 
 export interface Opportunity {
   id: string;
@@ -86,6 +86,53 @@ export const opportunities: Opportunity[] = [
     eligibility: ["Impact social mesurable", "Porteur de 18 à 35 ans"],
     isDemo: true,
   },
+];
+
+opportunities.push(
+  {
+    id: "demo-accompagnement-export",
+    title: "Programme d'accompagnement à l'export (exemple)",
+    organization: "Structure fictive — Démo",
+    type: "Accompagnement",
+    sector: "Commerce",
+    region: "Dakar",
+    deadline: "2026-11-10",
+    matchScore: 63,
+    summary: "Exemple de programme de 3 mois pour préparer une PME à vendre dans la sous-région.",
+    eligibility: ["PME en activité depuis 1 an minimum", "Produit prêt à l'export"],
+    isDemo: true,
+  },
+  {
+    id: "demo-formation-gestion",
+    title: "Formation gestion financière (exemple)",
+    organization: "Centre fictif — Démo",
+    type: "Formation",
+    sector: "Multisectoriel",
+    region: "En ligne",
+    deadline: "2026-09-30",
+    matchScore: 55,
+    summary: "Exemple de formation courte pour tenir sa comptabilité et piloter sa trésorerie.",
+    eligibility: ["Porteur de projet ou dirigeant de TPE"],
+    isDemo: true,
+  },
+);
+
+export type OpportunityStatus = "Ouvert" | "Clôture proche" | "Clôturé";
+export function getStatus(deadline: string, now: Date = new Date()): OpportunityStatus {
+  const days = (new Date(deadline).getTime() - now.getTime()) / 86400000;
+  if (days < 0) return "Clôturé";
+  if (days <= 21) return "Clôture proche";
+  return "Ouvert";
+}
+
+export interface Structure { id: string; name: string; kind: "Incubateur" | "Accélérateur" | "Structure publique" | "Investisseur" | "Réseau de mentors"; city: string; services: string[]; isDemo: true }
+export const structures: Structure[] = [
+  { id: "s1", name: "Incubateur Baobab (exemple)", kind: "Incubateur", city: "Dakar", services: ["Mentorat", "Espace de travail"], isDemo: true },
+  { id: "s2", name: "Accélérateur Sahel Up (exemple)", kind: "Accélérateur", city: "Thiès", services: ["Programme 4 mois", "Mise en relation investisseurs"], isDemo: true },
+  { id: "s3", name: "Agence régionale fictive (exemple)", kind: "Structure publique", city: "Saint-Louis", services: ["Formalisation", "Orientation"], isDemo: true },
+  { id: "s4", name: "Fonds Teranga Seed (exemple)", kind: "Investisseur", city: "Dakar", services: ["Ticket 5–50 M FCFA", "Amorçage"], isDemo: true },
+  { id: "s5", name: "Réseau Mentors Casamance (exemple)", kind: "Réseau de mentors", city: "Ziguinchor", services: ["Mentorat bénévole", "Ateliers"], isDemo: true },
+  { id: "s6", name: "Incubateur Agri Kaolack (exemple)", kind: "Incubateur", city: "Kaolack", services: ["AgriTech", "Accès aux coopératives"], isDemo: true },
 ];
 
 export const startups: Startup[] = [

@@ -3,7 +3,8 @@ import { ArrowLeft, CalendarDays, CheckCircle2, MapPin, Wallet } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { DemoDataBadge } from "@/components/teranga/DemoDataBadge";
 import { MatchScore } from "@/components/teranga/MatchScore";
-import { getOpportunity } from "@/lib/demo-data";
+import { StatusBadge } from "@/components/teranga/StatusBadge";
+import { getOpportunity, getStatus } from "@/lib/demo-data";
 
 export const Route = createFileRoute("/opportunites/$id")({
   loader: ({ params }) => {
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/opportunites/$id")({
     ],
   }),
   component: OpportunityDetail,
+  errorComponent: () => <p className="container-page py-12">Impossible de charger cette opportunité.</p>,
+  notFoundComponent: () => <div className="container-page py-16 text-center"><h1 className="text-2xl font-semibold">Opportunité introuvable</h1><Link to="/opportunites" className="mt-4 inline-block text-primary underline">Voir toutes les opportunités</Link></div>,
 });
 
 function OpportunityDetail() {
@@ -35,6 +38,7 @@ function OpportunityDetail() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-primary">{o.type}</span>
             <DemoDataBadge />
+            <StatusBadge status={getStatus(o.deadline)} />
           </div>
           <h1 className="mt-4 text-3xl font-semibold text-primary-deep md:text-4xl">{o.title}</h1>
           <p className="mt-2 text-muted-foreground">{o.organization}</p>
@@ -56,6 +60,7 @@ function OpportunityDetail() {
               {o.amount && <p className="flex items-center gap-2"><Wallet className="h-4 w-4 text-primary" />{o.amount}</p>}
             </div>
             <Button className="mt-6 w-full" disabled>Candidater (bientôt disponible)</Button>
+            <Button asChild variant="outline" className="mt-2 w-full"><Link to="/inscription">Créer mon profil pour être alerté</Link></Button>
           </div>
         </aside>
       </div>

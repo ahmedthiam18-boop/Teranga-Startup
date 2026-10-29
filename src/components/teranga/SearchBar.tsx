@@ -9,7 +9,7 @@ const SUGGESTIONS = ["Financement", "Appel à projets", "Formation", "Investisse
 export function SearchBar({ defaultValue = "", className, showSuggestions = true }: { defaultValue?: string; className?: string; showSuggestions?: boolean }) {
   const [q, setQ] = useState(defaultValue);
   const navigate = useNavigate();
-  const go = (value: string) => navigate({ to: "/opportunites", search: { q: value || undefined } });
+  const go = (value: string) => navigate({ to: "/opportunites", search: value ? { q: value } : {} });
 
   return (
     <div className={className}>

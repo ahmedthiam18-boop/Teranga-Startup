@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, MapPin, ArrowUpRight } from "lucide-react";
-import type { Opportunity } from "@/lib/demo-data";
+import { getStatus, type Opportunity } from "@/lib/demo-data";
+import { StatusBadge } from "./StatusBadge";
 import { DemoDataBadge } from "./DemoDataBadge";
 import { MatchScore } from "./MatchScore";
 
@@ -10,6 +11,7 @@ const typeStyle: Record<string, string> = {
   Formation: "bg-accent text-accent-foreground",
   Concours: "bg-sunset-soft text-sunset",
   Incubation: "bg-secondary text-primary-deep",
+  Accompagnement: "bg-gold-soft text-gold-foreground",
 };
 
 export function OpportunityCard({ opportunity: o }: { opportunity: Opportunity }) {
@@ -22,6 +24,8 @@ export function OpportunityCard({ opportunity: o }: { opportunity: Opportunity }
       </div>
       <h3 className="mt-4 text-lg font-semibold leading-snug">{o.title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{o.organization}</p>
+      <div className="mt-3"><StatusBadge status={getStatus(o.deadline)} /></div>
+      <p className="mt-2 text-xs text-muted-foreground">Condition clé : {o.eligibility[0]}</p>
       <p className="mt-3 line-clamp-2 text-sm text-foreground/80">{o.summary}</p>
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{o.region}</span>

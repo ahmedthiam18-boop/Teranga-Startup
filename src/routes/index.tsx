@@ -96,6 +96,16 @@ function Index() {
         </div>
       </section>
 
+      {/* CATEGORIES */}
+      <section className="container-page pt-16">
+        <p className="text-sm font-semibold uppercase tracking-widest text-sunset">Catégories</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {["Financement", "Appel à projets", "Accompagnement", "Formation", "Concours"].map((c) => (
+            <Link key={c} to="/opportunites" search={{ q: c }} className="rounded-full border bg-card px-5 py-2.5 text-sm font-semibold shadow-soft transition hover:border-primary hover:text-primary">{c}</Link>
+          ))}
+        </div>
+      </section>
+
       {/* PILLARS */}
       <section className="container-page py-20 md:py-28">
         <SectionTitle eyebrow="Une plateforme, quatre missions" title="Tout ce dont un entrepreneur sénégalais a besoin, au même endroit." />

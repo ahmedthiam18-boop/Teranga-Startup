@@ -19,6 +19,8 @@ export const Route = createFileRoute("/startups/$id")({
     ],
   }),
   component: StartupDetail,
+  errorComponent: () => <p className="container-page py-12">Impossible de charger cette startup.</p>,
+  notFoundComponent: () => <div className="container-page py-16 text-center"><h1 className="text-2xl font-semibold">Startup introuvable</h1><Link to="/startups" className="mt-4 inline-block text-primary underline">Retour à l'annuaire</Link></div>,
 });
 
 function StartupDetail() {

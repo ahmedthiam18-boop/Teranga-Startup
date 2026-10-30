@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, ComingSoon } from "@/components/teranga/PageHeader";
 
-export const Route = createFileRoute("/favoris")({
+export const Route = createFileRoute("/_authenticated/favoris")({
   head: () => ({
     meta: [
       { title: "Favoris — TERANGA STARTUP" },

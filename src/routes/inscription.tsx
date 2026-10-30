@@ -1,33 +1,78 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Rocket, Landmark } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { MailCheck } from "lucide-react";
 import { PageHeader } from "@/components/teranga/PageHeader";
-import { EntrepreneurForm, InvestorForm } from "@/components/teranga/ProfileForms";
+import { Button } from "@/components/ui/button";
+import { AuthCard, Field, FormError, inputCls } from "@/components/teranga/AuthUi";
+import { supabase } from "@/integrations/supabase/client";
+import { authErrorFr, ROLES, signUpSchema, type SignUpInput } from "@/lib/profiles";
+import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/inscription")({
   head: () => ({
     meta: [
-      { title: "Créer mon profil — TERANGA STARTUP" },
-      { name: "description", content: "Créez votre profil entrepreneur, startup ou investisseur sur TERANGA STARTUP." },
-      { property: "og:title", content: "Créer mon profil — TERANGA STARTUP" },
-      { property: "og:description", content: "Profil entrepreneur, startup ou investisseur." },
+      { title: "Créer un compte — TERANGA STARTUP" },
+      { name: "description", content: "Créez votre compte entrepreneur, startup, investisseur ou partenaire sur TERANGA STARTUP." },
+      { property: "og:title", content: "Créer un compte — TERANGA STARTUP" },
+      { property: "og:description", content: "Rejoignez l'écosystème entrepreneurial sénégalais." },
     ],
   }),
   component: InscriptionPage,
 });
 
 function InscriptionPage() {
-  const [kind, setKind] = useState<"entrepreneur" | "investor">("entrepreneur");
-  const tab = (k: typeof kind) => `flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${kind === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"}`;
+  const navigate = useNavigate();
+  const { session } = useAuth();
+  const [err, setErr] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<SignUpInput>({ resolver: zodResolver(signUpSchema), defaultValues: { role: "entrepreneur", phone: "" } });
+
+  useEffect(() => { if (session) navigate({ to: "/dashboard", replace: true }); }, [session, navigate]);
+
+  const onSubmit = handleSubmit(async (d) => {
+    setErr(null);
+    const { data, error } = await supabase.auth.signUp({
+      email: d.email,
+      password: d.password,
+      options: { emailRedirectTo: `${window.location.origin}/dashboard`, data: { full_name: d.fullName, phone: d.phone, role: d.role } },
+    });
+    if (error) return setErr(authErrorFr(error.message));
+    if (data.user && data.user.identities?.length === 0) return setErr("Un compte existe déjà avec cet email.");
+    if (!data.session) setSentTo(d.email);
+  });
+
   return (
     <>
-      <PageHeader eyebrow="Profil" title="Créer mon profil" description="Version de démonstration : votre profil est gardé sur cet appareil. Les comptes en ligne arrivent à la prochaine étape." />
-      <section className="container-page max-w-4xl py-12">
-        <div className="mb-6 flex gap-1 rounded-full border bg-card p-1" role="tablist">
-          <button role="tab" aria-selected={kind === "entrepreneur"} className={tab("entrepreneur")} onClick={() => setKind("entrepreneur")}><Rocket className="h-4 w-4" />Entrepreneur / Startup</button>
-          <button role="tab" aria-selected={kind === "investor"} className={tab("investor")} onClick={() => setKind("investor")}><Landmark className="h-4 w-4" />Investisseur</button>
-        </div>
-        {kind === "entrepreneur" ? <EntrepreneurForm /> : <InvestorForm />}
+      <PageHeader eyebrow="Compte" title="Créer un compte" description="Informer. Former. Orienter. Connecter." />
+      <section className="container-page py-12">
+        <AuthCard>
+          {sentTo ? (
+            <div className="text-center" role="status">
+              <MailCheck className="mx-auto h-12 w-12 text-primary" />
+              <h2 className="mt-4 text-2xl font-semibold">Vérifiez votre email</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Un lien de confirmation a été envoyé à <strong>{sentTo}</strong>. Cliquez dessus pour activer votre compte, puis connectez-vous.</p>
+              <Button asChild className="mt-6"><Link to="/connexion">Aller à la connexion</Link></Button>
+            </div>
+          ) : (
+            <form noValidate onSubmit={onSubmit} className="grid gap-4">
+              <FormError message={err} />
+              <Field label="Je suis" error={errors.role?.message}>
+                <select className={inputCls} {...register("role")}>{ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}</select>
+              </Field>
+              <Field label="Nom complet" error={errors.fullName?.message}><input autoComplete="name" className={inputCls} {...register("fullName")} /></Field>
+              <Field label="Email" error={errors.email?.message}><input type="email" autoComplete="email" className={inputCls} {...register("email")} /></Field>
+              <Field label="Téléphone (facultatif)" error={errors.phone?.message}><input autoComplete="tel" placeholder="+221 77 123 45 67" className={inputCls} {...register("phone")} /></Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Mot de passe" hint="8 caractères minimum" error={errors.password?.message}><input type="password" autoComplete="new-password" className={inputCls} {...register("password")} /></Field>
+                <Field label="Confirmer" error={errors.confirm?.message}><input type="password" autoComplete="new-password" className={inputCls} {...register("confirm")} /></Field>
+              </div>
+              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>{isSubmitting ? "Création…" : "Créer mon compte"}</Button>
+              <p className="text-center text-sm text-muted-foreground">Déjà inscrit ? <Link to="/connexion" className="font-semibold text-primary hover:underline">Se connecter</Link></p>
+            </form>
+          )}
+        </AuthCard>
       </section>
     </>
   );

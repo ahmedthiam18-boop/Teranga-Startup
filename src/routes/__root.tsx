@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/teranga/Header";
 import { Footer } from "@/components/teranga/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -94,12 +95,14 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <Header />
-      <main className="min-h-[70vh]">
-        <Outlet />
-      </main>
-      <Footer />
-      <Toaster />
+      <AuthProvider>
+        <Header />
+        <main className="min-h-[70vh]">
+          <Outlet />
+        </main>
+        <Footer />
+        <Toaster />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

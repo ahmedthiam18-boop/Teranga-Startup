@@ -1,9 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/teranga/PageHeader";
-import { Button } from "@/components/ui/button";
 import { StartupCard } from "@/components/teranga/StartupCard";
-import { loadProfile, type InvestorProfile } from "@/lib/profiles";
+import { DemoDataBadge } from "@/components/teranga/DemoDataBadge";
+import { useProfile } from "@/lib/auth";
 import { startups } from "@/lib/demo-data";
 
 export const Route = createFileRoute("/_authenticated/investisseur")({
@@ -19,25 +18,14 @@ export const Route = createFileRoute("/_authenticated/investisseur")({
 });
 
 function InvestisseurPage() {
-  const [profile, setProfile] = useState<InvestorProfile | null | undefined>(undefined);
-  useEffect(() => setProfile(loadProfile<InvestorProfile>("investor")), []);
+  const { data: profile } = useProfile();
   return (
     <>
-      <PageHeader eyebrow="Espace investisseur" title={profile ? `Deal flow — ${profile.organization}` : "Découvrez des startups"}
-        description="Startups de démonstration, fictives : elles illustrent le futur deal flow." />
+      <PageHeader eyebrow="Espace investisseur" title={profile ? `Bienvenue ${profile.full_name.split(" ")[0]}` : "Découvrez des startups"}
+        description="Le deal flow réel sera alimenté par les startups inscrites et vérifiées." />
       <section className="container-page py-12">
-        {profile ? (
-          <div className="mb-8 grid gap-4 sm:grid-cols-3">
-            {[["Ticket", profile.ticket], ["Secteurs", profile.sectors], ["Région", profile.region]].map(([l, v]) => (
-              <div key={l} className="rounded-3xl border bg-card p-6 shadow-soft"><p className="text-xs uppercase tracking-wider text-muted-foreground">{l}</p><p className="mt-2 font-semibold">{v}</p></div>
-            ))}
-          </div>
-        ) : profile === null ? (
-          <div className="mb-8 rounded-3xl border bg-gold-soft p-6">
-            <p className="font-semibold text-gold-foreground">Créez votre profil investisseur pour personnaliser cet espace.</p>
-            <Button asChild className="mt-3"><Link to="/inscription">Créer mon profil investisseur</Link></Button>
-          </div>
-        ) : null}
+        <div className="mb-5 flex flex-wrap items-center gap-3"><h2 className="text-2xl font-semibold text-primary-deep">Startups d'exemple</h2><DemoDataBadge /></div>
+        <p className="mb-6 text-sm text-muted-foreground">Démo : startups fictives, à but d'illustration uniquement.</p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{startups.map((s) => <StartupCard key={s.id} startup={s} />)}</div>
       </section>
     </>

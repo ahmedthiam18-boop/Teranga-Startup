@@ -6,7 +6,7 @@ import { StartupCard } from "@/components/teranga/StartupCard";
 import { loadProfile, type InvestorProfile } from "@/lib/profiles";
 import { startups } from "@/lib/demo-data";
 
-export const Route = createFileRoute("/investisseur")({
+export const Route = createFileRoute("/_authenticated/investisseur")({
   head: () => ({
     meta: [
       { title: "Espace investisseur — TERANGA STARTUP" },

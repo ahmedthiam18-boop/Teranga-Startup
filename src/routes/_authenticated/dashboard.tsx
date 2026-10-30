@@ -7,7 +7,7 @@ import { OpportunityCard } from "@/components/teranga/OpportunityCard";
 import { loadProfile, type EntrepreneurProfile } from "@/lib/profiles";
 import { opportunities, getStatus } from "@/lib/demo-data";
 
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
       { title: "Tableau de bord — TERANGA STARTUP" },

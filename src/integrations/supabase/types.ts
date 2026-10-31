@@ -14,6 +14,332 @@ export type Database = {
   }
   public: {
     Tables: {
+      growth_approvals: {
+        Row: {
+          actor_id: string
+          comment: string
+          created_at: string
+          decision: string
+          id: string
+          revision: number
+          task_id: string
+        }
+        Insert: {
+          actor_id: string
+          comment?: string
+          created_at?: string
+          decision: string
+          id?: string
+          revision: number
+          task_id: string
+        }
+        Update: {
+          actor_id?: string
+          comment?: string
+          created_at?: string
+          decision?: string
+          id?: string
+          revision?: number
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_approvals_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          after_data: Json | null
+          before_data: Json | null
+          created_at: string
+          entity_id: string
+          entity_type: string
+          id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          created_at?: string
+          entity_id: string
+          entity_type: string
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          after_data?: Json | null
+          before_data?: Json | null
+          created_at?: string
+          entity_id?: string
+          entity_type?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      growth_calendar_items: {
+        Row: {
+          author_id: string
+          created_at: string
+          id: string
+          planned_at: string
+          status: string
+          task_id: string
+        }
+        Insert: {
+          author_id?: string
+          created_at?: string
+          id?: string
+          planned_at: string
+          status?: string
+          task_id: string
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          id?: string
+          planned_at?: string
+          status?: string
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_calendar_items_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: true
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_campaigns: {
+        Row: {
+          budget_fcfa: number
+          campaign_type: string
+          created_at: string
+          id: string
+          task_id: string
+        }
+        Insert: {
+          budget_fcfa?: number
+          campaign_type?: string
+          created_at?: string
+          id?: string
+          task_id: string
+        }
+        Update: {
+          budget_fcfa?: number
+          campaign_type?: string
+          created_at?: string
+          id?: string
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_campaigns_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: true
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_content: {
+        Row: {
+          cta: string
+          hashtags: string
+          id: string
+          task_id: string
+          updated_at: string
+          visual_brief: string
+        }
+        Insert: {
+          cta?: string
+          hashtags?: string
+          id?: string
+          task_id: string
+          updated_at?: string
+          visual_brief?: string
+        }
+        Update: {
+          cta?: string
+          hashtags?: string
+          id?: string
+          task_id?: string
+          updated_at?: string
+          visual_brief?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_content_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: true
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_integrations: {
+        Row: {
+          id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      growth_metrics: {
+        Row: {
+          author_id: string
+          channel: string
+          classification: string
+          created_at: string
+          id: string
+          measured_at: string
+          name: string
+          source: string
+          value: number
+        }
+        Insert: {
+          author_id?: string
+          channel?: string
+          classification: string
+          created_at?: string
+          id?: string
+          measured_at?: string
+          name: string
+          source: string
+          value: number
+        }
+        Update: {
+          author_id?: string
+          channel?: string
+          classification?: string
+          created_at?: string
+          id?: string
+          measured_at?: string
+          name?: string
+          source?: string
+          value?: number
+        }
+        Relationships: []
+      }
+      growth_settings: {
+        Row: {
+          ai_pause_reason: string | null
+          audiences: string
+          brand_name: string
+          budget_fcfa: number
+          id: string
+          networks: string[]
+          objectives: string
+          tone: string
+          updated_at: string
+          updated_by: string | null
+          validation_mode: string
+        }
+        Insert: {
+          ai_pause_reason?: string | null
+          audiences?: string
+          brand_name?: string
+          budget_fcfa?: number
+          id?: string
+          networks?: string[]
+          objectives?: string
+          tone?: string
+          updated_at?: string
+          updated_by?: string | null
+          validation_mode?: string
+        }
+        Update: {
+          ai_pause_reason?: string | null
+          audiences?: string
+          brand_name?: string
+          budget_fcfa?: number
+          id?: string
+          networks?: string[]
+          objectives?: string
+          tone?: string
+          updated_at?: string
+          updated_by?: string | null
+          validation_mode?: string
+        }
+        Relationships: []
+      }
+      growth_tasks: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          audience: string
+          author_id: string
+          body: string
+          channel: string
+          created_at: string
+          executed_at: string | null
+          id: string
+          objective: string
+          revision: number
+          status: string
+          task_type: string
+          title: string
+          tone: string
+          updated_at: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          audience?: string
+          author_id?: string
+          body?: string
+          channel?: string
+          created_at?: string
+          executed_at?: string | null
+          id?: string
+          objective?: string
+          revision?: number
+          status?: string
+          task_type: string
+          title: string
+          tone?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          audience?: string
+          author_id?: string
+          body?: string
+          channel?: string
+          created_at?: string
+          executed_at?: string | null
+          id?: string
+          objective?: string
+          revision?: number
+          status?: string
+          task_type?: string
+          title?: string
+          tone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -67,6 +393,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      growth_decide: {
+        Args: { p_comment?: string; p_decision: string; p_task_id: string }
+        Returns: undefined
+      }
+      growth_platform_counts: { Args: never; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

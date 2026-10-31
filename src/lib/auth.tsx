@@ -31,7 +31,8 @@ export function useProfile() {
     queryKey: ["profile", uid],
     enabled: !!uid,
     queryFn: async (): Promise<Profile | null> => {
-      const { data, error } = await supabase.from("profiles").select("*").eq("id", uid!).maybeSingle();
+      if (!uid) return null;
+      const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -45,7 +46,9 @@ export function useIsAdmin() {
     queryKey: ["profile", "admin", uid],
     enabled: !!uid,
     queryFn: async () => {
-      const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid!).eq("role", "admin").maybeSingle();
+      if (!uid) return false;
+      const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", uid).eq("role", "admin").maybeSingle();
+      if (error) throw error;
       return !!data;
     },
   });

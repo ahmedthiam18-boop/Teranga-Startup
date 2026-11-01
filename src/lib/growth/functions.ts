@@ -30,6 +30,7 @@ const actionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('metric'), name: z.string().trim().min(2).max(200), value: z.number().nonnegative(), classification: z.enum(['real', 'estimate', 'goal']), source: z.string().trim().min(2).max(500), channel: z.string().min(2).max(100), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }),
   z.object({ action: z.literal('settings'), tone: z.string().min(2).max(500), audiences: z.string().min(2).max(2000), objectives: z.string().min(2).max(4000) }),
 ]);
+export type GrowthAction = z.infer<typeof actionSchema>;
 export const growthAction = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => actionSchema.parse(input)).handler(async ({ data, context }) => {
   const { data: admin, error } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
   if (error || !admin) throw new Error('Accès réservé aux administrateurs.');

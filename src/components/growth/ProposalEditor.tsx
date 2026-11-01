@@ -10,7 +10,7 @@ import { generateGrowth } from '@/lib/growth/ai.functions';
 import type { z } from 'zod';
 
 export function ProposalEditor({ task, initialType = 'Contenu', aiAvailable, aiReason, onSave, onCancel }: {
-  task?: GrowthTask; initialType?: typeof taskTypes[number]; aiAvailable: boolean; aiReason?: string;
+  task?: GrowthTask | undefined; initialType?: typeof taskTypes[number]; aiAvailable: boolean; aiReason?: string | undefined;
   onSave: (proposal: z.infer<typeof proposalSchema>, id?: string) => Promise<void>; onCancel: () => void;
 }) {
   const [form, setForm] = useState({ title: task?.title ?? '', task_type: task?.task_type ?? initialType, objective: task?.objective ?? '', audience: task?.audience ?? audiences[0], channel: task?.channel ?? channels[0], tone: task?.tone ?? 'Professionnel, humain et accessible', body: task?.body ?? '' });

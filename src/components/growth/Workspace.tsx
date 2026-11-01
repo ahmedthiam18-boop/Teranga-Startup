@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { getGrowth, growthAction } from '@/lib/growth/functions';
+import { getGrowth, growthAction, type GrowthAction } from '@/lib/growth/functions';
 import { useIsAdmin } from '@/lib/auth';
 import { channels, statuses, type GrowthTask, type taskTypes } from '@/lib/growth/schema';
 import { ProposalEditor } from './ProposalEditor';
@@ -43,7 +43,7 @@ export function GrowthWorkspace() {
   const [comment, setComment] = useState('');
   const [scheduleTask, setScheduleTask] = useState('');
   const [scheduleDate, setScheduleDate] = useState('');
-  async function mutate(data: Parameters<typeof action>[0]['data']) {
+  async function mutate(data: GrowthAction) {
     setBusy(true);
     try { await action({ data }); await qc.invalidateQueries({ queryKey: ['growth'] }); toast.success('Modification enregistrée.'); }
     catch (err) { toast.error(err instanceof Error ? err.message : 'Action impossible.'); throw err; }
@@ -88,7 +88,7 @@ function PlatformCounts({ counts }: { counts: Data['counts'] }) {
   const values = counts && typeof counts === 'object' && !Array.isArray(counts) ? counts : null;
   return <div className="flex flex-wrap gap-6 border-y py-4 text-sm"><span className="flex items-center gap-2"><Users className="size-4 text-primary" />Inscriptions réelles : {typeof values?.['registrations'] === 'number' ? values['registrations'] : 'Non disponible'}</span><span>Profils complets : {typeof values?.['complete_profiles'] === 'number' ? values['complete_profiles'] : 'Non disponible'}</span></div>;
 }
-type Mutate = (data: Parameters<ReturnType<typeof useServerFn<typeof growthAction>>>[0]['data']) => Promise<void>;
+type Mutate = (data: GrowthAction) => Promise<void>;
 function Analytics({ data, busy, mutate }: { data: Data; busy: boolean; mutate: Mutate }) {
   return <><PlatformCounts counts={data.counts} /><p className="text-sm text-muted-foreground">Aucune mesure sociale automatique disponible. Les valeurs saisies conservent leur source et leur classification.</p><form className="grid gap-4 border-b pb-6 sm:grid-cols-2" onSubmit={async e => { e.preventDefault(); const f = new FormData(e.currentTarget); const form = e.currentTarget; const classification = f.get('classification'); if (classification !== 'real' && classification !== 'estimate' && classification !== 'goal') return; try { await mutate({ action: 'metric', name: String(f.get('name')), value: Number(f.get('value')), source: String(f.get('source')), channel: String(f.get('channel')), date: String(f.get('date')), classification }); form.reset(); } catch { /* visible toast */ } }}>
     <label className="space-y-2 text-sm font-medium">Indicateur<Input name="name" required minLength={2} maxLength={200} /></label><label className="space-y-2 text-sm font-medium">Valeur<Input name="value" type="number" step="any" min={0} required /></label><label className="space-y-2 text-sm font-medium">Classification<select name="classification" className="h-10 w-full rounded-md border bg-background px-3"><option value="real">Donnée réelle</option><option value="estimate">Estimation déclarée</option><option value="goal">Objectif</option></select></label><label className="space-y-2 text-sm font-medium">Source<Input name="source" required minLength={2} maxLength={500} /></label><label className="space-y-2 text-sm font-medium">Canal<Input name="channel" required minLength={2} maxLength={100} defaultValue="Plateforme" /></label><label className="space-y-2 text-sm font-medium">Date de mesure<Input name="date" type="date" required /></label><Button type="submit" disabled={busy}><Plus />Enregistrer la mesure</Button></form>

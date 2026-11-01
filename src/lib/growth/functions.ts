@@ -17,9 +17,9 @@ export const getGrowth = createServerFn({ method: 'POST' }).middleware([requireS
     db.from('growth_integrations').select('*'),
     db.rpc('growth_platform_counts'),
   ]);
-  const failed = results.find(r => r.error);
+  const failed = results.find((r: { error: { message: string } | null }) => r.error);
   if (failed?.error) throw new Error(failed.error.message);
-  return { tasks: results[0].data ?? [], calendar: results[1].data ?? [], approvals: results[2].data ?? [], audit: results[3].data ?? [], metrics: results[4].data ?? [], settings: results[5].data, integrations: results[6].data ?? [], counts: results[7].data };
+  return { tasks: results[0].data ?? [], calendar: results[1].data ?? [], approvals: results[2].data ?? [], audit: results[3].data ?? [], metrics: results[4].data ?? [], settings: results[5].data, integrations: results[6].data ?? [], counts: results[7].data, aiConfigured: Boolean(process.env['LOVABLE_API_KEY']) };
 });
 
 const actionSchema = z.discriminatedUnion('action', [
@@ -30,6 +30,7 @@ const actionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('metric'), name: z.string().trim().min(2).max(200), value: z.number().nonnegative(), classification: z.enum(['real', 'estimate', 'goal']), source: z.string().trim().min(2).max(500), channel: z.string().min(2).max(100), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }),
   z.object({ action: z.literal('settings'), tone: z.string().min(2).max(500), audiences: z.string().min(2).max(2000), objectives: z.string().min(2).max(4000) }),
 ]);
+export type GrowthAction = z.infer<typeof actionSchema>;
 export const growthAction = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => actionSchema.parse(input)).handler(async ({ data, context }) => {
   const { data: admin, error } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
   if (error || !admin) throw new Error('Accès réservé aux administrateurs.');

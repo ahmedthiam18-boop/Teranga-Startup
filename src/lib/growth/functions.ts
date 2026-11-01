@@ -17,9 +17,9 @@ export const getGrowth = createServerFn({ method: 'POST' }).middleware([requireS
     db.from('growth_integrations').select('*'),
     db.rpc('growth_platform_counts'),
   ]);
-  const failed = results.find(r => r.error);
+  const failed = results.find((r: { error: { message: string } | null }) => r.error);
   if (failed?.error) throw new Error(failed.error.message);
-  return { tasks: results[0].data ?? [], calendar: results[1].data ?? [], approvals: results[2].data ?? [], audit: results[3].data ?? [], metrics: results[4].data ?? [], settings: results[5].data, integrations: results[6].data ?? [], counts: results[7].data };
+  return { tasks: results[0].data ?? [], calendar: results[1].data ?? [], approvals: results[2].data ?? [], audit: results[3].data ?? [], metrics: results[4].data ?? [], settings: results[5].data, integrations: results[6].data ?? [], counts: results[7].data, aiConfigured: Boolean(process.env['LOVABLE_API_KEY']) };
 });
 
 const actionSchema = z.discriminatedUnion('action', [

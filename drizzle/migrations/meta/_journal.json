@@ -29,6 +29,13 @@
       "when": 1793578478089,
       "tag": "0003_opportunities_favorites_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793578568690,
+      "tag": "0004_fix_application_guard_and_anon_grants",
+      "breakpoints": true
     }
   ]
 }

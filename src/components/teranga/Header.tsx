@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Menu, User, X } from "lucide-react";
+import { LogOut, Menu, ShieldCheck, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/lib/auth";
+import { useAuth, useIsAdmin } from "@/lib/auth";
+
+/** Show the admin link only once the role check has positively confirmed admin. */
+export function shouldShowAdminLink(signedIn: boolean, isAdmin: boolean | undefined) {
+  return signedIn && isAdmin === true;
+}
 
 export const NAV = [
   { to: "/", label: "Accueil" },
@@ -21,6 +26,8 @@ export const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const { session, loading } = useAuth();
+  const admin = useIsAdmin();
+  const showAdmin = shouldShowAdminLink(!!session, admin.data);
   const navigate = useNavigate();
   const qc = useQueryClient();
 
@@ -33,15 +40,50 @@ export function Header() {
   }
 
   const actions = (mobile: boolean) =>
-    loading ? <div className="h-9" /> : session ? (
+    loading ? (
+      <div className="h-9" />
+    ) : session ? (
       <>
-        <Button asChild variant={mobile ? "outline" : "ghost"}><Link to="/dashboard" onClick={() => setOpen(false)}><User className="h-4 w-4" />Mon espace</Link></Button>
-        <Button variant="outline" onClick={signOut}><LogOut className="h-4 w-4" />Déconnexion</Button>
+        {showAdmin && (
+          <Button
+            asChild
+            variant={mobile ? "outline" : "ghost"}
+            className={mobile ? "col-span-2" : undefined}
+          >
+            <Link
+              to="/growth"
+              search={{ view: "overview" }}
+              onClick={() => setOpen(false)}
+              title="TERANGA GROWTH AI"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Administration
+            </Link>
+          </Button>
+        )}
+        <Button asChild variant={mobile ? "outline" : "ghost"}>
+          <Link to="/dashboard" onClick={() => setOpen(false)}>
+            <User className="h-4 w-4" />
+            Mon espace
+          </Link>
+        </Button>
+        <Button variant="outline" onClick={signOut}>
+          <LogOut className="h-4 w-4" />
+          Déconnexion
+        </Button>
       </>
     ) : (
       <>
-        <Button asChild variant={mobile ? "outline" : "ghost"}><Link to="/connexion" search={{}} onClick={() => setOpen(false)}>Se connecter</Link></Button>
-        <Button asChild><Link to="/inscription" onClick={() => setOpen(false)}>Créer un compte</Link></Button>
+        <Button asChild variant={mobile ? "outline" : "ghost"}>
+          <Link to="/connexion" search={{}} onClick={() => setOpen(false)}>
+            Se connecter
+          </Link>
+        </Button>
+        <Button asChild>
+          <Link to="/inscription" onClick={() => setOpen(false)}>
+            Créer un compte
+          </Link>
+        </Button>
       </>
     );
 
@@ -51,15 +93,23 @@ export function Header() {
         <Logo />
         <nav className="hidden items-center gap-1 xl:flex">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
               className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:text-primary"
-              activeProps={{ className: "bg-secondary text-primary" }}>
+              activeProps={{ className: "bg-secondary text-primary" }}
+            >
               {n.label}
             </Link>
           ))}
         </nav>
         <div className="hidden items-center gap-2 xl:flex">{actions(false)}</div>
-        <button className="rounded-full p-2 xl:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+        <button
+          className="rounded-full p-2 xl:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label="Menu"
+        >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
@@ -67,8 +117,14 @@ export function Header() {
         <div className="border-t bg-background xl:hidden">
           <nav className="container-page flex flex-col gap-1 py-4">
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
-                className="rounded-xl px-3 py-2.5 font-medium" activeProps={{ className: "bg-secondary text-primary" }}>
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                activeOptions={{ exact: n.to === "/" }}
+                className="rounded-xl px-3 py-2.5 font-medium"
+                activeProps={{ className: "bg-secondary text-primary" }}
+              >
                 {n.label}
               </Link>
             ))}

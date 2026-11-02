@@ -14,6 +14,120 @@ export type Database = {
   }
   public: {
     Tables: {
+      application_events: {
+        Row: {
+          actor_id: string | null
+          application_id: string
+          created_at: string
+          from_status: Database["public"]["Enums"]["application_status"] | null
+          id: string
+          note: string
+          to_status: Database["public"]["Enums"]["application_status"]
+        }
+        Insert: {
+          actor_id?: string | null
+          application_id: string
+          created_at?: string
+          from_status?: Database["public"]["Enums"]["application_status"] | null
+          id?: string
+          note?: string
+          to_status: Database["public"]["Enums"]["application_status"]
+        }
+        Update: {
+          actor_id?: string | null
+          application_id?: string
+          created_at?: string
+          from_status?: Database["public"]["Enums"]["application_status"] | null
+          id?: string
+          note?: string
+          to_status?: Database["public"]["Enums"]["application_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "application_events_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      applications: {
+        Row: {
+          created_at: string
+          criteria_answers: Json
+          id: string
+          opportunity_id: string
+          pitch: string
+          review_note: string
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["application_status"]
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          criteria_answers?: Json
+          id?: string
+          opportunity_id: string
+          pitch?: string
+          review_note?: string
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["application_status"]
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          criteria_answers?: Json
+          id?: string
+          opportunity_id?: string
+          pitch?: string
+          review_note?: string
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["application_status"]
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      favorites: {
+        Row: {
+          created_at: string
+          opportunity_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          opportunity_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          opportunity_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       growth_approvals: {
         Row: {
           actor_id: string
@@ -340,6 +454,92 @@ export type Database = {
         }
         Relationships: []
       }
+      opportunities: {
+        Row: {
+          amount_text: string | null
+          created_at: string
+          created_by: string
+          deadline: string | null
+          id: string
+          official_url: string | null
+          organization: string
+          region: string
+          sector: string
+          source: string
+          status: Database["public"]["Enums"]["opportunity_status"]
+          summary: string
+          title: string
+          type: Database["public"]["Enums"]["opportunity_type"]
+          updated_at: string
+          verified_at: string | null
+        }
+        Insert: {
+          amount_text?: string | null
+          created_at?: string
+          created_by?: string
+          deadline?: string | null
+          id?: string
+          official_url?: string | null
+          organization: string
+          region?: string
+          sector?: string
+          source?: string
+          status?: Database["public"]["Enums"]["opportunity_status"]
+          summary?: string
+          title: string
+          type: Database["public"]["Enums"]["opportunity_type"]
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Update: {
+          amount_text?: string | null
+          created_at?: string
+          created_by?: string
+          deadline?: string | null
+          id?: string
+          official_url?: string | null
+          organization?: string
+          region?: string
+          sector?: string
+          source?: string
+          status?: Database["public"]["Enums"]["opportunity_status"]
+          summary?: string
+          title?: string
+          type?: Database["public"]["Enums"]["opportunity_type"]
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
+      opportunity_criteria: {
+        Row: {
+          id: string
+          label: string
+          opportunity_id: string
+          position: number
+        }
+        Insert: {
+          id?: string
+          label: string
+          opportunity_id: string
+          position?: number
+        }
+        Update: {
+          id?: string
+          label?: string
+          opportunity_id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunity_criteria_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -405,9 +605,34 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_open_opportunity: { Args: { _id: string }; Returns: boolean }
+      is_published_opportunity: { Args: { _id: string }; Returns: boolean }
+      review_application: {
+        Args: {
+          p_application_id: string
+          p_decision: Database["public"]["Enums"]["application_status"]
+          p_note?: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin"
+      application_status:
+        | "draft"
+        | "submitted"
+        | "under_review"
+        | "accepted"
+        | "rejected"
+        | "withdrawn"
+      opportunity_status: "draft" | "published" | "archived"
+      opportunity_type:
+        | "Financement"
+        | "Appel à projets"
+        | "Formation"
+        | "Concours"
+        | "Incubation"
+        | "Accompagnement"
       product_role: "entrepreneur" | "startup" | "investor" | "partner"
     }
     CompositeTypes: {
@@ -537,6 +762,23 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
+      application_status: [
+        "draft",
+        "submitted",
+        "under_review",
+        "accepted",
+        "rejected",
+        "withdrawn",
+      ],
+      opportunity_status: ["draft", "published", "archived"],
+      opportunity_type: [
+        "Financement",
+        "Appel à projets",
+        "Formation",
+        "Concours",
+        "Incubation",
+        "Accompagnement",
+      ],
       product_role: ["entrepreneur", "startup", "investor", "partner"],
     },
   },

@@ -22,6 +22,13 @@
       "when": 1793498734550,
       "tag": "0002_restrict_growth_data_api_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793578478089,
+      "tag": "0003_opportunities_favorites_applications",
+      "breakpoints": true
     }
   ]
 }

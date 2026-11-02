@@ -1,0 +1,108 @@
+# Lot suivant : Opportunités, Favoris et Candidatures
+
+## 1. Audit de l'existant (vérifié)
+
+Compte admin : ahmedthiam18@gmail.com existe et a le rôle `admin` dans `user_roles` (c'est le seul compte).
+
+| Élément | État actuel |
+|---|---|
+| `/opportunites` (liste) | Filtres sur 6 fiches **fictives** provenant de `src/lib/demo-data.ts` (`isDemo: true`) |
+| `/opportunites/:id` | Fiche démo : critères listés en texte, score de compatibilité fictif (`matchScore` codé en dur), bouton « Candidater (bientôt disponible) » désactivé |
+| `OpportunityCard`, `MatchScore`, `StatusBadge`, `DemoDataBadge` | Branchés sur les données démo ; le statut est calculé à partir de la date limite |
+| `/favoris` | Page « bientôt disponible », aucune sauvegarde |
+| Candidatures | Inexistantes (ni page, ni table) |
+| `/dashboard` | Profil réel (rôle, e-mail) + 3 exemples d'opportunités démo, explicitement signalés |
+| `/diagnostic` | Page « bientôt disponible » |
+| `/investisseur` | Page de présentation, sans données métier |
+| `/admin` | Page « bientôt disponible » (gestion des opportunités non construite) |
+| Partenaire / structure | Rôle `partner` dans le profil uniquement, aucun écran dédié |
+
+Base de données : seules `profiles`, `user_roles` et les 9 tables `growth_*` existent. **Aucune table opportunités, favoris ou candidatures.** Les fonctions `has_role` et `profiles_guard` sont réutilisables.
+
+## 2. Réel ou démonstration
+
+- Les vraies opportunités vivront dans une table `opportunities` créée et publiée **uniquement par un admin**, avec la source et la date de vérification.
+- Les fiches démo restent dans le code, toujours badgées « Démo », et sont affichées **seulement quand aucune vraie opportunité n'est publiée**, dans une section séparée.
+- On ne pourra jamais ajouter aux favoris une fiche démo, ni candidater à une fiche démo (identifiants `demo-*` refusés à la saisie et par la base, qui n'accepte que les UUID existants).
+- Le score de compatibilité fictif est retiré des vraies fiches. Il est remplacé par une auto-vérification de l'éligibilité, sans pourcentage inventé.
+
+## 3. Modèle de données proposé
+
+```text
+opportunities (admin écrit, public lit si publiée)
+  id uuid PK, title, organization, type (enum), sector, region,
+  summary, amount_text, deadline date, official_url, source,
+  verified_at, status enum(draft|published|archived),
+  created_by, created_at, updated_at
+opportunity_criteria
+  id, opportunity_id FK cascade, label, position
+favorites
+  user_id uuid, opportunity_id FK cascade, created_at
+  PK (user_id, opportunity_id)
+applications
+  id uuid PK, user_id, opportunity_id FK restrict,
+  status enum(draft|submitted|under_review|accepted|rejected|withdrawn),
+  pitch text, criteria_answers jsonb, submitted_at,
+  reviewed_by, review_note, created_at, updated_at
+  UNIQUE (user_id, opportunity_id)
+application_events (historique en lecture seule)
+  id, application_id, from_status, to_status, actor_id, note, created_at
+```
+
+Les identifiants utilisateur sont de simples UUID, sans clé étrangère vers `auth.users` (règle du projet).
+
+## 4. Sécurité (RLS et règles côté serveur)
+
+- `opportunities` et `opportunity_criteria` : tout le monde lit si `status = 'published'` ; un admin lit et écrit tout (`has_role`).
+- `favorites` : un utilisateur connecté ne peut lire, ajouter ou supprimer que ses propres lignes (`user_id = auth.uid()`) ; pas de modification ; uniquement sur une opportunité publiée.
+- `applications` :
+  - Le candidat lit les siennes. Il crée seulement un brouillon sur une opportunité publiée et non clôturée.
+  - Il modifie seulement ses brouillons, peut soumettre (`draft → submitted`) ou retirer (`submitted → withdrawn`).
+  - Le candidat ne peut jamais choisir `under_review`, `accepted` ou `rejected`.
+- Un déclencheur côté base fige `user_id`, horodate les étapes, applique les transitions autorisées et écrit `application_events`.
+- Les décisions admin passent par une fonction `review_application` (vérification du rôle admin, motif obligatoire en cas de refus).
+- `application_events` : lecture par le propriétaire de la candidature et par les admins ; aucune écriture directe.
+- Les droits d'accès sont accordés table par table au strict nécessaire (lecture publique seulement pour les opportunités publiées).
+
+## 5. Parcours
+
+**Entrepreneur / startup :**
+
+```text
+consulter (liste réelle + filtres) -> fiche -> vérifier l'éligibilité (cases par critère)
+-> ajouter aux favoris -> préparer un brouillon de candidature -> soumettre
+-> suivre le statut et l'historique dans « Mes candidatures » et sur le tableau de bord
+```
+
+- Un visiteur non connecté voit les fiches. Le bouton « Se connecter pour sauvegarder / candidater » revient à la fiche après connexion.
+- Le lien officiel de l'organisme reste affiché : Teranga oriente et n'affirme pas transmettre le dossier à l'organisme.
+
+**Admin :** `/admin` gère les opportunités (créer, modifier, publier, archiver), consulte les candidatures reçues et change leur statut avec une note.
+
+**Investisseur / partenaire :** aucune fonctionnalité nouvelle dans ce lot (rien n'existe aujourd'hui). Ils peuvent consulter et mettre en favori comme les autres comptes connectés. Les espaces dédiés sont reportés.
+
+## 6. Ordre d'implémentation (petits lots)
+
+1. **Lot A — Socle base de données** : migration des tables, statuts, droits, déclencheurs, `review_application` ; contrôles directs en base des refus d'accès.
+2. **Lot B — Administration des opportunités** : formulaire admin dans `/admin` (vérifié côté serveur), brouillon puis publication. Prérequis pour avoir des données réelles.
+3. **Lot C — Lecture publique** : `/opportunites` et la fiche lisent les opportunités publiées ; repli démo séparé ; balises de partage par fiche.
+4. **Lot D — Favoris** : bouton cœur sur les cartes et la fiche, page `/favoris` réelle avec rappel des dates limites et états vide/chargement/erreur.
+5. **Lot E — Éligibilité et candidatures** : auto-vérification, brouillon, soumission, retrait, page « Mes candidatures », historique.
+6. **Lot F — Suivi admin et tableau de bord** : liste des candidatures et décisions admin ; tableau de bord affichant favoris, candidatures et échéances réels.
+
+Chaque lot se termine par la compilation, les tests et un parcours Playwright.
+
+## 7. Tests à ajouter
+
+- Unitaires (Vitest) : règles de transition des candidatures (refus des statuts réservés à l'admin, soumission seulement depuis un brouillon), refus des identifiants `demo-*`, calcul du statut de date limite, validation des formulaires (motif obligatoire en cas de refus).
+- En base (requêtes sous deux comptes) : A ne voit pas les favoris ou candidatures de B ; un non-admin ne peut ni publier une opportunité ni accepter une candidature ; aucun brouillon d'opportunité n'est visible publiquement.
+- Parcours Playwright : connexion admin → publication d'une opportunité → compte entrepreneur → favori → brouillon → soumission → décision admin → statut visible côté entrepreneur.
+
+## 8. Risques et dépendances
+
+- **Un seul compte existe (l'admin).** Pour tester le côté entrepreneur et l'isolation entre comptes, il faut au moins un deuxième compte (inscription via l'application) ; je ne le créerai pas sans accord.
+- Aucune vraie opportunité n'existe : les lots C à F n'affichent du réel qu'une fois que l'admin en a saisi via le lot B. Les états vides doivent donc être soignés.
+- Pièces jointes (CV, dossiers) : volontairement hors lot. Elles demanderaient un espace de stockage privé avec ses propres règles d'accès ; à décider ensuite.
+- Notifications par e-mail : hors lot (aucun envoi configuré).
+- Changement du score de compatibilité : retiré des vraies fiches pour ne rien inventer ; un vrai calcul viendra plus tard avec le diagnostic.
+- Aucune publication du site à aucun moment.

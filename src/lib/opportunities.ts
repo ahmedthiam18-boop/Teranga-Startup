@@ -15,7 +15,10 @@ export const isRealOpportunityId = (id: string) => UUID.test(id);
 
 /** Mirrors the database guard: what a candidate (not an admin) may do. */
 export function candidateCanTransition(from: ApplicationStatus, to: ApplicationStatus) {
-  return (from === "draft" && to === "submitted") || ((from === "submitted" || from === "under_review") && to === "withdrawn");
+  return (
+    (from === "draft" && to === "submitted") ||
+    ((from === "submitted" || from === "under_review") && to === "withdrawn")
+  );
 }
 /** Mirrors review_application: admin decisions. Rejection needs a reason. */
 export function adminCanReview(from: ApplicationStatus, to: ApplicationStatus, note = "") {

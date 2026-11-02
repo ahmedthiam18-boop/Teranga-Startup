@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Menu, User, X } from "lucide-react";
+import { LogOut, Menu, ShieldCheck, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/lib/auth";
+import { useAuth, useIsAdmin } from "@/lib/auth";
+
+/** Show the admin link only once the role check has positively confirmed admin. */
+export function shouldShowAdminLink(signedIn: boolean, isAdmin: boolean | undefined) {
+  return signedIn && isAdmin === true;
+}
 
 export const NAV = [
   { to: "/", label: "Accueil" },
@@ -21,6 +26,8 @@ export const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const { session, loading } = useAuth();
+  const admin = useIsAdmin();
+  const showAdmin = shouldShowAdminLink(!!session, admin.data);
   const navigate = useNavigate();
   const qc = useQueryClient();
 
@@ -35,6 +42,7 @@ export function Header() {
   const actions = (mobile: boolean) =>
     loading ? <div className="h-9" /> : session ? (
       <>
+        {showAdmin && <Button asChild variant={mobile ? "outline" : "ghost"} className={mobile ? "col-span-2" : undefined}><Link to="/growth" search={{ view: "overview" }} onClick={() => setOpen(false)} title="TERANGA GROWTH AI"><ShieldCheck className="h-4 w-4" />Administration</Link></Button>}
         <Button asChild variant={mobile ? "outline" : "ghost"}><Link to="/dashboard" onClick={() => setOpen(false)}><User className="h-4 w-4" />Mon espace</Link></Button>
         <Button variant="outline" onClick={signOut}><LogOut className="h-4 w-4" />Déconnexion</Button>
       </>

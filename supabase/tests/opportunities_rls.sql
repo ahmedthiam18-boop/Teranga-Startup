@@ -1,5 +1,5 @@
--- Lot A security checks. Runs inside a transaction and always rolls back.
--- Usage: psql -v ON_ERROR_STOP=1 -f supabase/tests/opportunities_rls.sql
+-- Lot A security checks (non-admin + isolation between two users). Always rolls back.
+-- Requires a connection allowed to SET ROLE authenticated/anon (e.g. the postgres role); the sandbox connection is not.
 BEGIN;
 CREATE TEMP TABLE results(name text, ok boolean);
 GRANT ALL ON results TO authenticated, anon;

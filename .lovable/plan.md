@@ -106,3 +106,7 @@ Chaque lot se termine par la compilation, les tests et un parcours Playwright.
 - Notifications par e-mail : hors lot (aucun envoi configuré).
 - Changement du score de compatibilité : retiré des vraies fiches pour ne rien inventer ; un vrai calcul viendra plus tard avec le diagnostic.
 - Aucune publication du site à aucun moment.
+
+## Avancement
+- Lot A terminé : tables, sécurité, transitions et `review_application` en place ; contrôles en direct (visiteur + admin) réussis. Isolation entre deux comptes non-admin à tester dès qu'un second compte existe (script `supabase/tests/opportunities_rls.sql`).
+- Prochain : Lot B (administration des opportunités).

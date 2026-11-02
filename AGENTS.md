@@ -11,3 +11,5 @@
 
 - Growth administration uses one protected workspace with search-param views and authenticated server functions; database guards remain the authority for approval and external execution.
 - Use the project-owned auth attacher in src/lib/auth-attacher.ts while the generated integration has none; never modify generated integration files.
+- Opportunity applications change status only through the database guard (candidate: submit/withdraw) and the admin `review_application` function; never update review statuses directly. Why: candidates must not self-approve.
+- Favorites and applications reference only published database opportunities (UUIDs); demo fiches stay in `src/lib/demo-data.ts`. Why: demo data must never pass as real.

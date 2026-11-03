@@ -60,7 +60,7 @@ export function Header() {
             <RotateCw className="h-4 w-4" />
           </Button>
         )}
-        {showAdmin && (
+        {showAdmin && !mobile && (
           <Button
             asChild
             variant={mobile ? "outline" : "ghost"}
@@ -105,9 +105,11 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Logo />
-        <nav className="hidden items-center gap-1 xl:flex">
+      <div className="container-page flex min-h-16 items-center justify-between gap-4 py-2">
+        <div className="shrink-0">
+          <Logo />
+        </div>
+        <nav className="hidden min-w-0 flex-wrap items-center gap-1 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -120,15 +122,33 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 xl:flex">{actions(false)}</div>
-        <button
-          className="rounded-full p-2 xl:hidden"
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">{actions(false)}</div>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="shrink-0 xl:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
+          aria-expanded={open}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        </Button>
       </div>
+      {showAdmin && (
+        <div className="container-page border-t py-2 xl:hidden">
+          <Button asChild variant="ghost" className="w-full justify-start">
+            <Link
+              to="/growth"
+              search={{ view: "overview" }}
+              onClick={() => setOpen(false)}
+              title="TERANGA GROWTH AI"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Administration
+            </Link>
+          </Button>
+        </div>
+      )}
       {open && (
         <div className="border-t bg-background xl:hidden">
           <nav className="container-page flex flex-col gap-1 py-4">

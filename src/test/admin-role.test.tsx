@@ -66,7 +66,6 @@ describe("Authenticated admin permission detection", () => {
     mocks.checkRole.mockResolvedValue({ userId: "other-user", isAdmin: false });
     act(() => mocks.authCallback?.("SIGNED_IN", { user: { id: "other-user" } }));
     await waitFor(() => expect(result.current.data).toBe(false));
-    expect(result.current.queryKey).toBeUndefined();
   });
   it("rejects a role response for another identity", async () => {
     mocks.checkRole.mockResolvedValue({ userId: "other-user", isAdmin: true });

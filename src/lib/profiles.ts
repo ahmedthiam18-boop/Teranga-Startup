@@ -55,3 +55,17 @@ export function authErrorFr(message: string | undefined): string {
   if (m.includes("fetch") || m.includes("network")) return "Connexion impossible. Vérifiez votre réseau.";
   return "Une erreur est survenue. Réessayez.";
 }
+
+/** Construit la mise à jour autorisée : uniquement nom et téléphone (jamais rôle, email ou id). */
+export function profileUpdatePayload(d: z.infer<typeof profileSchema>): { full_name: string; phone: string | null } {
+  const phone = d.phone.trim().replace(/\s+/g, " ");
+  return { full_name: d.fullName.trim(), phone: phone === "" ? null : phone };
+}
+
+/** Champs existants du profil encore à compléter (aucun champ supposé). */
+export function missingProfileFields(p: Pick<Profile, "full_name" | "phone">): string[] {
+  const out: string[] = [];
+  if (p.full_name.trim().length < 2) out.push("Nom complet");
+  if (!p.phone) out.push("Téléphone");
+  return out;
+}

@@ -60,10 +60,12 @@ export const saveOpportunity = createServerFn({ method: "POST" })
     };
     const db = context.supabase;
     // One invoker transaction saves both the opportunity and its ordered criteria.
-    const result = await db.rpc("save_admin_opportunity", {
+    // Generated RPC types omit SQL's nullable uuid argument; null means create.
+    const args = {
       p_id: data.id ?? null,
       p_form: { ...row, criteria },
-    });
+    } as Database["public"]["Functions"]["save_admin_opportunity"]["Args"];
+    const result = await db.rpc("save_admin_opportunity", args);
     if (result.error) throw new Error(result.error.message);
     return result.data;
   });

@@ -32,6 +32,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { session, loading } = useAuth();
   const admin = useIsAdmin();
+  const unread = useUnreadNotifications().data ?? 0;
   const showAdmin = shouldShowAdminLink(!!session && !loading, admin.data, admin.isError);
   const navigate = useNavigate();
   const qc = useQueryClient();

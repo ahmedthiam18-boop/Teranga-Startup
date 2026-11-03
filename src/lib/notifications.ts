@@ -22,7 +22,10 @@ export type NotificationRow = {
 export const filterSchema = z.enum(["all", "application", "opportunity", "deadline"]).catch("all");
 export const markSchema = z.object({ ids: z.array(z.string().uuid()).min(1).max(200) });
 
-export function filterNotifications<T extends { category: string }>(rows: T[], f: NotificationFilter) {
+export function filterNotifications<T extends { category: string }>(
+  rows: T[],
+  f: NotificationFilter,
+) {
   return f === "all" ? rows : rows.filter((r) => r.category === f);
 }
 export const unreadCount = (rows: { read_at: string | null }[]) =>

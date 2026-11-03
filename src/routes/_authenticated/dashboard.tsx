@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  Bell,
   Building2,
   ClipboardCheck,
   FileText,
@@ -81,6 +82,9 @@ function DashboardPage() {
           </Shortcut>
           <Shortcut to="/mes-candidatures" icon={<FileText />}>
             Mes candidatures
+          </Shortcut>
+          <Shortcut to="/notifications" icon={<Bell />}>
+            Mes alertes
           </Shortcut>
           <Shortcut to="/favoris" icon={<Heart />}>
             Favoris
@@ -288,7 +292,13 @@ function Shortcut({
   children,
 }: {
   to:
-    "/opportunites" | "/mes-candidatures" | "/favoris" | "/profil" | "/diagnostic" | "/ecosysteme";
+    | "/opportunites"
+    | "/mes-candidatures"
+    | "/notifications"
+    | "/favoris"
+    | "/profil"
+    | "/diagnostic"
+    | "/ecosysteme";
   icon: ReactNode;
   children: ReactNode;
 }) {

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { APPLICATION_STATUS_LABEL, type ApplicationStatus } from "./opportunities";
+import type { Json } from "@/integrations/supabase/types";
 
 export { APPLICATION_STATUS_LABEL };
 export const applicationIdSchema = z.object({ id: z.string().uuid() });
@@ -44,7 +45,7 @@ export type ApplicationRow = {
   opportunity_id: string;
   status: ApplicationStatus;
   pitch: string;
-  criteria_answers: unknown;
+  criteria_answers: Json;
   submitted_at: string | null;
   reviewed_by: string | null;
   review_note: string;

@@ -1,6 +1,11 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { PUBLIC_PAGE_SIZE, publishedOnly, type PublicSearch, type PublicOpportunity } from "./public-opportunities";
+import {
+  PUBLIC_PAGE_SIZE,
+  publishedOnly,
+  type PublicSearch,
+  type PublicOpportunity,
+} from "./public-opportunities";
 
 const projection: string =
   "id,title,organization,type,sector,region,summary,amount_text,deadline,official_url,source,verified_at,status,opportunity_criteria(id,label,position,opportunity_id)";
@@ -11,10 +16,17 @@ export function publicClient() {
   if (!url || !key)
     throw new Error("La consultation des opportunités est temporairement indisponible.");
   return createClient<Database>(url, key, {
-    auth: { storage: undefined, persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    auth: {
+      storage: undefined,
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
     global: {
       fetch: (input, init) => {
-        const headers = new Headers(typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined);
+        const headers = new Headers(
+          typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
+        );
         new Headers(init?.headers).forEach((value, name) => headers.set(name, value));
         if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`)
           headers.delete("Authorization");

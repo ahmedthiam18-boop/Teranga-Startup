@@ -12,8 +12,11 @@ export function parsePublicSearch(input: Record<string, unknown>): PublicSearch 
   const region = typeof input["region"] === "string" ? input["region"].trim().slice(0, 100) : "";
   const type = OPPORTUNITY_TYPES.find((t) => t === input["type"]);
   const rawPage = input["page"];
-  const parsedPage = typeof rawPage === "number" || typeof rawPage === "string" ? Number(rawPage) : 1;
-  const page = Number.isFinite(parsedPage) ? Math.min(1000, Math.max(1, Math.floor(parsedPage))) : 1;
+  const parsedPage =
+    typeof rawPage === "number" || typeof rawPage === "string" ? Number(rawPage) : 1;
+  const page = Number.isFinite(parsedPage)
+    ? Math.min(1000, Math.max(1, Math.floor(parsedPage)))
+    : 1;
   return {
     ...(q ? { q } : {}),
     ...(region ? { region } : {}),
@@ -54,9 +57,11 @@ export function dateLabel(value: string | null) {
 }
 
 export const opportunityEmptyTitle = (filtered: boolean, page = 1) =>
-  page > 1 ? "Aucune opportunité sur cette page" : filtered
-    ? "Aucune opportunité ne correspond à votre recherche"
-    : "Aucune opportunité publiée pour le moment";
+  page > 1
+    ? "Aucune opportunité sur cette page"
+    : filtered
+      ? "Aucune opportunité ne correspond à votre recherche"
+      : "Aucune opportunité publiée pour le moment";
 
 export type PublicOpportunity = {
   id: string;

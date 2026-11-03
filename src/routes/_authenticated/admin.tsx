@@ -70,7 +70,13 @@ function AdminPage() {
         Vérification des droits…
       </div>
     );
-  if (admin.isError) return <div className="container-page space-y-4 py-12"><p role="alert">Impossible de vérifier vos permissions.</p><Button onClick={() => void admin.refetch()}>Réessayer</Button></div>;
+  if (admin.isError)
+    return (
+      <div className="container-page space-y-4 py-12">
+        <p role="alert">Impossible de vérifier vos permissions.</p>
+        <Button onClick={() => void admin.refetch()}>Réessayer</Button>
+      </div>
+    );
   if (!admin.data)
     return (
       <div className="container-page py-20">
@@ -155,7 +161,14 @@ function AdminPage() {
             Chargement…
           </p>
         ) : query.error ? (
-          <div className="space-y-3"><p role="alert" className="text-destructive">Impossible de charger les opportunités.</p><Button variant="outline" onClick={() => void query.refetch()}>Réessayer</Button></div>
+          <div className="space-y-3">
+            <p role="alert" className="text-destructive">
+              Impossible de charger les opportunités.
+            </p>
+            <Button variant="outline" onClick={() => void query.refetch()}>
+              Réessayer
+            </Button>
+          </div>
         ) : rows.length === 0 ? (
           <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
             {query.data?.length

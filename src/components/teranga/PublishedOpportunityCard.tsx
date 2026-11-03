@@ -19,8 +19,8 @@ export function PublishedOpportunityCard({ opportunity: o }: { opportunity: Publ
         <p className="flex min-w-0 items-center gap-2">
           <MapPin className="size-4 shrink-0" />
           <span className="min-w-0 break-words">
-          {o.region}
-          {o.sector ? ` · ${o.sector}` : ""}
+            {o.region}
+            {o.sector ? ` · ${o.sector}` : ""}
           </span>
         </p>
         <p className="flex items-center gap-2">

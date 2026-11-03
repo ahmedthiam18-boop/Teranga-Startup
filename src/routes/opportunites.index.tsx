@@ -110,11 +110,19 @@ function OpportunitiesPage() {
           <EmptyState
             title={opportunityEmptyTitle(filtered, page)}
             description={
-              page > 1 ? "Revenez à la première page pour consulter les résultats disponibles." : filtered
-                ? "Essayez un autre mot-clé, type ou lieu."
-                : "Les opportunités apparaîtront ici après leur publication par l’équipe. Vous pouvez consulter les autres espaces de la plateforme."
+              page > 1
+                ? "Revenez à la première page pour consulter les résultats disponibles."
+                : filtered
+                  ? "Essayez un autre mot-clé, type ou lieu."
+                  : "Les opportunités apparaîtront ici après leur publication par l’équipe. Vous pouvez consulter les autres espaces de la plateforme."
             }
-            action={page > 1 ? <Button onClick={() => void navigate({ search: { ...search, page: 1 } })}>Première page</Button> : undefined}
+            action={
+              page > 1 ? (
+                <Button onClick={() => void navigate({ search: { ...search, page: 1 } })}>
+                  Première page
+                </Button>
+              ) : undefined
+            }
           />
         )}
         {(page > 1 || page * PUBLIC_PAGE_SIZE < data.total) && (

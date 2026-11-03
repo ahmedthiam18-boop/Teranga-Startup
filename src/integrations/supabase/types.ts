@@ -235,6 +235,44 @@ export type Database = {
         }
         Relationships: []
       }
+      entrepreneur_diagnostics: {
+        Row: {
+          answers: Json
+          completed_at: string | null
+          created_at: string
+          status: string
+          step: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          completed_at?: string | null
+          created_at?: string
+          status?: string
+          step?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          answers?: Json
+          completed_at?: string | null
+          created_at?: string
+          status?: string
+          step?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "entrepreneur_diagnostics_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       entrepreneur_profiles: {
         Row: {
           created_at: string

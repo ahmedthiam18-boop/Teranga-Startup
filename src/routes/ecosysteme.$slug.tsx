@@ -23,9 +23,17 @@ export const Route = createFileRoute("/ecosysteme/$slug")({
   head: ({ loaderData }) => ({
     meta: [
       { title: `${loaderData?.name ?? "Fiche indisponible"} — Annuaire TERANGA STARTUP` },
-      { name: "description", content: loaderData?.description.slice(0, 160) || "Annuaire de l'écosystème entrepreneurial sénégalais." },
+      {
+        name: "description",
+        content:
+          loaderData?.description.slice(0, 160) ||
+          "Annuaire de l'écosystème entrepreneurial sénégalais.",
+      },
       { property: "og:title", content: `${loaderData?.name ?? "Fiche"} — TERANGA STARTUP` },
-      { property: "og:description", content: loaderData?.description.slice(0, 160) || "Annuaire de l'écosystème." },
+      {
+        property: "og:description",
+        content: loaderData?.description.slice(0, 160) || "Annuaire de l'écosystème.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -65,7 +73,13 @@ function EntryPage() {
       </Link>
       <article className="mt-8 max-w-3xl">
         <div className="flex items-center gap-4">
-          {logo && <img src={logo} alt={`Logo ${o.name}`} className="size-16 rounded-2xl border object-contain" />}
+          {logo && (
+            <img
+              src={logo}
+              alt={`Logo ${o.name}`}
+              className="size-16 rounded-2xl border object-contain"
+            />
+          )}
           <div className="min-w-0">
             <span className="rounded-md bg-secondary px-3 py-1 text-sm text-primary">
               {ORG_CATEGORY_LABEL[o.category as OrgCategory] ?? o.category}
@@ -94,7 +108,12 @@ function EntryPage() {
           <p className="mt-2 break-words text-muted-foreground">
             Source :{" "}
             {source ? (
-              <a href={source} target="_blank" rel="noopener noreferrer nofollow" className="underline">
+              <a
+                href={source}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="underline"
+              >
                 {o.verification_source}
               </a>
             ) : (

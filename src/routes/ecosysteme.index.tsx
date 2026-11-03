@@ -38,7 +38,8 @@ export const Route = createFileRoute("/ecosysteme/")({
       { property: "og:title", content: "Annuaire de l'écosystème — TERANGA STARTUP" },
       {
         property: "og:description",
-        content: "Les structures de l'écosystème entrepreneurial sénégalais, avec leur source de vérification.",
+        content:
+          "Les structures de l'écosystème entrepreneurial sénégalais, avec leur source de vérification.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -156,7 +157,11 @@ function DirectoryPage() {
           </>
         ) : (
           <EmptyState
-            title={filtered || page > 1 ? "Aucune fiche ne correspond" : "L'annuaire est en cours de constitution"}
+            title={
+              filtered || page > 1
+                ? "Aucune fiche ne correspond"
+                : "L'annuaire est en cours de constitution"
+            }
             description={
               filtered || page > 1
                 ? "Essayez un autre mot-clé, une autre catégorie ou région."
@@ -169,7 +174,9 @@ function DirectoryPage() {
             <Button
               variant="outline"
               disabled={page === 1}
-              onClick={() => void navigate({ search: { ...search, page: page > 2 ? page - 1 : undefined } })}
+              onClick={() =>
+                void navigate({ search: { ...search, page: page > 2 ? page - 1 : undefined } })
+              }
             >
               Précédent
             </Button>

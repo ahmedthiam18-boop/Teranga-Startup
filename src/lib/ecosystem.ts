@@ -129,14 +129,19 @@ export function orgPublishBlockers(o: {
 }
 
 /** Defense in depth: keep only published, verified rows even if a query is misconfigured. */
-export function publicOrgsOnly<T extends Pick<PublicOrg, "status" | "verified_at" | "verification_source">>(
-  rows: T[],
-) {
+export function publicOrgsOnly<
+  T extends Pick<PublicOrg, "status" | "verified_at" | "verification_source">,
+>(rows: T[]) {
   return rows.filter((r) => r.status === "published" && !!r.verified_at && !!r.verification_source);
 }
 
 export const DIRECTORY_PAGE_SIZE = 12;
-export type DirectorySearch = { q?: string; category?: OrgCategory; region?: string; page?: number };
+export type DirectorySearch = {
+  q?: string;
+  category?: OrgCategory;
+  region?: string;
+  page?: number | undefined;
+};
 export function parseDirectorySearch(input: Record<string, unknown>): DirectorySearch {
   const q = typeof input["q"] === "string" ? input["q"].trim().slice(0, 100) : "";
   const region = typeof input["region"] === "string" ? input["region"].trim().slice(0, 80) : "";

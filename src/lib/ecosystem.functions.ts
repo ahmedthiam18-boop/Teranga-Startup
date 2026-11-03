@@ -103,7 +103,9 @@ export const saveOrg = createServerFn({ method: "POST" })
 export const setOrgStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) =>
-    z.object({ id: z.string().uuid(), status: z.enum(["draft", "published", "archived"]) }).parse(input),
+    z
+      .object({ id: z.string().uuid(), status: z.enum(["draft", "published", "archived"]) })
+      .parse(input),
   )
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
@@ -121,7 +123,10 @@ export const setOrgStatus = createServerFn({ method: "POST" })
       if (issues.length) throw new Error(`Publication impossible : ${issues.join(", ")}.`);
     }
     // The database trigger re-checks transitions and publish requirements atomically.
-    const up = await db.from("ecosystem_organizations").update({ status: data.status }).eq("id", data.id);
+    const up = await db
+      .from("ecosystem_organizations")
+      .update({ status: data.status })
+      .eq("id", data.id);
     if (up.error) throw new Error(friendly(up.error.message));
     return null;
   });

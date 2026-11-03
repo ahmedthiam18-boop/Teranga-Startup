@@ -809,6 +809,13 @@ export type Database = {
         }
         Returns: string
       }
+      set_opportunity_status: {
+        Args: {
+          p_id: string
+          p_to: Database["public"]["Enums"]["opportunity_status"]
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin"

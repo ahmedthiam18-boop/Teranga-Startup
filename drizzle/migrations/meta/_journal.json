@@ -92,6 +92,13 @@
       "when": 1793716686628,
       "tag": "0012_ecosystem_transition_definer",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793717776413,
+      "tag": "0013_opportunity_publication_guard",
+      "breakpoints": true
     }
   ]
 }

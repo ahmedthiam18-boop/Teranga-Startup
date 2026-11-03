@@ -3,14 +3,15 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import {
-  canChangeStatus,
-  opportunityFormSchema,
-  publishBlockers,
-  type OpportunityStatus,
-} from "./schema";
+import { opportunityFormSchema } from "./schema";
 
 type Ctx = { supabase: SupabaseClient<Database>; userId: string };
+
+export function friendlyStatusError(message: string) {
+  return /Publication impossible|non autorisé|introuvable|repassez-la en brouillon/.test(message)
+    ? message
+    : "Changement de statut impossible. Réessayez.";
+}
 
 async function assertAdmin(context: Ctx) {
   const { data, error } = await context.supabase.rpc("has_role", {
@@ -80,20 +81,11 @@ export const setOpportunityStatus = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => statusSchema.parse(input))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-    const db = context.supabase;
-    const current = await db
-      .from("opportunities")
-      .select("status, source, verified_at, summary")
-      .eq("id", data.id)
-      .single();
-    if (current.error) throw new Error(current.error.message);
-    if (!canChangeStatus(current.data.status as OpportunityStatus, data.status))
-      throw new Error("Changement de statut non autorisé.");
-    if (data.status === "published") {
-      const issues = publishBlockers(current.data);
-      if (issues.length) throw new Error(`Publication impossible : ${issues.join(", ")}.`);
-    }
-    const up = await db.from("opportunities").update({ status: data.status }).eq("id", data.id);
-    if (up.error) throw new Error(up.error.message);
+    // Role, row lock, transition and publication invariant run in one database transaction.
+    const res = await context.supabase.rpc("set_opportunity_status", {
+      p_id: data.id,
+      p_to: data.status,
+    });
+    if (res.error) throw new Error(friendlyStatusError(res.error.message));
     return null;
   });

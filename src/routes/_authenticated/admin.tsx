@@ -199,9 +199,15 @@ function AdminPage() {
                 >
                   {OPPORTUNITY_STATUS_LABEL[r.status as OpportunityStatus]}
                 </span>
-                <Button size="sm" variant="outline" onClick={() => setEditing(r)}>
-                  Modifier
-                </Button>
+                {r.status !== "published" ? (
+                  <Button size="sm" variant="outline" onClick={() => setEditing(r)}>
+                    Modifier
+                  </Button>
+                ) : (
+                  <span className="text-xs text-muted-foreground">
+                    Repasser en brouillon pour modifier
+                  </span>
+                )}
                 {canChangeStatus(r.status as OpportunityStatus, "published") && (
                   <Button size="sm" onClick={() => act(r, "published")}>
                     Publier

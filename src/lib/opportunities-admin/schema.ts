@@ -104,7 +104,8 @@ export function publishBlockers(o: {
 /** Explicit status actions allowed from the admin list. */
 export function canChangeStatus(from: OpportunityStatus, to: OpportunityStatus) {
   if (from === to) return false;
+  // Mirrors public.set_opportunity_status; the database remains the authority.
   if (to === "published") return from === "draft" || from === "archived";
   if (to === "archived") return from === "published" || from === "draft";
-  return to === "draft" && from === "archived";
+  return from === "archived" || from === "published";
 }

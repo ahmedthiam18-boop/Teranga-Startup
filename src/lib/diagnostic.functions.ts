@@ -35,7 +35,11 @@ export const saveMyDiagnostic = createServerFn({ method: "POST" })
     z
       .object({
         answers: answersSchema,
-        step: z.number().int().min(0).max(STEPS.length - 1),
+        step: z
+          .number()
+          .int()
+          .min(0)
+          .max(STEPS.length - 1),
         complete: z.boolean(),
       })
       .parse(input),

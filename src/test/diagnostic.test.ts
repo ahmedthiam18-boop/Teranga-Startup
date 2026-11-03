@@ -26,7 +26,8 @@ const full: Answers = {
 };
 
 describe("Diagnostic : parcours", () => {
-  it("un brouillon vide reprend à la première étape", () => expect(firstIncompleteStep({})).toBe(0));
+  it("un brouillon vide reprend à la première étape", () =>
+    expect(firstIncompleteStep({})).toBe(0));
   it("reprend à l'étape incomplète", () =>
     expect(firstIncompleteStep({ sector: "x", region: "y", stage: "idee" })).toBe(2));
   it("besoin obligatoire", () => expect(stepMissing(5, { ...full, needs: [] })).toEqual(["needs"]));
@@ -39,7 +40,8 @@ describe("Diagnostic : parcours", () => {
 });
 
 describe("Diagnostic : niveau expliqué", () => {
-  it("projet minimal → Exploration", () => expect(maturity({ stage: "idee" }).level.label).toBe("Exploration"));
+  it("projet minimal → Exploration", () =>
+    expect(maturity({ stage: "idee" }).level.label).toBe("Exploration"));
   it("calcul transparent : 2+3+4+2 = 11 → Traction", () => {
     const m = maturity(full);
     expect(m.total).toBe(11);
@@ -53,7 +55,11 @@ describe("Diagnostic : niveau expliqué", () => {
 describe("Diagnostic : opportunités", () => {
   const base = { id: "1", title: "t", deadline: null };
   it("aucune sans besoin déclaré", () =>
-    expect(matchOpportunities({ ...full, needs: [] }, [{ ...base, type: "Financement", sector: "", region: "" }])).toEqual([]));
+    expect(
+      matchOpportunities({ ...full, needs: [] }, [
+        { ...base, type: "Financement", sector: "", region: "" },
+      ]),
+    ).toEqual([]));
   it("filtre par type de besoin, secteur et région renseignés", () => {
     const opps = [
       { ...base, id: "a", type: "Financement", sector: "Agritech", region: "Sénégal" },
@@ -64,5 +70,11 @@ describe("Diagnostic : opportunités", () => {
     expect(matchOpportunities(full, opps).map((o) => o.id)).toEqual(["a"]);
   });
   it("exclut les dates limites dépassées", () =>
-    expect(matchOpportunities(full, [{ ...base, type: "Financement", sector: "", region: "", deadline: "2020-01-01" }], "2026-11-03")).toEqual([]));
+    expect(
+      matchOpportunities(
+        full,
+        [{ ...base, type: "Financement", sector: "", region: "", deadline: "2020-01-01" }],
+        "2026-11-03",
+      ),
+    ).toEqual([]));
 });

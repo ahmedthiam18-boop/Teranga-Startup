@@ -26,7 +26,10 @@ export const answersSchema = z.object({
   competition: opt(["non", "oui"]),
   revenueModel: opt(["aucun", "defini", "teste"]),
   formalized: opt(["non", "en_cours", "oui"]),
-  needs: z.array(z.enum(["financement", "accompagnement", "formation", "reseau", "commercialisation"])).max(5).optional(),
+  needs: z
+    .array(z.enum(["financement", "accompagnement", "formation", "reseau", "commercialisation"]))
+    .max(5)
+    .optional(),
   blockers: z.string().trim().max(1000).optional(),
 });
 export type Answers = z.infer<typeof answersSchema>;
@@ -39,7 +42,11 @@ export const STEPS = [
   { key: "business", label: "Modèle économique", required: ["revenueModel", "formalized"] },
   { key: "needs", label: "Besoins", required: ["needs"] },
   { key: "summary", label: "Synthèse", required: [] },
-] as const satisfies readonly { key: string; label: string; required: readonly (keyof Answers)[] }[];
+] as const satisfies readonly {
+  key: string;
+  label: string;
+  required: readonly (keyof Answers)[];
+}[];
 
 export function stepMissing(step: number, a: Answers): string[] {
   const s = STEPS[step];
@@ -65,25 +72,65 @@ export function dimensions(a: Answers): Dimension[] {
     (a.teamSkills === "oui" ? 1 : 0) +
     (a.fullTime === "oui" ? 1 : 0);
   const market =
-    ({ non: 0, hypothese: 1, valide: 2 }[a.customers ?? "non"]) +
-    ({ aucun: 0, quelques: 1, reguliers: 2 }[a.paying ?? "aucun"]) +
+    { non: 0, hypothese: 1, valide: 2 }[a.customers ?? "non"] +
+    { aucun: 0, quelques: 1, reguliers: 2 }[a.paying ?? "aucun"] +
     (a.competition === "oui" ? 1 : 0);
   const business =
-    ({ aucun: 0, defini: 1, teste: 2 }[a.revenueModel ?? "aucun"]) +
-    ({ non: 0, en_cours: 0, oui: 1 }[a.formalized ?? "non"]);
+    { aucun: 0, defini: 1, teste: 2 }[a.revenueModel ?? "aucun"] +
+    { non: 0, en_cours: 0, oui: 1 }[a.formalized ?? "non"];
   return [
-    { key: "stage", label: "Stade", points: stagePts, max: 3, reason: `Stade déclaré : ${a.stage ?? "non renseigné"}.` },
-    { key: "team", label: "Équipe", points: team, max: 3, reason: "Taille, complémentarité des compétences et temps plein." },
-    { key: "market", label: "Marché & clients", points: market, max: 5, reason: "Clients identifiés/validés, clients payants, concurrence connue." },
-    { key: "business", label: "Modèle économique", points: business, max: 3, reason: "Modèle de revenus défini ou testé, structure formalisée." },
+    {
+      key: "stage",
+      label: "Stade",
+      points: stagePts,
+      max: 3,
+      reason: `Stade déclaré : ${a.stage ?? "non renseigné"}.`,
+    },
+    {
+      key: "team",
+      label: "Équipe",
+      points: team,
+      max: 3,
+      reason: "Taille, complémentarité des compétences et temps plein.",
+    },
+    {
+      key: "market",
+      label: "Marché & clients",
+      points: market,
+      max: 5,
+      reason: "Clients identifiés/validés, clients payants, concurrence connue.",
+    },
+    {
+      key: "business",
+      label: "Modèle économique",
+      points: business,
+      max: 3,
+      reason: "Modèle de revenus défini ou testé, structure formalisée.",
+    },
   ];
 }
 
 export const LEVELS = [
-  { min: 0, label: "Exploration", text: "Le projet se précise : priorité à la validation du besoin client." },
-  { min: 4, label: "Structuration", text: "Les bases existent : il faut consolider l'équipe, l'offre et le modèle économique." },
-  { min: 8, label: "Traction", text: "Le projet a des premiers clients : priorité à la croissance commerciale et au financement adapté." },
-  { min: 12, label: "Développement", text: "Le projet est installé : priorité au passage à l'échelle et aux partenariats." },
+  {
+    min: 0,
+    label: "Exploration",
+    text: "Le projet se précise : priorité à la validation du besoin client.",
+  },
+  {
+    min: 4,
+    label: "Structuration",
+    text: "Les bases existent : il faut consolider l'équipe, l'offre et le modèle économique.",
+  },
+  {
+    min: 8,
+    label: "Traction",
+    text: "Le projet a des premiers clients : priorité à la croissance commerciale et au financement adapté.",
+  },
+  {
+    min: 12,
+    label: "Développement",
+    text: "Le projet est installé : priorité au passage à l'échelle et aux partenariats.",
+  },
 ] as const;
 
 export function maturity(a: Answers) {
@@ -96,11 +143,14 @@ export function maturity(a: Answers) {
 
 export function priorities(a: Answers): string[] {
   const p: string[] = [];
-  if (a.customers !== "valide") p.push("Valider le besoin auprès de clients potentiels (entretiens, prévente).");
+  if (a.customers !== "valide")
+    p.push("Valider le besoin auprès de clients potentiels (entretiens, prévente).");
   if (a.paying === "aucun") p.push("Obtenir de premiers clients payants, même en petit volume.");
   if (a.revenueModel !== "teste") p.push("Tester votre modèle de revenus (prix, canal, marge).");
-  if (a.teamSkills !== "oui") p.push("Compléter les compétences clés de l'équipe (associé, mentor, prestataire).");
-  if (a.formalized !== "oui") p.push("Formaliser la structure juridique : souvent demandé par les financeurs.");
+  if (a.teamSkills !== "oui")
+    p.push("Compléter les compétences clés de l'équipe (associé, mentor, prestataire).");
+  if (a.formalized !== "oui")
+    p.push("Formaliser la structure juridique : souvent demandé par les financeurs.");
   if (a.competition !== "oui") p.push("Analyser la concurrence et votre différenciation.");
   return p.slice(0, 4);
 }
@@ -114,15 +164,31 @@ export const NEED_TYPES: Record<Need, string[]> = {
   commercialisation: ["Accompagnement", "Appel à projets"],
 };
 
-type Opp = { id: string; title: string; type: string; sector: string; region: string; deadline: string | null };
+type Opp = {
+  id: string;
+  title: string;
+  type: string;
+  sector: string;
+  region: string;
+  deadline: string | null;
+};
 
-const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const norm = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 
 /**
  * Matches only on information really provided by both sides: a declared need → type,
  * and sector/region only when the opportunity specifies them. No eligibility claim.
  */
-export function matchOpportunities(a: Answers, opps: Opp[], today = new Date().toISOString().slice(0, 10)) {
+export function matchOpportunities(
+  a: Answers,
+  opps: Opp[],
+  today = new Date().toISOString().slice(0, 10),
+) {
   const types = new Set((a.needs ?? []).flatMap((n) => NEED_TYPES[n]));
   if (!types.size) return [];
   return opps
@@ -131,12 +197,14 @@ export function matchOpportunities(a: Answers, opps: Opp[], today = new Date().t
     .map((o) => {
       const reasons = [`Correspond à votre besoin (${o.type})`];
       if (o.sector && a.sector) {
-        if (!norm(o.sector).includes(norm(a.sector)) && !norm(a.sector).includes(norm(o.sector))) return null;
+        if (!norm(o.sector).includes(norm(a.sector)) && !norm(a.sector).includes(norm(o.sector)))
+          return null;
         reasons.push(`Secteur : ${o.sector}`);
       }
       if (o.region && a.region) {
         const r = norm(o.region);
-        if (!(r === "senegal" || r.includes(norm(a.region)) || norm(a.region).includes(r))) return null;
+        if (!(r === "senegal" || r.includes(norm(a.region)) || norm(a.region).includes(r)))
+          return null;
         reasons.push(`Zone : ${o.region}`);
       }
       return { ...o, reasons };

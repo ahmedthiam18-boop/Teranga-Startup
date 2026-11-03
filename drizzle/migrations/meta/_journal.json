@@ -43,6 +43,13 @@
       "when": 1793665205583,
       "tag": "0005_atomic_admin_opportunity_save",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793668078124,
+      "tag": "0006_application_atomic_candidate_flow",
+      "breakpoints": true
     }
   ]
 }

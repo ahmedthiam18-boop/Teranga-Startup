@@ -15,7 +15,6 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
-import { Route as EcosystemeRouteImport } from './routes/ecosysteme'
 import { Route as FormationsRouteImport } from './routes/formations'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
@@ -29,6 +28,7 @@ import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInvestisseurRouteImport } from './routes/_authenticated/investisseur'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -63,11 +63,6 @@ const ConnexionRoute = ConnexionRouteImport.update({
 const DiagnosticRoute = DiagnosticRouteImport.update({
   id: '/diagnostic',
   path: '/diagnostic',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EcosystemeRoute = EcosystemeRouteImport.update({
-  id: '/ecosysteme',
-  path: '/ecosysteme',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FormationsRoute = FormationsRouteImport.update({
@@ -138,6 +133,11 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const EcosystemeIndexRoute = EcosystemeIndexRouteImport.update({
+  id: '/ecosysteme/',
+  path: '/ecosysteme/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
   path: '/opportunites/',
@@ -177,7 +177,6 @@ export interface FileRoutesByFullPath {
   '/actualites': typeof ActualitesRoute
   '/connexion': typeof ConnexionRoute
   '/diagnostic': typeof DiagnosticRoute
-  '/ecosysteme': typeof EcosystemeRoute
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
@@ -193,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/profil': typeof AuthenticatedProfilRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/ecosysteme/': typeof EcosystemeIndexRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
   '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
@@ -204,7 +204,6 @@ export interface FileRoutesByTo {
   '/actualites': typeof ActualitesRoute
   '/connexion': typeof ConnexionRoute
   '/diagnostic': typeof DiagnosticRoute
-  '/ecosysteme': typeof EcosystemeRoute
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
@@ -220,6 +219,7 @@ export interface FileRoutesByTo {
   '/profil': typeof AuthenticatedProfilRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/ecosysteme': typeof EcosystemeIndexRoute
   '/opportunites': typeof OpportunitesIndexRoute
   '/startups': typeof StartupsIndexRoute
   '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
@@ -233,7 +233,6 @@ export interface FileRoutesById {
   '/actualites': typeof ActualitesRoute
   '/connexion': typeof ConnexionRoute
   '/diagnostic': typeof DiagnosticRoute
-  '/ecosysteme': typeof EcosystemeRoute
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
@@ -249,6 +248,7 @@ export interface FileRoutesById {
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/ecosysteme/': typeof EcosystemeIndexRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
   '/_authenticated/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
@@ -262,7 +262,6 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/connexion'
     | '/diagnostic'
-    | '/ecosysteme'
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
@@ -278,6 +277,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/opportunites/$id'
     | '/startups/$id'
+    | '/ecosysteme/'
     | '/opportunites/'
     | '/startups/'
     | '/mes-candidatures/$id'
@@ -289,7 +289,6 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/connexion'
     | '/diagnostic'
-    | '/ecosysteme'
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
@@ -305,6 +304,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/opportunites/$id'
     | '/startups/$id'
+    | '/ecosysteme'
     | '/opportunites'
     | '/startups'
     | '/mes-candidatures/$id'
@@ -317,7 +317,6 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/connexion'
     | '/diagnostic'
-    | '/ecosysteme'
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
@@ -333,6 +332,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profil'
     | '/opportunites/$id'
     | '/startups/$id'
+    | '/ecosysteme/'
     | '/opportunites/'
     | '/startups/'
     | '/_authenticated/mes-candidatures/$id'
@@ -346,7 +346,6 @@ export interface RootRouteChildren {
   ActualitesRoute: typeof ActualitesRoute
   ConnexionRoute: typeof ConnexionRoute
   DiagnosticRoute: typeof DiagnosticRoute
-  EcosystemeRoute: typeof EcosystemeRoute
   FormationsRoute: typeof FormationsRoute
   InscriptionRoute: typeof InscriptionRoute
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
@@ -354,6 +353,7 @@ export interface RootRouteChildren {
   RessourcesRoute: typeof RessourcesRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
+  EcosystemeIndexRoute: typeof EcosystemeIndexRoute
   OpportunitesIndexRoute: typeof OpportunitesIndexRoute
   StartupsIndexRoute: typeof StartupsIndexRoute
 }
@@ -400,13 +400,6 @@ declare module '@tanstack/react-router' {
       path: '/diagnostic'
       fullPath: '/diagnostic'
       preLoaderRoute: typeof DiagnosticRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ecosysteme': {
-      id: '/ecosysteme'
-      path: '/ecosysteme'
-      fullPath: '/ecosysteme'
-      preLoaderRoute: typeof EcosystemeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/formations': {
@@ -500,6 +493,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/ecosysteme/': {
+      id: '/ecosysteme/'
+      path: '/ecosysteme'
+      fullPath: '/ecosysteme/'
+      preLoaderRoute: typeof EcosystemeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -582,7 +582,6 @@ const rootRouteChildren: RootRouteChildren = {
   ActualitesRoute: ActualitesRoute,
   ConnexionRoute: ConnexionRoute,
   DiagnosticRoute: DiagnosticRoute,
-  EcosystemeRoute: EcosystemeRoute,
   FormationsRoute: FormationsRoute,
   InscriptionRoute: InscriptionRoute,
   MotDePasseOublieRoute: MotDePasseOublieRoute,
@@ -590,6 +589,7 @@ const rootRouteChildren: RootRouteChildren = {
   RessourcesRoute: RessourcesRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
+  EcosystemeIndexRoute: EcosystemeIndexRoute,
   OpportunitesIndexRoute: OpportunitesIndexRoute,
   StartupsIndexRoute: StartupsIndexRoute,
 }

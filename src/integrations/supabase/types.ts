@@ -619,6 +619,15 @@ export type Database = {
         Args: { p_form: Json; p_id: string }
         Returns: string
       }
+      save_candidate_application: {
+        Args: {
+          p_answers: Json
+          p_id: string
+          p_pitch: string
+          p_submit?: boolean
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin"

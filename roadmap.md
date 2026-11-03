@@ -18,3 +18,9 @@
   - [ ] Durcissement identifié du Lot B : invariant de publication et changement de statut atomique (actuellement contrôle serveur puis UPDATE séparé) ; aucune migration ajoutée dans ce lot.
 - [ ] Lot D — favoris : boutons/cartes/fiche, page privée et fonctions owner-scoped implémentés ; 5 tests de règles, page vide authentifiée vérifiée. Ajout/relecture/retrait en réel et isolation non-admin bloqués par base vide et second compte absent.
 - [ ] Lots D–F — favoris, candidatures, suivi.
+- [ ] Lot Candidatures — implémenté, validation complète ouverte.
+  - [x] Schéma réel inspecté ; migrations additives 0006/0007 appliquées et présence vérifiée ; unique utilisateur/opportunité conservé, RLS intactes, audit sans écriture utilisateur, garde review réservée aux admins confirmés.
+  - [x] Fonctions authentifiées et validations : 86/86 Vitest, bun test ciblé 12/12, lint ciblé propre ; compilation/typecheck automatiques build OK. Lint global : 1152 erreurs de formatage et 10 avertissements préexistants/non corrigés hors périmètre.
+  - [x] Aperçu avec session admin existante à 1280/390 px : dashboard → Mes candidatures, listes candidat/admin vides, dossier absent en erreur sûre ; visiteur redirigé connexion, aucun débordement ni erreur runtime. 9 contrôles API réels de refus/lecture vide réussis, aucune ligne créée.
+  - [ ] Parcours dossier rempli, critères, soumission/retrait/décision/audit et concurrence en réel : aucune opportunité disponible. Isolation candidat A/B et refus non-admin en session réelle : un seul compte admin, aucun compte créé. Tests de handlers en mémoire ne remplacent pas ces contrôles.
+  - [ ] Pièces jointes non implémentées : aucun stockage privé configuré. Aucun statut « informations complémentaires » ajouté (absent du modèle). Aucun envoi externe, changement Growth/Header ni publication.

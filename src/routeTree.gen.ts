@@ -22,6 +22,7 @@ import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oubl
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminCandidaturesRouteImport } from './routes/_authenticated/admin-candidatures'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedFavorisRouteImport } from './routes/_authenticated/favoris'
 import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated/growth'
@@ -32,6 +33,8 @@ import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.ind
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
 import { Route as StartupsIdRouteImport } from './routes/startups.$id'
+import { Route as AuthenticatedMesCandidaturesIndexRouteImport } from './routes/_authenticated/mes-candidatures.index'
+import { Route as AuthenticatedMesCandidaturesIdRouteImport } from './routes/_authenticated/mes-candidatures.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -97,6 +100,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminCandidaturesRoute =
+  AuthenticatedAdminCandidaturesRouteImport.update({
+    id: '/admin-candidatures',
+    path: '/admin-candidatures',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -149,6 +158,18 @@ const StartupsIdRoute = StartupsIdRouteImport.update({
   path: '/startups/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMesCandidaturesIndexRoute =
+  AuthenticatedMesCandidaturesIndexRouteImport.update({
+    id: '/mes-candidatures/',
+    path: '/mes-candidatures/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMesCandidaturesIdRoute =
+  AuthenticatedMesCandidaturesIdRouteImport.update({
+    id: '/mes-candidatures/$id',
+    path: '/mes-candidatures/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -163,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
   '/growth': typeof AuthenticatedGrowthRoute
@@ -173,6 +195,8 @@ export interface FileRoutesByFullPath {
   '/startups/$id': typeof StartupsIdRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
+  '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
+  '/mes-candidatures/': typeof AuthenticatedMesCandidaturesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -187,6 +211,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
   '/growth': typeof AuthenticatedGrowthRoute
@@ -197,6 +222,8 @@ export interface FileRoutesByTo {
   '/startups/$id': typeof StartupsIdRoute
   '/opportunites': typeof OpportunitesIndexRoute
   '/startups': typeof StartupsIndexRoute
+  '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
+  '/mes-candidatures': typeof AuthenticatedMesCandidaturesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -213,6 +240,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/favoris': typeof AuthenticatedFavorisRoute
   '/_authenticated/growth': typeof AuthenticatedGrowthRoute
@@ -223,6 +251,8 @@ export interface FileRoutesById {
   '/startups/$id': typeof StartupsIdRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
+  '/_authenticated/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
+  '/_authenticated/mes-candidatures/': typeof AuthenticatedMesCandidaturesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -239,6 +269,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-candidatures'
     | '/dashboard'
     | '/favoris'
     | '/growth'
@@ -249,6 +280,8 @@ export interface FileRouteTypes {
     | '/startups/$id'
     | '/opportunites/'
     | '/startups/'
+    | '/mes-candidatures/$id'
+    | '/mes-candidatures/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -263,6 +296,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-candidatures'
     | '/dashboard'
     | '/favoris'
     | '/growth'
@@ -273,6 +307,8 @@ export interface FileRouteTypes {
     | '/startups/$id'
     | '/opportunites'
     | '/startups'
+    | '/mes-candidatures/$id'
+    | '/mes-candidatures'
   id:
     | '__root__'
     | '/'
@@ -288,6 +324,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/_authenticated/admin'
+    | '/_authenticated/admin-candidatures'
     | '/_authenticated/dashboard'
     | '/_authenticated/favoris'
     | '/_authenticated/growth'
@@ -298,6 +335,8 @@ export interface FileRouteTypes {
     | '/startups/$id'
     | '/opportunites/'
     | '/startups/'
+    | '/_authenticated/mes-candidatures/$id'
+    | '/_authenticated/mes-candidatures/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -412,6 +451,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin-candidatures': {
+      id: '/_authenticated/admin-candidatures'
+      path: '/admin-candidatures'
+      fullPath: '/admin-candidatures'
+      preLoaderRoute: typeof AuthenticatedAdminCandidaturesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -482,27 +528,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartupsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/mes-candidatures/': {
+      id: '/_authenticated/mes-candidatures/'
+      path: '/mes-candidatures'
+      fullPath: '/mes-candidatures/'
+      preLoaderRoute: typeof AuthenticatedMesCandidaturesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-candidatures/$id': {
+      id: '/_authenticated/mes-candidatures/$id'
+      path: '/mes-candidatures/$id'
+      fullPath: '/mes-candidatures/$id'
+      preLoaderRoute: typeof AuthenticatedMesCandidaturesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminCandidaturesRoute: typeof AuthenticatedAdminCandidaturesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedFavorisRoute: typeof AuthenticatedFavorisRoute
   AuthenticatedGrowthRoute: typeof AuthenticatedGrowthRoute
   AuthenticatedInvestisseurRoute: typeof AuthenticatedInvestisseurRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedMesCandidaturesIdRoute: typeof AuthenticatedMesCandidaturesIdRoute
+  AuthenticatedMesCandidaturesIndexRoute: typeof AuthenticatedMesCandidaturesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminCandidaturesRoute: AuthenticatedAdminCandidaturesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedFavorisRoute: AuthenticatedFavorisRoute,
   AuthenticatedGrowthRoute: AuthenticatedGrowthRoute,
   AuthenticatedInvestisseurRoute: AuthenticatedInvestisseurRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedMesCandidaturesIdRoute: AuthenticatedMesCandidaturesIdRoute,
+  AuthenticatedMesCandidaturesIndexRoute:
+    AuthenticatedMesCandidaturesIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

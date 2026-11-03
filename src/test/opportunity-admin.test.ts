@@ -15,6 +15,7 @@ const valid = {
 };
 
 describe("Formulaire opportunité", () => {
+  it("refuse les dates normalisées hors calendrier", () => expect(opportunityFormSchema.safeParse({ ...valid, deadline: "2026-02-30" }).success).toBe(false));
   it("accepte un formulaire complet", () =>
     expect(opportunityFormSchema.safeParse(valid).success).toBe(true));
   it("refuse un lien non http(s)", () =>

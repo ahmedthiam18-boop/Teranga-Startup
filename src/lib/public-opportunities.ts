@@ -5,7 +5,7 @@ export type PublicSearch = {
   q?: string;
   type?: (typeof OPPORTUNITY_TYPES)[number];
   region?: string;
-  page?: number;
+  page?: number | undefined;
 };
 export function parsePublicSearch(input: Record<string, unknown>): PublicSearch {
   const q = typeof input["q"] === "string" ? input["q"].trim().slice(0, 100) : "";

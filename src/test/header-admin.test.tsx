@@ -10,19 +10,44 @@ const auth = vi.hoisted(() => ({
   error: false,
 }));
 vi.mock("@/lib/auth", () => ({
-  useAuth: () => ({ session: auth.signedIn ? { user: { id: "confirmed-user" } } : null, loading: auth.loading }),
-  useIsAdmin: () => ({ data: auth.admin, isError: auth.error, isFetching: false, refetch: vi.fn() }),
+  useAuth: () => ({
+    session: auth.signedIn ? { user: { id: "confirmed-user" } } : null,
+    loading: auth.loading,
+  }),
+  useIsAdmin: () => ({
+    data: auth.admin,
+    isError: auth.error,
+    isFetching: false,
+    refetch: vi.fn(),
+  }),
 }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { signOut: vi.fn() } } }));
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(),
-  Link: ({ to, children, onClick, title }: { to: string; children: ReactNode; onClick?: () => void; title?: string }) =>
-    <a href={to} onClick={onClick} title={title}>{children}</a>,
+  Link: ({
+    to,
+    children,
+    onClick,
+    title,
+  }: {
+    to: string;
+    children: ReactNode;
+    onClick?: () => void;
+    title?: string;
+  }) => (
+    <a href={to} onClick={onClick} title={title}>
+      {children}
+    </a>
+  ),
 }));
 import { Header } from "@/components/teranga/Header";
 
 function renderHeader() {
-  return render(<QueryClientProvider client={new QueryClient()}><Header /></QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Header />
+    </QueryClientProvider>,
+  );
 }
 afterEach(() => {
   cleanup();
@@ -32,9 +57,15 @@ describe("Header administrator affordance", () => {
   it("offers Growth to a confirmed admin before and after opening the menu", () => {
     auth.admin = true;
     renderHeader();
-    expect(screen.getAllByRole("link", { name: "Administration", exact: true }).every(link => link.getAttribute("href") === "/growth")).toBe(true);
+    expect(
+      screen
+        .getAllByRole("link", { name: "Administration", exact: true })
+        .every((link) => link.getAttribute("href") === "/growth"),
+    ).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    expect(screen.getAllByRole("link", { name: "Administration", exact: true }).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole("link", { name: "Administration", exact: true }).length,
+    ).toBeGreaterThan(0);
     fireEvent.click(screen.getAllByRole("link", { name: "Administration", exact: true })[0]);
     expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
   });
@@ -44,7 +75,7 @@ describe("Header administrator affordance", () => {
     { admin: true, signedIn: false, loading: false, error: false },
     { admin: true, signedIn: true, loading: true, error: false },
     { admin: true, signedIn: true, loading: false, error: true },
-  ])("does not expose Administration without current confirmation: %j", state => {
+  ])("does not expose Administration without current confirmation: %j", (state) => {
     Object.assign(auth, state);
     renderHeader();
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
@@ -54,7 +85,13 @@ describe("Header administrator affordance", () => {
     const view = renderHeader();
     expect(screen.queryAllByRole("link", { name: "Administration", exact: true })).toHaveLength(0);
     auth.admin = true;
-    view.rerender(<QueryClientProvider client={new QueryClient()}><Header /></QueryClientProvider>);
-    expect(screen.getAllByRole("link", { name: "Administration", exact: true }).length).toBeGreaterThan(0);
+    view.rerender(
+      <QueryClientProvider client={new QueryClient()}>
+        <Header />
+      </QueryClientProvider>,
+    );
+    expect(
+      screen.getAllByRole("link", { name: "Administration", exact: true }).length,
+    ).toBeGreaterThan(0);
   });
 });

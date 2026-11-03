@@ -106,7 +106,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
       <div className="container-page flex min-h-16 items-center justify-between gap-4 py-2">
-        <div className="shrink-0"><Logo /></div>
+        <div className="shrink-0">
+          <Logo />
+        </div>
         <nav className="hidden min-w-0 flex-wrap items-center gap-1 xl:flex">
           {NAV.map((n) => (
             <Link
@@ -135,8 +137,14 @@ export function Header() {
       {showAdmin && (
         <div className="container-page border-t py-2 xl:hidden">
           <Button asChild variant="ghost" className="w-full justify-start">
-            <Link to="/growth" search={{ view: "overview" }} onClick={() => setOpen(false)} title="TERANGA GROWTH AI">
-              <ShieldCheck className="h-4 w-4" />Administration
+            <Link
+              to="/growth"
+              search={{ view: "overview" }}
+              onClick={() => setOpen(false)}
+              title="TERANGA GROWTH AI"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              Administration
             </Link>
           </Button>
         </div>

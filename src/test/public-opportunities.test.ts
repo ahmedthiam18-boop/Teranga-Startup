@@ -83,7 +83,7 @@ describe("Public readers", () => {
   it("filters published rows, searches and paginates 12 results", async () => {
     const { db, calls } = mockDb({
       data: [row, { ...row, status: "draft" }],
-      count: 1,
+      count: 13,
       error: null,
     });
     const result = await readPublicList(db, {
@@ -102,6 +102,11 @@ describe("Public readers", () => {
   it("returns an honest empty list", async () => {
     const { db } = mockDb({ data: [], count: 0, error: null });
     expect(await readPublicList(db, {})).toEqual({ items: [], total: 0 });
+  });
+  it("does not request a range beyond available rows", async () => {
+    const { db, calls } = mockDb({ data: [], count: 0, error: null });
+    expect(await readPublicList(db, { page: 2 })).toEqual({ items: [], total: 0 });
+    expect(calls).not.toContainEqual(["range", 12, 23]);
   });
   it("detail requires published status and rejects a hidden response", async () => {
     const { db, calls } = mockDb({ data: { ...row, status: "archived" }, error: null });

@@ -21,7 +21,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         void qc.invalidateQueries({ queryKey: ["permissions", "admin"] });
       }
     });
-    supabase.auth.getSession().then(({ data: d }) => setState({ session: d.session, loading: false }));
+    supabase.auth
+      .getSession()
+      .then(({ data: d }) => setState({ session: d.session, loading: false }));
     return () => data.subscription.unsubscribe();
   }, [qc]);
   return <Ctx.Provider value={state}>{children}</Ctx.Provider>;
@@ -37,7 +39,11 @@ export function useProfile() {
     enabled: !!uid,
     queryFn: async (): Promise<Profile | null> => {
       if (!uid) return null;
-      const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", uid)
+        .maybeSingle();
       if (error) throw error;
       return data;
     },

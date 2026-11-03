@@ -11,13 +11,15 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => mocks.checkRole }));
 vi.mock("@/lib/admin-role.functions", () => ({ getMyAdminRole: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { auth: {
-    getSession: async () => ({ data: { session: mocks.session } }),
-    onAuthStateChange: (callback: typeof mocks.authCallback) => {
-      mocks.authCallback = callback;
-      return { data: { subscription: { unsubscribe: vi.fn() } } };
+  supabase: {
+    auth: {
+      getSession: async () => ({ data: { session: mocks.session } }),
+      onAuthStateChange: (callback: typeof mocks.authCallback) => {
+        mocks.authCallback = callback;
+        return { data: { subscription: { unsubscribe: vi.fn() } } };
+      },
     },
-  } },
+  },
 }));
 
 import { AuthProvider, useIsAdmin } from "@/lib/auth";
@@ -25,7 +27,11 @@ import { AuthProvider, useIsAdmin } from "@/lib/auth";
 function setup() {
   const client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } });
   function wrapper({ children }: { children: ReactNode }) {
-    return <QueryClientProvider client={client}><AuthProvider>{children}</AuthProvider></QueryClientProvider>;
+    return (
+      <QueryClientProvider client={client}>
+        <AuthProvider>{children}</AuthProvider>
+      </QueryClientProvider>
+    );
   }
   return renderHook(() => useIsAdmin(), { wrapper });
 }
@@ -44,7 +50,8 @@ describe("Authenticated admin permission detection", () => {
     await waitFor(() => expect(result.current.data).toBe(true));
   });
   it("retries a transient failure instead of storing false", async () => {
-    mocks.checkRole.mockRejectedValueOnce(new Error("temporary"))
+    mocks.checkRole
+      .mockRejectedValueOnce(new Error("temporary"))
       .mockResolvedValue({ userId: "admin-user", isAdmin: true });
     const { result } = setup();
     await waitFor(() => expect(result.current.data).toBe(true));
@@ -56,7 +63,9 @@ describe("Authenticated admin permission detection", () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.data).toBeUndefined();
     mocks.checkRole.mockResolvedValue({ userId: "admin-user", isAdmin: true });
-    await act(async () => { await result.current.refetch(); });
+    await act(async () => {
+      await result.current.refetch();
+    });
     expect(result.current.data).toBe(true);
   });
   it("does not reuse admin permissions for a different session", async () => {

@@ -8,7 +8,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/lib/auth";
 
 /** Show the admin link only once the role check has positively confirmed admin. */
-export function shouldShowAdminLink(signedIn: boolean, isAdmin: boolean | undefined, roleError = false) {
+export function shouldShowAdminLink(
+  signedIn: boolean,
+  isAdmin: boolean | undefined,
+  roleError = false,
+) {
   return signedIn && isAdmin === true && !roleError;
 }
 

@@ -15,13 +15,13 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
-import { Route as EcosystemeRouteImport } from './routes/ecosysteme'
 import { Route as FormationsRouteImport } from './routes/formations'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminAnnuaireRouteImport } from './routes/_authenticated/admin-annuaire'
 import { Route as AuthenticatedAdminCandidaturesRouteImport } from './routes/_authenticated/admin-candidatures'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedFavorisRouteImport } from './routes/_authenticated/favoris'
@@ -29,6 +29,8 @@ import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInvestisseurRouteImport } from './routes/_authenticated/investisseur'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
+import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -65,11 +67,6 @@ const DiagnosticRoute = DiagnosticRouteImport.update({
   path: '/diagnostic',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EcosystemeRoute = EcosystemeRouteImport.update({
-  id: '/ecosysteme',
-  path: '/ecosysteme',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FormationsRoute = FormationsRouteImport.update({
   id: '/formations',
   path: '/formations',
@@ -100,6 +97,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminAnnuaireRoute =
+  AuthenticatedAdminAnnuaireRouteImport.update({
+    id: '/admin-annuaire',
+    path: '/admin-annuaire',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminCandidaturesRoute =
   AuthenticatedAdminCandidaturesRouteImport.update({
     id: '/admin-candidatures',
@@ -137,6 +140,16 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const EcosystemeIndexRoute = EcosystemeIndexRouteImport.update({
+  id: '/ecosysteme/',
+  path: '/ecosysteme/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcosystemeSlugRoute = EcosystemeSlugRouteImport.update({
+  id: '/ecosysteme/$slug',
+  path: '/ecosysteme/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
@@ -177,13 +190,13 @@ export interface FileRoutesByFullPath {
   '/actualites': typeof ActualitesRoute
   '/connexion': typeof ConnexionRoute
   '/diagnostic': typeof DiagnosticRoute
-  '/ecosysteme': typeof EcosystemeRoute
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
@@ -191,8 +204,10 @@ export interface FileRoutesByFullPath {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/ecosysteme/': typeof EcosystemeIndexRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
   '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
@@ -204,13 +219,13 @@ export interface FileRoutesByTo {
   '/actualites': typeof ActualitesRoute
   '/connexion': typeof ConnexionRoute
   '/diagnostic': typeof DiagnosticRoute
-  '/ecosysteme': typeof EcosystemeRoute
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
@@ -218,8 +233,10 @@ export interface FileRoutesByTo {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/ecosysteme': typeof EcosystemeIndexRoute
   '/opportunites': typeof OpportunitesIndexRoute
   '/startups': typeof StartupsIndexRoute
   '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
@@ -233,13 +250,13 @@ export interface FileRoutesById {
   '/actualites': typeof ActualitesRoute
   '/connexion': typeof ConnexionRoute
   '/diagnostic': typeof DiagnosticRoute
-  '/ecosysteme': typeof EcosystemeRoute
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/_authenticated/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/favoris': typeof AuthenticatedFavorisRoute
@@ -247,8 +264,10 @@ export interface FileRoutesById {
   '/_authenticated/investisseur': typeof AuthenticatedInvestisseurRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/ecosysteme/': typeof EcosystemeIndexRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
   '/_authenticated/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
@@ -262,13 +281,13 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/connexion'
     | '/diagnostic'
-    | '/ecosysteme'
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-annuaire'
     | '/admin-candidatures'
     | '/dashboard'
     | '/favoris'
@@ -276,8 +295,10 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/ecosysteme/$slug'
     | '/opportunites/$id'
     | '/startups/$id'
+    | '/ecosysteme/'
     | '/opportunites/'
     | '/startups/'
     | '/mes-candidatures/$id'
@@ -289,13 +310,13 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/connexion'
     | '/diagnostic'
-    | '/ecosysteme'
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-annuaire'
     | '/admin-candidatures'
     | '/dashboard'
     | '/favoris'
@@ -303,8 +324,10 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/ecosysteme/$slug'
     | '/opportunites/$id'
     | '/startups/$id'
+    | '/ecosysteme'
     | '/opportunites'
     | '/startups'
     | '/mes-candidatures/$id'
@@ -317,13 +340,13 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/connexion'
     | '/diagnostic'
-    | '/ecosysteme'
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
     | '/reset-password'
     | '/ressources'
     | '/_authenticated/admin'
+    | '/_authenticated/admin-annuaire'
     | '/_authenticated/admin-candidatures'
     | '/_authenticated/dashboard'
     | '/_authenticated/favoris'
@@ -331,8 +354,10 @@ export interface FileRouteTypes {
     | '/_authenticated/investisseur'
     | '/_authenticated/notifications'
     | '/_authenticated/profil'
+    | '/ecosysteme/$slug'
     | '/opportunites/$id'
     | '/startups/$id'
+    | '/ecosysteme/'
     | '/opportunites/'
     | '/startups/'
     | '/_authenticated/mes-candidatures/$id'
@@ -346,14 +371,15 @@ export interface RootRouteChildren {
   ActualitesRoute: typeof ActualitesRoute
   ConnexionRoute: typeof ConnexionRoute
   DiagnosticRoute: typeof DiagnosticRoute
-  EcosystemeRoute: typeof EcosystemeRoute
   FormationsRoute: typeof FormationsRoute
   InscriptionRoute: typeof InscriptionRoute
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
+  EcosystemeSlugRoute: typeof EcosystemeSlugRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
+  EcosystemeIndexRoute: typeof EcosystemeIndexRoute
   OpportunitesIndexRoute: typeof OpportunitesIndexRoute
   StartupsIndexRoute: typeof StartupsIndexRoute
 }
@@ -402,13 +428,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiagnosticRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ecosysteme': {
-      id: '/ecosysteme'
-      path: '/ecosysteme'
-      fullPath: '/ecosysteme'
-      preLoaderRoute: typeof EcosystemeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/formations': {
       id: '/formations'
       path: '/formations'
@@ -449,6 +468,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin-annuaire': {
+      id: '/_authenticated/admin-annuaire'
+      path: '/admin-annuaire'
+      fullPath: '/admin-annuaire'
+      preLoaderRoute: typeof AuthenticatedAdminAnnuaireRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin-candidatures': {
@@ -500,6 +526,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/ecosysteme/': {
+      id: '/ecosysteme/'
+      path: '/ecosysteme'
+      fullPath: '/ecosysteme/'
+      preLoaderRoute: typeof EcosystemeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecosysteme/$slug': {
+      id: '/ecosysteme/$slug'
+      path: '/ecosysteme/$slug'
+      fullPath: '/ecosysteme/$slug'
+      preLoaderRoute: typeof EcosystemeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -547,6 +587,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminAnnuaireRoute: typeof AuthenticatedAdminAnnuaireRoute
   AuthenticatedAdminCandidaturesRoute: typeof AuthenticatedAdminCandidaturesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedFavorisRoute: typeof AuthenticatedFavorisRoute
@@ -560,6 +601,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminAnnuaireRoute: AuthenticatedAdminAnnuaireRoute,
   AuthenticatedAdminCandidaturesRoute: AuthenticatedAdminCandidaturesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedFavorisRoute: AuthenticatedFavorisRoute,
@@ -582,14 +624,15 @@ const rootRouteChildren: RootRouteChildren = {
   ActualitesRoute: ActualitesRoute,
   ConnexionRoute: ConnexionRoute,
   DiagnosticRoute: DiagnosticRoute,
-  EcosystemeRoute: EcosystemeRoute,
   FormationsRoute: FormationsRoute,
   InscriptionRoute: InscriptionRoute,
   MotDePasseOublieRoute: MotDePasseOublieRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
+  EcosystemeSlugRoute: EcosystemeSlugRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
+  EcosystemeIndexRoute: EcosystemeIndexRoute,
   OpportunitesIndexRoute: OpportunitesIndexRoute,
   StartupsIndexRoute: StartupsIndexRoute,
 }

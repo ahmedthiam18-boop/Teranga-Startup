@@ -30,7 +30,10 @@ export const Route = createFileRoute("/_authenticated/admin-annuaire")({
   head: () => ({
     meta: [
       { title: "File de vérification de l'annuaire — TERANGA STARTUP" },
-      { name: "description", content: "Référencer, vérifier, valider et publier les structures de l'annuaire." },
+      {
+        name: "description",
+        content: "Référencer, vérifier, valider et publier les structures de l'annuaire.",
+      },
       { property: "og:title", content: "File de vérification de l'annuaire — TERANGA STARTUP" },
       { property: "og:description", content: "Gestion des fiches de l'écosystème." },
       { property: "og:type", content: "website" },
@@ -62,7 +65,11 @@ function AdminDirectory() {
   const [reviewing, setReviewing] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<OrgStatus | "all">("all");
-  const query = useQuery({ queryKey: ["admin-orgs"], queryFn: () => list(), enabled: admin.data === true });
+  const query = useQuery({
+    queryKey: ["admin-orgs"],
+    queryFn: () => list(),
+    enabled: admin.data === true,
+  });
 
   if (admin.isPending)
     return (
@@ -108,8 +115,19 @@ function AdminDirectory() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <Input className="max-w-xs" placeholder="Rechercher une fiche" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Rechercher" />
-          <Button onClick={() => { setReviewing(null); setEditing("new"); }}>
+          <Input
+            className="max-w-xs"
+            placeholder="Rechercher une fiche"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Rechercher"
+          />
+          <Button
+            onClick={() => {
+              setReviewing(null);
+              setEditing("new");
+            }}
+          >
             <Plus />
             Nouvelle fiche
           </Button>
@@ -118,19 +136,34 @@ function AdminDirectory() {
           </Button>
         </div>
         {editing && (
-          <OrgEditor key={editing === "new" ? "new" : editing.id} row={editing === "new" ? undefined : editing} onDone={() => setEditing(null)} />
+          <OrgEditor
+            key={editing === "new" ? "new" : editing.id}
+            row={editing === "new" ? undefined : editing}
+            onDone={() => setEditing(null)}
+          />
         )}
-        {current && !editing && <ControlSheet key={current.id} row={current} onClose={() => setReviewing(null)} />}
+        {current && !editing && (
+          <ControlSheet key={current.id} row={current} onClose={() => setReviewing(null)} />
+        )}
         {query.isPending ? (
-          <p className="flex items-center gap-2"><Loader2 className="animate-spin" />Chargement…</p>
+          <p className="flex items-center gap-2">
+            <Loader2 className="animate-spin" />
+            Chargement…
+          </p>
         ) : query.error ? (
           <div className="space-y-3">
-            <p role="alert" className="text-destructive">Impossible de charger les fiches.</p>
-            <Button variant="outline" onClick={() => void query.refetch()}>Réessayer</Button>
+            <p role="alert" className="text-destructive">
+              Impossible de charger les fiches.
+            </p>
+            <Button variant="outline" onClick={() => void query.refetch()}>
+              Réessayer
+            </Button>
           </div>
         ) : rows.length === 0 ? (
           <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
-            {all.length ? "Aucune fiche dans cette vue." : "Aucune fiche pour l'instant. Ajoutez une structure uniquement à partir d'une source officielle."}
+            {all.length
+              ? "Aucune fiche dans cette vue."
+              : "Aucune fiche pour l'instant. Ajoutez une structure uniquement à partir d'une source officielle."}
           </p>
         ) : (
           <ul className="divide-y rounded-xl border bg-card">
@@ -141,14 +174,36 @@ function AdminDirectory() {
                   <div className="min-w-0 flex-1">
                     <p className="break-words font-semibold text-primary-deep">{r.name}</p>
                     <p className="text-sm text-muted-foreground">
-                      {ORG_CATEGORY_LABEL[r.category as OrgCategory]} · {missing ? `${missing} point(s) de contrôle manquant(s)` : "contrôle complet"}
+                      {ORG_CATEGORY_LABEL[r.category as OrgCategory]} ·{" "}
+                      {missing ? `${missing} point(s) de contrôle manquant(s)` : "contrôle complet"}
                     </p>
-                    {r.review_reason && <p className="mt-1 text-sm text-destructive">À compléter : {r.review_reason}</p>}
+                    {r.review_reason && (
+                      <p className="mt-1 text-sm text-destructive">
+                        À compléter : {r.review_reason}
+                      </p>
+                    )}
                   </div>
                   <StatusPill status={r.status as OrgStatus} />
-                  <Button size="sm" onClick={() => { setEditing(null); setReviewing(r.id); }}>Fiche de contrôle</Button>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      setEditing(null);
+                      setReviewing(r.id);
+                    }}
+                  >
+                    Fiche de contrôle
+                  </Button>
                   {(r.status === "draft" || r.status === "pending_review") && (
-                    <Button size="sm" variant="outline" onClick={() => { setReviewing(null); setEditing(r); }}>Modifier</Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setReviewing(null);
+                        setEditing(r);
+                      }}
+                    >
+                      Modifier
+                    </Button>
                   )}
                 </li>
               );
@@ -162,19 +217,30 @@ function AdminDirectory() {
 
 function StatusPill({ status }: { status: OrgStatus }) {
   const cls =
-    status === "published" ? "bg-primary text-primary-foreground"
-    : status === "verified" ? "bg-secondary text-primary"
-    : status === "pending_review" ? "bg-accent text-accent-foreground"
-    : status === "archived" ? "bg-muted text-muted-foreground"
-    : "bg-gold-soft text-gold-foreground";
-  return <span className={`rounded-md px-2 py-1 text-xs font-semibold ${cls}`}>{ORG_STATUS_LABEL[status]}</span>;
+    status === "published"
+      ? "bg-primary text-primary-foreground"
+      : status === "verified"
+        ? "bg-secondary text-primary"
+        : status === "pending_review"
+          ? "bg-accent text-accent-foreground"
+          : status === "archived"
+            ? "bg-muted text-muted-foreground"
+            : "bg-gold-soft text-gold-foreground";
+  return (
+    <span className={`rounded-md px-2 py-1 text-xs font-semibold ${cls}`}>
+      {ORG_STATUS_LABEL[status]}
+    </span>
+  );
 }
 
 function ControlSheet({ row, onClose }: { row: Row; onClose: () => void }) {
   const qc = useQueryClient();
   const transition = useServerFn(transitionOrg);
   const events = useServerFn(listOrgEvents);
-  const history = useQuery({ queryKey: ["admin-org-events", row.id], queryFn: () => events({ data: { id: row.id } }) });
+  const history = useQuery({
+    queryKey: ["admin-org-events", row.id],
+    queryFn: () => events({ data: { id: row.id } }),
+  });
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const status = row.status as OrgStatus;
@@ -206,41 +272,84 @@ function ControlSheet({ row, onClose }: { row: Row; onClose: () => void }) {
   const info = (label: string, value: ReactNode) => (
     <div className="min-w-0">
       <dt className="text-xs uppercase text-muted-foreground">{label}</dt>
-      <dd className="break-words text-sm">{value || <span className="text-destructive">Non renseigné</span>}</dd>
+      <dd className="break-words text-sm">
+        {value || <span className="text-destructive">Non renseigné</span>}
+      </dd>
     </div>
   );
   return (
     <section aria-label="Fiche de contrôle" className="space-y-5 rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="break-words text-xl">Fiche de contrôle — {row.name}</h2>
-        <div className="flex items-center gap-2"><StatusPill status={status} /><Button size="sm" variant="ghost" onClick={onClose}>Fermer</Button></div>
+        <div className="flex items-center gap-2">
+          <StatusPill status={status} />
+          <Button size="sm" variant="ghost" onClick={onClose}>
+            Fermer
+          </Button>
+        </div>
       </div>
       <dl className="grid gap-4 sm:grid-cols-2">
         {info("Identité officielle", row.name)}
         {info("Catégorie", ORG_CATEGORY_LABEL[row.category as OrgCategory])}
         {info("Région / ville", [row.city, row.region].filter(Boolean).join(", "))}
         {info("Site officiel", row.website)}
-        {info("Source URL", row.source_url && <a className="underline" href={row.source_url} target="_blank" rel="noopener noreferrer nofollow">{row.source_url}</a>)}
+        {info(
+          "Source URL",
+          row.source_url && (
+            <a
+              className="underline"
+              href={row.source_url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+            >
+              {row.source_url}
+            </a>
+          ),
+        )}
         {info("Source probante", row.verification_source)}
         {info("Date de vérification", row.verified_at)}
-        {info("Validation admin", row.validated_at ? new Date(row.validated_at).toLocaleString("fr-FR") : "")}
+        {info(
+          "Validation admin",
+          row.validated_at ? new Date(row.validated_at).toLocaleString("fr-FR") : "",
+        )}
         <div className="sm:col-span-2">{info("Description factuelle", row.description)}</div>
       </dl>
       <ul className="grid gap-2 sm:grid-cols-2">
         {checks.map((c) => (
-          <li key={c.key} className={`flex items-center gap-2 text-sm ${c.ok ? "text-primary" : "text-destructive"}`}>
-            {c.ok ? <CheckCircle2 className="size-4" /> : <CircleAlert className="size-4" />} {c.label}
+          <li
+            key={c.key}
+            className={`flex items-center gap-2 text-sm ${c.ok ? "text-primary" : "text-destructive"}`}
+          >
+            {c.ok ? <CheckCircle2 className="size-4" /> : <CircleAlert className="size-4" />}{" "}
+            {c.label}
           </li>
         ))}
       </ul>
-      {row.review_reason && <p className="rounded-lg bg-muted p-3 text-sm">Dernier motif à compléter : {row.review_reason}</p>}
-      {row.internal_notes && <p className="whitespace-pre-line rounded-lg bg-muted p-3 text-sm">Notes internes : {row.internal_notes}</p>}
+      {row.review_reason && (
+        <p className="rounded-lg bg-muted p-3 text-sm">
+          Dernier motif à compléter : {row.review_reason}
+        </p>
+      )}
+      {row.internal_notes && (
+        <p className="whitespace-pre-line rounded-lg bg-muted p-3 text-sm">
+          Notes internes : {row.internal_notes}
+        </p>
+      )}
       <label className="block space-y-1 text-sm">
-        <span className="font-medium">Note / motif (interne, jamais public ; requis pour demander une correction)</span>
-        <Textarea rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
+        <span className="font-medium">
+          Note / motif (interne, jamais public ; requis pour demander une correction)
+        </span>
+        <Textarea
+          rows={2}
+          maxLength={1000}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
       </label>
       {!complete && ORG_TRANSITIONS[status].some((t) => t !== "draft" && t !== "archived") && (
-        <p className="text-sm text-destructive">Contrôle incomplet : complétez la fiche avant de la faire avancer.</p>
+        <p className="text-sm text-destructive">
+          Contrôle incomplet : complétez la fiche avant de la faire avancer.
+        </p>
       )}
       <div className="flex flex-wrap gap-2">
         {ORG_TRANSITIONS[status].map((to) => (
@@ -248,10 +357,20 @@ function ControlSheet({ row, onClose }: { row: Row; onClose: () => void }) {
             key={to}
             size="sm"
             disabled={busy || (!complete && to !== "draft" && to !== "archived")}
-            variant={to === "published" || to === "verified" ? "default" : to === "draft" ? "outline" : "ghost"}
+            variant={
+              to === "published" || to === "verified"
+                ? "default"
+                : to === "draft"
+                  ? "outline"
+                  : "ghost"
+            }
             onClick={() => void go(to)}
           >
-            {needsReason(status, to) ? "Demander une correction" : status === "published" && to === "draft" ? "Dépublier" : ACTION_LABEL[to]}
+            {needsReason(status, to)
+              ? "Demander une correction"
+              : status === "published" && to === "draft"
+                ? "Dépublier"
+                : ACTION_LABEL[to]}
           </Button>
         ))}
       </div>
@@ -265,13 +384,17 @@ function ControlSheet({ row, onClose }: { row: Row; onClose: () => void }) {
           <ol className="space-y-1 text-sm">
             {history.data.map((e) => (
               <li key={e.id}>
-                {new Date(e.created_at).toLocaleString("fr-FR")} : {e.from_status ? ORG_STATUS_LABEL[e.from_status as OrgStatus] : "—"} → {ORG_STATUS_LABEL[e.to_status as OrgStatus]}
+                {new Date(e.created_at).toLocaleString("fr-FR")} :{" "}
+                {e.from_status ? ORG_STATUS_LABEL[e.from_status as OrgStatus] : "—"} →{" "}
+                {ORG_STATUS_LABEL[e.to_status as OrgStatus]}
                 {e.note && ` — ${e.note}`}
               </li>
             ))}
           </ol>
         ) : (
-          <p className="text-sm text-muted-foreground">Aucun changement de statut pour l'instant.</p>
+          <p className="text-sm text-muted-foreground">
+            Aucun changement de statut pour l'instant.
+          </p>
         )}
       </div>
     </section>
@@ -333,31 +456,125 @@ function OrgEditor({ row, onDone }: { row: Row | undefined; onDone: () => void }
     </label>
   );
   return (
-    <form onSubmit={submit} className="grid gap-4 rounded-2xl border bg-card p-5 md:grid-cols-2" noValidate>
-      <h2 className="text-xl md:col-span-2">{row ? "Modifier la fiche" : "Nouvelle fiche (brouillon)"}</h2>
-      {field("name", "Nom officiel *", <Input value={form.name} onChange={(e) => set("name", e.target.value)} />)}
-      {field("slug", "Identifiant d'URL (auto si vide)", <Input value={form.slug} placeholder={slugify(form.name)} onChange={(e) => set("slug", e.target.value)} />)}
-      {field("category", "Catégorie *", (
-        <select className={selectCls} value={form.category} onChange={(e) => set("category", e.target.value as OrgCategory)}>
-          {ORG_CATEGORIES.map((c) => <option key={c} value={c}>{ORG_CATEGORY_LABEL[c]}</option>)}
-        </select>
-      ))}
-      {field("region", "Région", <Input value={form.region} onChange={(e) => set("region", e.target.value)} />)}
-      {field("city", "Ville", <Input value={form.city} onChange={(e) => set("city", e.target.value)} />)}
-      {field("website", "Site officiel", <Input value={form.website} placeholder="https://" onChange={(e) => set("website", e.target.value)} />)}
-      <div className="md:col-span-2">{field("description", "Description factuelle", <Textarea rows={4} value={form.description} onChange={(e) => set("description", e.target.value)} />)}</div>
-      {field("source_url", "Source URL précise (page consultable)", <Input value={form.source_url} placeholder="https://" onChange={(e) => set("source_url", e.target.value)} />)}
-      {field("verification_source", "Source probante (description)", <Input value={form.verification_source} placeholder="Ex. page « À propos » du site officiel" onChange={(e) => set("verification_source", e.target.value)} />)}
-      {field("verified_at", "Date de vérification", <Input type="date" value={form.verified_at} onChange={(e) => set("verified_at", e.target.value)} />)}
-      {field("logo_url", "Logo (URL https officielle, facultatif)", <Input value={form.logo_url} onChange={(e) => set("logo_url", e.target.value)} />)}
+    <form
+      onSubmit={submit}
+      className="grid gap-4 rounded-2xl border bg-card p-5 md:grid-cols-2"
+      noValidate
+    >
+      <h2 className="text-xl md:col-span-2">
+        {row ? "Modifier la fiche" : "Nouvelle fiche (brouillon)"}
+      </h2>
+      {field(
+        "name",
+        "Nom officiel *",
+        <Input value={form.name} onChange={(e) => set("name", e.target.value)} />,
+      )}
+      {field(
+        "slug",
+        "Identifiant d'URL (auto si vide)",
+        <Input
+          value={form.slug}
+          placeholder={slugify(form.name)}
+          onChange={(e) => set("slug", e.target.value)}
+        />,
+      )}
+      {field(
+        "category",
+        "Catégorie *",
+        <select
+          className={selectCls}
+          value={form.category}
+          onChange={(e) => set("category", e.target.value as OrgCategory)}
+        >
+          {ORG_CATEGORIES.map((c) => (
+            <option key={c} value={c}>
+              {ORG_CATEGORY_LABEL[c]}
+            </option>
+          ))}
+        </select>,
+      )}
+      {field(
+        "region",
+        "Région",
+        <Input value={form.region} onChange={(e) => set("region", e.target.value)} />,
+      )}
+      {field(
+        "city",
+        "Ville",
+        <Input value={form.city} onChange={(e) => set("city", e.target.value)} />,
+      )}
+      {field(
+        "website",
+        "Site officiel",
+        <Input
+          value={form.website}
+          placeholder="https://"
+          onChange={(e) => set("website", e.target.value)}
+        />,
+      )}
+      <div className="md:col-span-2">
+        {field(
+          "description",
+          "Description factuelle",
+          <Textarea
+            rows={4}
+            value={form.description}
+            onChange={(e) => set("description", e.target.value)}
+          />,
+        )}
+      </div>
+      {field(
+        "source_url",
+        "Source URL précise (page consultable)",
+        <Input
+          value={form.source_url}
+          placeholder="https://"
+          onChange={(e) => set("source_url", e.target.value)}
+        />,
+      )}
+      {field(
+        "verification_source",
+        "Source probante (description)",
+        <Input
+          value={form.verification_source}
+          placeholder="Ex. page « À propos » du site officiel"
+          onChange={(e) => set("verification_source", e.target.value)}
+        />,
+      )}
+      {field(
+        "verified_at",
+        "Date de vérification",
+        <Input
+          type="date"
+          value={form.verified_at}
+          onChange={(e) => set("verified_at", e.target.value)}
+        />,
+      )}
+      {field(
+        "logo_url",
+        "Logo (URL https officielle, facultatif)",
+        <Input value={form.logo_url} onChange={(e) => set("logo_url", e.target.value)} />,
+      )}
       <label className="space-y-1 text-sm md:col-span-2">
         <span className="font-medium">Notes internes (jamais publiques)</span>
-        <Textarea rows={3} maxLength={4000} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <Textarea
+          rows={3}
+          maxLength={4000}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+        />
       </label>
-      <p className="text-xs text-muted-foreground md:col-span-2">Ne saisissez aucune coordonnée privée (email, téléphone, personne de contact) : les champs de la fiche deviennent publics à la publication.</p>
+      <p className="text-xs text-muted-foreground md:col-span-2">
+        Ne saisissez aucune coordonnée privée (email, téléphone, personne de contact) : les champs
+        de la fiche deviennent publics à la publication.
+      </p>
       <div className="flex gap-3 md:col-span-2">
-        <Button type="submit" disabled={busy}>{busy && <Loader2 className="animate-spin" />}Enregistrer</Button>
-        <Button type="button" variant="ghost" onClick={onDone}>Annuler</Button>
+        <Button type="submit" disabled={busy}>
+          {busy && <Loader2 className="animate-spin" />}Enregistrer
+        </Button>
+        <Button type="button" variant="ghost" onClick={onDone}>
+          Annuler
+        </Button>
       </div>
     </form>
   );

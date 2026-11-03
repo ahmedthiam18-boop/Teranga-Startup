@@ -66,7 +66,7 @@ describe("Authenticated admin permission detection", () => {
     await act(async () => {
       await result.current.refetch();
     });
-    expect(result.current.data).toBe(true);
+    await waitFor(() => expect(result.current.data).toBe(true));
   });
   it("does not reuse admin permissions for a different session", async () => {
     mocks.checkRole.mockResolvedValue({ userId: "admin-user", isAdmin: true });

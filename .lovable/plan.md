@@ -124,3 +124,7 @@ Chaque lot se termine par la compilation, les tests et un parcours Playwright.
 - Tests : Vitest 86/86 ; bun test ciblé 12/12 ; lint ciblé sans erreur/avertissement. Lint global échoue : 1152 erreurs de formatage, 10 avertissements ; pas de refonte hors périmètre. Compilation/typecheck automatiques build OK, aucun lancement manuel conformément aux règles de l’environnement.
 - Navigateur : session admin réelle, vues 1280/390, listes vides et liens, refus visiteur et dossier absent, aucun débordement ni runtime. Neuf contrôles API réels de refus/lecture vide ; absence d’écriture du journal et RLS vérifiées directement. Aucune candidature/opportunité/compte créé.
 - Restent ouverts : dossier rempli, soumission/retrait/décision/audit et concurrence en réel (base sans opportunité), isolation A/B et non-admin réel (second compte absent). Tests de validations/handlers en mémoire couvrent les règles mais ne prouvent pas la RLS inter-comptes ni le journal en situation réelle. Lot non coché terminé ; aucun fichier Growth/Header changé, aucune publication ni commit manuel.
+
+
+## État Candidatures (3 nov. 2026)
+Code candidat/admin en place et vérifié par tests/lint/typecheck. Parcours réel bloqué : aucune opportunité publiée, un seul compte. Pièces jointes en attente d’un stockage privé.

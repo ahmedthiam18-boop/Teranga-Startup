@@ -102,6 +102,50 @@ export type Database = {
           },
         ]
       }
+      entrepreneur_profiles: {
+        Row: {
+          created_at: string
+          description: string
+          is_public: boolean
+          region: string
+          sector: string
+          stage: string
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          is_public?: boolean
+          region?: string
+          sector?: string
+          stage?: string
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          is_public?: boolean
+          region?: string
+          sector?: string
+          stage?: string
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "entrepreneur_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       favorites: {
         Row: {
           created_at: string

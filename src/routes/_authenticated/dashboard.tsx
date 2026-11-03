@@ -49,19 +49,17 @@ function DashboardPage() {
   const { session } = useAuth();
   const uid = session?.user.id;
   const profile = useProfile();
+  const loadDiag = useServerFn(getMyDiagnostic);
+  const loadApps = useServerFn(getMyApplications);
   const diag = useQuery({
     queryKey: ["my-diagnostic", uid],
-    queryFn: useServerFn(getMyDiagnostic),
+    queryFn: () => loadDiag(),
     enabled: !!uid,
   });
-  const favs = useQuery({
-    queryKey: ["favorites", uid],
-    queryFn: useServerFn(getMyFavorites),
-    enabled: !!uid,
-  });
+  const favs = useFavorites();
   const apps = useQuery({
-    queryKey: ["my-applications", uid],
-    queryFn: useServerFn(getMyApplications),
+    queryKey: ["applications", uid],
+    queryFn: () => loadApps(),
     enabled: !!uid,
   });
   const first = greetingName(profile.data?.full_name);
@@ -239,9 +237,10 @@ function DashboardPage() {
 }
 
 function SuggestedOrgs({ uid }: { uid: string | undefined }) {
+  const loadOrgs = useServerFn(getDiagnosticOrganizations);
   const orgs = useQuery({
     queryKey: ["diagnostic-organizations", uid],
-    queryFn: useServerFn(getDiagnosticOrganizations),
+    queryFn: () => loadOrgs(),
     enabled: !!uid,
   });
   return (

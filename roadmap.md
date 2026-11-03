@@ -18,3 +18,4 @@
   - [ ] Durcissement identifié du Lot B : invariant de publication et changement de statut atomique (actuellement contrôle serveur puis UPDATE séparé) ; aucune migration ajoutée dans ce lot.
 - [ ] Lot D — favoris : boutons/cartes/fiche, page privée et fonctions owner-scoped implémentés ; 5 tests de règles, page vide authentifiée vérifiée. Ajout/relecture/retrait en réel et isolation non-admin bloqués par base vide et second compte absent.
 - [ ] Lots D–F — favoris, candidatures, suivi.
+- [ ] Lot Candidatures demandé : formulaire et suivi candidat, décisions admin, validation atomique et audit ; tests, lint et aperçu à vérifier. Sans pièces jointes, sans publication ni changement Growth/Header.

@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Menu, ShieldCheck, User, X } from "lucide-react";
+import { LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/lib/auth";
 
 /** Show the admin link only once the role check has positively confirmed admin. */
-export function shouldShowAdminLink(signedIn: boolean, isAdmin: boolean | undefined) {
-  return signedIn && isAdmin === true;
+export function shouldShowAdminLink(signedIn: boolean, isAdmin: boolean | undefined, roleError = false) {
+  return signedIn && isAdmin === true && !roleError;
 }
 
 export const NAV = [
@@ -27,7 +27,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { session, loading } = useAuth();
   const admin = useIsAdmin();
-  const showAdmin = shouldShowAdminLink(!!session, admin.data);
+  const showAdmin = shouldShowAdminLink(!!session && !loading, admin.data, admin.isError);
   const navigate = useNavigate();
   const qc = useQueryClient();
 
@@ -44,6 +44,18 @@ export function Header() {
       <div className="h-9" />
     ) : session ? (
       <>
+        {admin.isError && (
+          <Button
+            variant="ghost"
+            size="icon"
+            title="Permissions indisponibles — réessayer"
+            aria-label="Réessayer la vérification des permissions"
+            disabled={admin.isFetching}
+            onClick={() => void admin.refetch()}
+          >
+            <RotateCw className="h-4 w-4" />
+          </Button>
+        )}
         {showAdmin && (
           <Button
             asChild

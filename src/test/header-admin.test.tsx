@@ -66,14 +66,14 @@ describe("Header administrator affordance", () => {
     renderHeader();
     expect(
       screen
-        .getAllByRole("link", { name: "Administration", exact: true })
+        .getAllByRole("link", { name: /^Administration$/ })
         .every((link) => link.getAttribute("href") === "/growth"),
     ).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    expect(
-      screen.getAllByRole("link", { name: "Administration", exact: true }).length,
-    ).toBeGreaterThan(0);
-    fireEvent.click(screen.getAllByRole("link", { name: "Administration", exact: true })[0]);
+    expect(screen.getAllByRole("link", { name: /^Administration$/ }).length).toBeGreaterThan(0);
+    const link = screen.getAllByRole("link", { name: /^Administration$/ })[0];
+    if (!link) throw new Error("Administration link missing");
+    fireEvent.click(link);
     expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
   });
   it.each([
@@ -86,19 +86,17 @@ describe("Header administrator affordance", () => {
     Object.assign(auth, state);
     renderHeader();
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-    expect(screen.queryAllByRole("link", { name: "Administration", exact: true })).toHaveLength(0);
+    expect(screen.queryAllByRole("link", { name: /^Administration$/ })).toHaveLength(0);
   });
   it("updates the actual Header when the role check resolves", () => {
     const view = renderHeader();
-    expect(screen.queryAllByRole("link", { name: "Administration", exact: true })).toHaveLength(0);
+    expect(screen.queryAllByRole("link", { name: /^Administration$/ })).toHaveLength(0);
     auth.admin = true;
     view.rerender(
       <QueryClientProvider client={new QueryClient()}>
         <Header />
       </QueryClientProvider>,
     );
-    expect(
-      screen.getAllByRole("link", { name: "Administration", exact: true }).length,
-    ).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /^Administration$/ }).length).toBeGreaterThan(0);
   });
 });

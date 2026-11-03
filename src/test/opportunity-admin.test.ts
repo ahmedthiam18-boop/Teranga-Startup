@@ -40,8 +40,18 @@ describe("Publication", () => {
     expect(publishBlockers({ source: "x", verified_at: null, summary: "x".repeat(30) })).toContain(
       "Date de vérification manquante",
     ));
-  it("brouillon → publiée autorisé, publiée → brouillon interdit", () => {
+  it("brouillon → publiée autorisé ; publiée → brouillon autorisé pour modifier", () => {
     expect(canChangeStatus("draft", "published")).toBe(true);
-    expect(canChangeStatus("published", "draft")).toBe(false);
+    expect(canChangeStatus("published", "draft")).toBe(true);
+  });
+  it("aucune transition vers le même statut", () => {
+    for (const s of ["draft", "published", "archived"] as const)
+      expect(canChangeStatus(s, s)).toBe(false);
+  });
+  it("les erreurs base sûres sont relayées, les autres masquées", () => {
+    expect(friendlyStatusError("Publication impossible : x")).toBe("Publication impossible : x");
+    expect(friendlyStatusError("permission denied for table opportunities")).toBe(
+      "Changement de statut impossible. Réessayez.",
+    );
   });
 });

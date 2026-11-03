@@ -6,13 +6,11 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   DIRECTORY_PAGE_SIZE,
   PUBLIC_ORG_COLUMNS,
-  canChangeOrgStatus,
+  ORG_STATUSES,
   orgFormSchema,
-  orgPublishBlockers,
   orgRow,
   parseDirectorySearch,
   publicOrgsOnly,
-  type OrgStatus,
   type PublicOrg,
 } from "./ecosystem";
 
@@ -68,7 +66,7 @@ async function assertAdmin(context: Ctx) {
 }
 function friendly(message: string) {
   if (/duplicate key|unique/i.test(message)) return "Cet identifiant (slug) est déjà utilisé.";
-  if (/Publication impossible|statut non autorisé/i.test(message)) return message;
+  if (/repassez-la en brouillon/i.test(message)) return message;
   return "Enregistrement impossible. Vérifiez les champs et réessayez.";
 }
 
@@ -76,57 +74,94 @@ export const listAdminOrgs = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context);
-    const { data, error } = await context.supabase
-      .from("ecosystem_organizations")
-      .select(`${PUBLIC_ORG_COLUMNS},created_at`)
-      .order("updated_at", { ascending: false });
-    if (error) throw new Error("Impossible de charger les fiches.");
-    return data ?? [];
+    const db = context.supabase;
+    const [orgs, reviews] = await Promise.all([
+      db
+        .from("ecosystem_organizations")
+        .select(`${PUBLIC_ORG_COLUMNS},created_at`)
+        .order("updated_at", { ascending: false }),
+      db.from("ecosystem_org_reviews").select("org_id,internal_notes,review_reason,validated_at"),
+    ]);
+    if (orgs.error || reviews.error) throw new Error("Impossible de charger les fiches.");
+    const byId = new Map((reviews.data ?? []).map((r) => [r.org_id, r]));
+    return (orgs.data ?? []).map((o) => {
+      const r = byId.get(o.id);
+      return {
+        ...o,
+        internal_notes: r?.internal_notes ?? "",
+        review_reason: r?.review_reason ?? "",
+        validated_at: r?.validated_at ?? null,
+      };
+    });
+  });
+
+export const listOrgEvents = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const res = await context.supabase
+      .from("ecosystem_org_events")
+      .select("id,from_status,to_status,note,created_at")
+      .eq("org_id", data.id)
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (res.error) throw new Error("Impossible de charger l'historique.");
+    return res.data ?? [];
   });
 
 export const saveOrg = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) =>
-    z.object({ id: z.string().uuid().optional(), form: orgFormSchema }).parse(input),
-  )
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context);
-    const row = orgRow(data.form);
-    const db = context.supabase.from("ecosystem_organizations");
-    const res = data.id
-      ? await db.update(row).eq("id", data.id).select("id").single()
-      : await db.insert(row).select("id").single();
-    if (res.error) throw new Error(friendly(res.error.message));
-    return res.data.id;
-  });
-
-export const setOrgStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
     z
-      .object({ id: z.string().uuid(), status: z.enum(["draft", "published", "archived"]) })
+      .object({
+        id: z.string().uuid().optional(),
+        form: orgFormSchema,
+        internal_notes: z.string().max(4000).default(""),
+      })
       .parse(input),
   )
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
+    const row = orgRow(data.form);
     const db = context.supabase;
-    const cur = await db
-      .from("ecosystem_organizations")
-      .select("status,description,verification_source,verified_at")
-      .eq("id", data.id)
-      .single();
-    if (cur.error) throw new Error("Fiche introuvable.");
-    if (!canChangeOrgStatus(cur.data.status as OrgStatus, data.status))
-      throw new Error("Changement de statut non autorisé.");
-    if (data.status === "published") {
-      const issues = orgPublishBlockers(cur.data);
-      if (issues.length) throw new Error(`Publication impossible : ${issues.join(", ")}.`);
+    const res = data.id
+      ? await db.from("ecosystem_organizations").update(row).eq("id", data.id).select("id").single()
+      : await db.from("ecosystem_organizations").insert(row).select("id").single();
+    if (res.error) throw new Error(friendly(res.error.message));
+    const notes = await db
+      .from("ecosystem_org_reviews")
+      .upsert({ org_id: res.data.id, internal_notes: data.internal_notes }, { onConflict: "org_id" });
+    if (notes.error) throw new Error("Fiche enregistrée, mais les notes internes n'ont pas pu l'être.");
+    return res.data.id;
+  });
+
+export const transitionOrg = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        to: z.enum(ORG_STATUSES),
+        note: z.string().trim().max(1000).default(""),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    // Transition, validation and audit are written atomically by the database function.
+    const res = await context.supabase.rpc("ecosystem_transition", {
+      p_id: data.id,
+      p_to: data.to,
+      p_note: data.note,
+    });
+    if (res.error) {
+      const m = res.error.message;
+      throw new Error(
+        /Contrôle incomplet|non autorisé|Motif|validation explicite|introuvable/.test(m)
+          ? m
+          : "Action impossible. Réessayez.",
+      );
     }
-    // The database trigger re-checks transitions and publish requirements atomically.
-    const up = await db
-      .from("ecosystem_organizations")
-      .update({ status: data.status })
-      .eq("id", data.id);
-    if (up.error) throw new Error(friendly(up.error.message));
     return null;
   });

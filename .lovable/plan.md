@@ -134,3 +134,5 @@ Code candidat/admin en place et vérifié par tests/lint/typecheck. Parcours ré
 - Fait et testé : page `/profil` (nom, téléphone), voir roadmap.
 - Proposition non appliquée — migration additive : table `entrepreneur_profiles` (user_id PK = auth.uid(), sector, stage, region, description, website, is_public bool default false) avec RLS propriétaire ; pas de colonnes ajoutées à `profiles` pour ne pas élargir sa surface privée. Justification : profil entrepreneurial sans toucher aux permissions existantes.
 - Annuaire : nécessite une table `organizations` (nom, type, région, site officiel, source, verified_at, status draft/published) gérée par admin, lecture publique `published` seulement, comme `opportunities`. Aucune donnée réelle disponible : rien construit, aucune organisation inventée.
+
+- 3 nov. 2026 : `entrepreneur_profiles` créée (lien 1:1 via profiles.id → auth.users en cascade). Les privilèges par défaut accordaient tout aux visiteurs ; corrigé par 0009 (colonnes publiques seulement). Annuaire toujours non construit.

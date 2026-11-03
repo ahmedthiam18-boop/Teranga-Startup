@@ -57,6 +57,20 @@
       "when": 1793668247022,
       "tag": "0007_application_review_authority_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793715911843,
+      "tag": "0008_entrepreneur_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793715988522,
+      "tag": "0009_entrepreneur_profiles_restrict_anon",
+      "breakpoints": true
     }
   ]
 }

@@ -136,3 +136,7 @@ Code candidat/admin en place et vérifié par tests/lint/typecheck. Parcours ré
 - Annuaire : nécessite une table `organizations` (nom, type, région, site officiel, source, verified_at, status draft/published) gérée par admin, lecture publique `published` seulement, comme `opportunities`. Aucune donnée réelle disponible : rien construit, aucune organisation inventée.
 
 - 3 nov. 2026 : `entrepreneur_profiles` créée (lien 1:1 via profiles.id → auth.users en cascade). Les privilèges par défaut accordaient tout aux visiteurs ; corrigé par 0009 (colonnes publiques seulement). Annuaire toujours non construit.
+
+## Annuaire de l’écosystème (3 nov. 2026)
+- Fait et testé : table ecosystem_organizations (0010), pages publiques /ecosysteme et /ecosysteme/$slug, gestion admin /admin-annuaire.
+- Ouvert : parcours réel de création→publication et contrôle non-admin en session (aucune donnée ni compte de test autorisé).

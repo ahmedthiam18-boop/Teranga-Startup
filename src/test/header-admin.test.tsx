@@ -35,7 +35,14 @@ vi.mock("@tanstack/react-router", () => ({
     onClick?: () => void;
     title?: string;
   }) => (
-    <a href={to} onClick={(event) => { event.preventDefault(); onClick?.(); }} title={title}>
+    <a
+      href={to}
+      onClick={(event) => {
+        event.preventDefault();
+        onClick?.();
+      }}
+      title={title}
+    >
       {children}
     </a>
   ),

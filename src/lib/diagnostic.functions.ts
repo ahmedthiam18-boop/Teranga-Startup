@@ -1,7 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { answersSchema, isComplete, matchOpportunities, STEPS, type Answers } from "./diagnostic";
+import {
+  answersSchema,
+  isComplete,
+  matchOpportunities,
+  matchOrganizations,
+  STEPS,
+  type Answers,
+} from "./diagnostic";
+import { PUBLIC_ORG_COLUMNS, type PublicOrg } from "./ecosystem";
 
 export const getMyDiagnostic = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -83,4 +91,30 @@ export const getDiagnosticMatches = createServerFn({ method: "POST" })
       .limit(200);
     if (opps.error) throw new Error("Impossible de charger les opportunités.");
     return matchOpportunities(parsed.data, opps.data ?? []);
+  });
+
+/**
+ * Directory suggestions read with the public (anonymous) client so that drafts, reviews or
+ * internal notes are never returned, even to an admin whose RLS could see them.
+ */
+export const getDiagnosticOrganizations = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const diag = await context.supabase
+      .from("entrepreneur_diagnostics")
+      .select("answers,status")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (diag.error) throw new Error("Impossible de charger les structures.");
+    const parsed = answersSchema.safeParse(diag.data?.answers ?? {});
+    if (!diag.data || diag.data.status !== "completed" || !parsed.success) return [];
+    const { publicClient } = await import("./public-opportunities.server");
+    const res = await publicClient()
+      .from("ecosystem_organizations")
+      .select(PUBLIC_ORG_COLUMNS)
+      .eq("status", "published")
+      .limit(300)
+      .returns<PublicOrg[]>();
+    if (res.error) throw new Error("Impossible de charger les structures.");
+    return matchOrganizations(parsed.data, res.data ?? []);
   });

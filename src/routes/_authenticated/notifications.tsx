@@ -117,7 +117,17 @@ function NotificationsPage() {
                         <p className="break-words text-sm text-muted-foreground">{n.message}</p>
                         <p className="mt-1 text-xs text-muted-foreground">{new Date(n.created_at).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}</p>
                         <div className="mt-2 flex flex-wrap gap-3 text-sm">
-                          {href && <a href={href} className="font-medium text-primary underline-offset-2 hover:underline" onClick={() => { if (!n.read_at) void run(() => markOne({ data: { ids: [n.id] } })); }}>Voir</a>}
+                          {href && (
+                            <Link
+                              {...(href.kind === "opportunites"
+                                ? { to: "/opportunites/$id" as const, params: { id: href.id } }
+                                : { to: "/mes-candidatures/$id" as const, params: { id: href.id } })}
+                              className="font-medium text-primary underline-offset-2 hover:underline"
+                              onClick={() => { if (!n.read_at) void run(() => markOne({ data: { ids: [n.id] } })); }}
+                            >
+                              Voir
+                            </Link>
+                          )}
                           {!n.read_at && <button className="underline" disabled={busy} onClick={() => void run(() => markOne({ data: { ids: [n.id] } }))}>Marquer comme lu</button>}
                         </div>
                       </div>

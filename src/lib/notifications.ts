@@ -37,5 +37,7 @@ export function deadlineTier(deadline: string, today: string): 1 | 7 | 14 | null
 
 /** Only internal paths are followed; anything else is rendered as plain text. */
 export function safeInternalLink(link: string) {
-  return /^\/(mes-candidatures|opportunites)\/[0-9a-f-]{36}$/i.test(link) ? link : null;
+  const m = /^\/(mes-candidatures|opportunites)\/([0-9a-f-]{36})$/i.exec(link);
+  if (!m?.[1] || !m[2]) return null;
+  return { kind: m[1] as "mes-candidatures" | "opportunites", id: m[2] };
 }

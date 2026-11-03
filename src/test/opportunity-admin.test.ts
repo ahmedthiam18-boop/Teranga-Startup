@@ -1,3 +1,4 @@
+import { friendlyStatusError } from "@/lib/opportunities-admin/functions";
 import { describe, expect, it } from "vitest";
 import {
   canChangeStatus,

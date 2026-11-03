@@ -3,9 +3,7 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import {
-  opportunityFormSchema,
-} from "./schema";
+import { opportunityFormSchema } from "./schema";
 
 type Ctx = { supabase: SupabaseClient<Database>; userId: string };
 

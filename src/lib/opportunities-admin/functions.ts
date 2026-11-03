@@ -1,12 +1,22 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { canChangeStatus, opportunityFormSchema, publishBlockers, type OpportunityStatus } from "./schema";
+import {
+  canChangeStatus,
+  opportunityFormSchema,
+  publishBlockers,
+  type OpportunityStatus,
+} from "./schema";
 
-type Ctx = { supabase: any; userId: string };
+type Ctx = { supabase: SupabaseClient<Database>; userId: string };
 
 async function assertAdmin(context: Ctx) {
-  const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  const { data, error } = await context.supabase.rpc("has_role", {
+    _user_id: context.userId,
+    _role: "admin",
+  });
   if (error || !data) throw new Error("Accès réservé aux administrateurs.");
 }
 
@@ -21,7 +31,9 @@ export const listAdminOpportunities = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return (data ?? []).map((o) => ({
       ...o,
-      opportunity_criteria: [...(o.opportunity_criteria ?? [])].sort((a, b) => a.position - b.position),
+      opportunity_criteria: [...(o.opportunity_criteria ?? [])].sort(
+        (a, b) => a.position - b.position,
+      ),
     }));
   });
 
@@ -34,27 +46,34 @@ export const saveOpportunity = createServerFn({ method: "POST" })
     await assertAdmin(context);
     const { criteria, ...f } = data.form;
     const row = {
-      title: f.title, organization: f.organization, type: f.type, sector: f.sector, region: f.region, summary: f.summary,
-      amount_text: f.amount_text || null, deadline: f.deadline || null, official_url: f.official_url || null,
-      source: f.source, verified_at: f.verified_at ? `${f.verified_at}T12:00:00Z` : null,
+      title: f.title,
+      organization: f.organization,
+      type: f.type,
+      sector: f.sector,
+      region: f.region,
+      summary: f.summary,
+      amount_text: f.amount_text || null,
+      deadline: f.deadline || null,
+      official_url: f.official_url || null,
+      source: f.source,
+      verified_at: f.verified_at ? `${f.verified_at}T12:00:00Z` : null,
     };
     const db = context.supabase;
-    // New opportunities are always drafts; status only changes through setOpportunityStatus.
-    const result = data.id
-      ? await db.from("opportunities").update(row).eq("id", data.id).select("id").single()
-      : await db.from("opportunities").insert({ ...row, status: "draft" }).select("id").single();
+    // One invoker transaction saves both the opportunity and its ordered criteria.
+    // Generated RPC types omit SQL's nullable uuid argument; null means create.
+    const args = {
+      p_id: data.id ?? null,
+      p_form: { ...row, criteria },
+    } as Database["public"]["Functions"]["save_admin_opportunity"]["Args"];
+    const result = await db.rpc("save_admin_opportunity", args);
     if (result.error) throw new Error(result.error.message);
-    const id = result.data.id as string;
-    const del = await db.from("opportunity_criteria").delete().eq("opportunity_id", id);
-    if (del.error) throw new Error(del.error.message);
-    if (criteria.length) {
-      const ins = await db.from("opportunity_criteria").insert(criteria.map((label, position) => ({ opportunity_id: id, label, position })));
-      if (ins.error) throw new Error(ins.error.message);
-    }
-    return id;
+    return result.data;
   });
 
-const statusSchema = z.object({ id: z.string().uuid(), status: z.enum(["draft", "published", "archived"]) });
+const statusSchema = z.object({
+  id: z.string().uuid(),
+  status: z.enum(["draft", "published", "archived"]),
+});
 
 export const setOpportunityStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -62,9 +81,14 @@ export const setOpportunityStatus = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const db = context.supabase;
-    const current = await db.from("opportunities").select("status, source, verified_at, summary").eq("id", data.id).single();
+    const current = await db
+      .from("opportunities")
+      .select("status, source, verified_at, summary")
+      .eq("id", data.id)
+      .single();
     if (current.error) throw new Error(current.error.message);
-    if (!canChangeStatus(current.data.status as OpportunityStatus, data.status)) throw new Error("Changement de statut non autorisé.");
+    if (!canChangeStatus(current.data.status as OpportunityStatus, data.status))
+      throw new Error("Changement de statut non autorisé.");
     if (data.status === "published") {
       const issues = publishBlockers(current.data);
       if (issues.length) throw new Error(`Publication impossible : ${issues.join(", ")}.`);

@@ -13,3 +13,4 @@
 - Use the project-owned auth attacher in src/lib/auth-attacher.ts while the generated integration has none; never modify generated integration files.
 - Opportunity applications change status only through the database guard (candidate: submit/withdraw) and the admin `review_application` function; never update review statuses directly. Why: candidates must not self-approve.
 - Favorites and applications reference only published database opportunities (UUIDs); demo fiches stay in `src/lib/demo-data.ts`. Why: demo data must never pass as real.
+- Admin opportunity saves use the invoker SQL function with a row lock and a single transaction for fields and ordered criteria; why: failed or concurrent saves must not lose criteria, and RLS remains authoritative.

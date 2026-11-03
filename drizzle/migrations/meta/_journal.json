@@ -36,6 +36,13 @@
       "when": 1793578568690,
       "tag": "0004_fix_application_guard_and_anon_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793665205583,
+      "tag": "0005_atomic_admin_opportunity_save",
+      "breakpoints": true
     }
   ]
 }

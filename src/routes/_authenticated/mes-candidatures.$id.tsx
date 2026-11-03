@@ -23,7 +23,10 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 
 const options = (id: string, userId: string | undefined) =>
-  queryOptions({ queryKey: ["application", id, userId], queryFn: () => getApplication({ data: { id } }) });
+  queryOptions({
+    queryKey: ["application", id, userId],
+    queryFn: () => getApplication({ data: { id } }),
+  });
 export const Route = createFileRoute("/_authenticated/mes-candidatures/$id")({
   loader: async ({ context, params }) => {
     const { data } = await supabase.auth.getUser();

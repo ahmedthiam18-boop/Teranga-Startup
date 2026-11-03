@@ -9,10 +9,11 @@ import { OpportunityReadError } from "@/components/teranga/OpportunityReadError"
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 
-const options = (userId: string | undefined) => queryOptions({
-  queryKey: ["applications", userId],
-  queryFn: () => getMyApplications(),
-});
+const options = (userId: string | undefined) =>
+  queryOptions({
+    queryKey: ["applications", userId],
+    queryFn: () => getMyApplications(),
+  });
 export const Route = createFileRoute("/_authenticated/mes-candidatures/")({
   loader: async ({ context }) => {
     const { data } = await supabase.auth.getUser();

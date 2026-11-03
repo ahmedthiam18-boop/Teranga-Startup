@@ -615,6 +615,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_admin_opportunity: {
+        Args: { p_form: Json; p_id: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin"

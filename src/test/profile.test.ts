@@ -13,10 +13,15 @@ describe("profil utilisateur", () => {
   it("refuse nom trop court et téléphone invalide", () => {
     expect(profileSchema.safeParse({ fullName: "A", phone: "" }).success).toBe(false);
     expect(profileSchema.safeParse({ fullName: "Awa", phone: "abc" }).success).toBe(false);
-    expect(profileSchema.safeParse({ fullName: "Awa", phone: "+221 77 123 45 67" }).success).toBe(true);
+    expect(profileSchema.safeParse({ fullName: "Awa", phone: "+221 77 123 45 67" }).success).toBe(
+      true,
+    );
   });
   it("liste les champs manquants", () => {
-    expect(missingProfileFields({ full_name: "", phone: null })).toEqual(["Nom complet", "Téléphone"]);
+    expect(missingProfileFields({ full_name: "", phone: null })).toEqual([
+      "Nom complet",
+      "Téléphone",
+    ]);
     expect(missingProfileFields({ full_name: "Awa Ndiaye", phone: "+221771234567" })).toEqual([]);
   });
   it("admin n'est jamais un rôle sélectionnable", () => {

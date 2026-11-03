@@ -898,7 +898,9 @@ export type Database = {
         }
         Returns: undefined
       }
+      sync_all_notifications: { Args: never; Returns: number }
       sync_my_notifications: { Args: never; Returns: number }
+      sync_notifications_for: { Args: { p_uid: string }; Returns: number }
     }
     Enums: {
       app_role: "admin"

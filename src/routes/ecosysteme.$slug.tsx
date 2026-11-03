@@ -64,7 +64,7 @@ function EntryPage() {
   if (!o) return null;
   const site = safeOfficialUrl(o.website);
   const logo = o.logo_url?.startsWith("https://") ? safeOfficialUrl(o.logo_url) : null;
-  const source = safeOfficialUrl(o.verification_source);
+  const source = safeOfficialUrl(o.source_url) ?? safeOfficialUrl(o.verification_source);
   return (
     <section className="container-page py-12">
       <Link to="/ecosysteme" className="inline-flex items-center gap-2 text-sm text-primary">

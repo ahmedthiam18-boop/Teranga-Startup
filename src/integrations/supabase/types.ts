@@ -102,6 +102,82 @@ export type Database = {
           },
         ]
       }
+      ecosystem_org_events: {
+        Row: {
+          actor_id: string
+          created_at: string
+          from_status: string | null
+          id: string
+          note: string
+          org_id: string
+          to_status: string
+        }
+        Insert: {
+          actor_id: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string
+          org_id: string
+          to_status: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string
+          org_id?: string
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ecosystem_org_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "ecosystem_organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ecosystem_org_reviews: {
+        Row: {
+          checklist: Json
+          internal_notes: string
+          org_id: string
+          review_reason: string
+          updated_at: string
+          validated_at: string | null
+          validated_by: string | null
+        }
+        Insert: {
+          checklist?: Json
+          internal_notes?: string
+          org_id: string
+          review_reason?: string
+          updated_at?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Update: {
+          checklist?: Json
+          internal_notes?: string
+          org_id?: string
+          review_reason?: string
+          updated_at?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ecosystem_org_reviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "ecosystem_organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ecosystem_organizations: {
         Row: {
           category: string
@@ -114,6 +190,7 @@ export type Database = {
           name: string
           region: string
           slug: string
+          source_url: string | null
           status: string
           updated_at: string
           verification_source: string
@@ -131,6 +208,7 @@ export type Database = {
           name: string
           region?: string
           slug: string
+          source_url?: string | null
           status?: string
           updated_at?: string
           verification_source?: string
@@ -148,6 +226,7 @@ export type Database = {
           name?: string
           region?: string
           slug?: string
+          source_url?: string | null
           status?: string
           updated_at?: string
           verification_source?: string
@@ -691,6 +770,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ecosystem_transition: {
+        Args: { p_id: string; p_note?: string; p_to: string }
+        Returns: undefined
+      }
       growth_decide: {
         Args: { p_comment?: string; p_decision: string; p_task_id: string }
         Returns: undefined

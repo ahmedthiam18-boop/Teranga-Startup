@@ -140,3 +140,4 @@ Code candidat/admin en place et vérifié par tests/lint/typecheck. Parcours ré
 ## Annuaire de l’écosystème (3 nov. 2026)
 - Fait et testé : table ecosystem_organizations (0010), pages publiques /ecosysteme et /ecosysteme/$slug, gestion admin /admin-annuaire.
 - Ouvert : parcours réel de création→publication et contrôle non-admin en session (aucune donnée ni compte de test autorisé).
+- 3 nov. 2026 : file de vérification ajoutée (0011, 0012) ; publication impossible sans contrôle complet et validation admin journalisée. Ouvert : parcours réel avec une vraie fiche, contrôle non-admin en session, page de candidats.

@@ -20,16 +20,25 @@ export const ORG_CATEGORY_LABEL: Record<OrgCategory, string> = {
   partenaire: "Partenaire",
   startup: "Startup",
 };
-export type OrgStatus = "draft" | "published" | "archived";
+export const ORG_STATUSES = [
+  "draft",
+  "pending_review",
+  "verified",
+  "published",
+  "archived",
+] as const;
+export type OrgStatus = (typeof ORG_STATUSES)[number];
 export const ORG_STATUS_LABEL: Record<OrgStatus, string> = {
   draft: "Brouillon",
+  pending_review: "À vérifier",
+  verified: "Vérifiée",
   published: "Publiée",
   archived: "Archivée",
 };
 
 /** Columns readable by visitors. Never add private contact fields here. */
 export const PUBLIC_ORG_COLUMNS =
-  "id,slug,name,category,description,region,city,website,logo_url,verification_source,verified_at,status,updated_at";
+  "id,slug,name,category,description,region,city,website,logo_url,source_url,verification_source,verified_at,status,updated_at";
 
 export type PublicOrg = {
   id: string;
@@ -41,6 +50,7 @@ export type PublicOrg = {
   city: string;
   website: string | null;
   logo_url: string | null;
+  source_url: string | null;
   verification_source: string;
   verified_at: string | null;
   status: string;
@@ -80,6 +90,7 @@ export const orgFormSchema = z.object({
   city: z.string().trim().max(80),
   website: optionalUrl(false),
   logo_url: optionalUrl(true),
+  source_url: optionalUrl(false),
   verification_source: z.string().trim().max(300),
   verified_at: z
     .string()
@@ -96,6 +107,7 @@ export const emptyOrgForm: OrgForm = {
   city: "",
   website: "",
   logo_url: "",
+  source_url: "",
   verification_source: "",
   verified_at: "",
 };
@@ -105,27 +117,58 @@ export function orgRow(f: OrgForm) {
     ...f,
     website: f.website || null,
     logo_url: f.logo_url || null,
+    source_url: f.source_url || null,
     verified_at: f.verified_at || null,
   };
 }
 
+/** Mirrors public.ecosystem_transition; the database remains the authority. */
+export const ORG_TRANSITIONS: Record<OrgStatus, OrgStatus[]> = {
+  draft: ["pending_review", "archived"],
+  pending_review: ["verified", "draft"],
+  verified: ["published", "draft"],
+  published: ["archived", "draft"],
+  archived: ["draft"],
+};
 export function canChangeOrgStatus(from: OrgStatus, to: OrgStatus) {
-  if (from === to) return false;
-  if (from === "draft") return to === "published" || to === "archived";
-  if (from === "published") return to === "draft" || to === "archived";
-  return to === "draft";
+  return ORG_TRANSITIONS[from].includes(to);
 }
+/** A return to draft from the review steps needs a correction reason. */
+export const needsReason = (from: OrgStatus, to: OrgStatus) =>
+  to === "draft" && (from === "pending_review" || from === "verified");
 
-export function orgPublishBlockers(o: {
+export type ControlInput = {
+  name: string;
   description: string;
+  region: string;
+  city: string;
+  source_url: string | null;
   verification_source: string;
   verified_at: string | null;
-}) {
-  const issues: string[] = [];
-  if (!o.description.trim()) issues.push("description manquante");
-  if (!o.verification_source.trim()) issues.push("source de vérification manquante");
-  if (!o.verified_at) issues.push("date de vérification manquante");
-  return issues;
+};
+/** Structured control sheet: each item must pass before review, validation or publication. */
+export function controlChecklist(o: ControlInput, today = new Date().toISOString().slice(0, 10)) {
+  return [
+    { key: "name", label: "Identité officielle (nom)", ok: o.name.trim().length >= 2 },
+    { key: "description", label: "Description factuelle", ok: !!o.description.trim() },
+    { key: "place", label: "Région ou ville", ok: !!(o.region.trim() || o.city.trim()) },
+    {
+      key: "source_url",
+      label: "Source URL consultable",
+      ok: !!o.source_url && safeOfficialUrl(o.source_url) !== null,
+    },
+    { key: "source", label: "Source probante décrite", ok: !!o.verification_source.trim() },
+    {
+      key: "date",
+      label: "Date de vérification (non future)",
+      ok: !!o.verified_at && o.verified_at <= today,
+    },
+  ];
+}
+export function orgPublishBlockers(o: ControlInput) {
+  return controlChecklist(o)
+    .filter((c) => !c.ok)
+    .map((c) => c.label);
 }
 
 /** Defense in depth: keep only published, verified rows even if a query is misconfigured. */

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   PUBLIC_ORG_COLUMNS,
   canChangeOrgStatus,
+  controlChecklist,
+  needsReason,
   emptyOrgForm,
   orgFormSchema,
   orgPublishBlockers,
@@ -12,24 +14,45 @@ import {
 
 const valid = { ...emptyOrgForm, name: "Structure test", slug: "structure-test" };
 
-describe("Annuaire : statuts", () => {
-  it("une fiche brouillon peut être publiée ou archivée", () => {
-    expect(canChangeOrgStatus("draft", "published")).toBe(true);
-    expect(canChangeOrgStatus("draft", "archived")).toBe(true);
+const full = {
+  name: "Structure",
+  description: "Fait",
+  region: "Dakar",
+  city: "",
+  source_url: "https://exemple.sn/a-propos",
+  verification_source: "Page officielle",
+  verified_at: "2026-11-01",
+};
+
+describe("Annuaire : file de vérification", () => {
+  it("un brouillon ne peut pas être publié directement", () => {
+    expect(canChangeOrgStatus("draft", "published")).toBe(false);
+    expect(canChangeOrgStatus("draft", "pending_review")).toBe(true);
+  });
+  it("la publication passe obligatoirement par Vérifiée", () => {
+    expect(canChangeOrgStatus("pending_review", "published")).toBe(false);
+    expect(canChangeOrgStatus("verified", "published")).toBe(true);
   });
   it("une fiche archivée ne peut pas être republiée directement", () =>
     expect(canChangeOrgStatus("archived", "published")).toBe(false));
-  it("publication exige description, source et date de vérification", () => {
+  it("demander une correction exige un motif", () => {
+    expect(needsReason("pending_review", "draft")).toBe(true);
+    expect(needsReason("published", "draft")).toBe(false);
+  });
+  it("contrôle complet requis : source URL, date non future, lieu", () => {
+    expect(orgPublishBlockers(full)).toEqual([]);
+    expect(orgPublishBlockers({ ...full, source_url: null })).toHaveLength(1);
+    expect(orgPublishBlockers({ ...full, region: "", city: "" })).toHaveLength(1);
     expect(
-      orgPublishBlockers({ description: "", verification_source: "", verified_at: null }),
-    ).toHaveLength(3);
+      controlChecklist({ ...full, verified_at: "2099-01-01" }, "2026-11-03").find(
+        (c) => c.key === "date",
+      )?.ok,
+    ).toBe(false);
     expect(
-      orgPublishBlockers({
-        description: "x",
-        verification_source: "https://a.sn",
-        verified_at: "2026-11-01",
-      }),
-    ).toEqual([]);
+      controlChecklist({ ...full, source_url: "javascript:alert(1)" }).find(
+        (c) => c.key === "source_url",
+      )?.ok,
+    ).toBe(false);
   });
 });
 
@@ -44,7 +67,15 @@ describe("Annuaire : lecture publique", () => {
     expect(publicOrgsOnly(rows)).toHaveLength(1);
   });
   it("les colonnes publiques n'incluent aucun contact privé ni auteur", () => {
-    for (const c of ["email", "phone", "contact", "created_by"])
+    for (const c of [
+      "email",
+      "phone",
+      "contact",
+      "created_by",
+      "internal_notes",
+      "review_reason",
+      "validated",
+    ])
       expect(PUBLIC_ORG_COLUMNS).not.toContain(c);
   });
   it("filtre les catégories inconnues et borne la page", () =>

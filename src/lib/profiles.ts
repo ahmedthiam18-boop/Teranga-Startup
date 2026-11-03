@@ -19,7 +19,7 @@ const phone = z
   .string()
   .trim()
   .refine(
-    (v) => v === "" || /^\+?[0-9 ]{9,15}$/.test(v),
+    (v) => v === "" || /^\+?[0-9 ]{9,19}$/.test(v),
     "Numéro invalide (ex. +221 77 123 45 67)",
   );
 const password = z.string().min(8, "8 caractères minimum").max(72, "72 caractères maximum");

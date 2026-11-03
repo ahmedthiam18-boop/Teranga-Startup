@@ -29,6 +29,7 @@ import { Route as AuthenticatedInvestisseurRouteImport } from './routes/_authent
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
+import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -138,6 +139,11 @@ const EcosystemeIndexRoute = EcosystemeIndexRouteImport.update({
   path: '/ecosysteme/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EcosystemeSlugRoute = EcosystemeSlugRouteImport.update({
+  id: '/ecosysteme/$slug',
+  path: '/ecosysteme/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
   path: '/opportunites/',
@@ -190,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme': typeof EcosystemeIndexRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/_authenticated/investisseur': typeof AuthenticatedInvestisseurRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -275,6 +284,7 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/ecosysteme/$slug'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/ecosysteme/$slug'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/_authenticated/investisseur'
     | '/_authenticated/notifications'
     | '/_authenticated/profil'
+    | '/ecosysteme/$slug'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -351,6 +363,7 @@ export interface RootRouteChildren {
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
+  EcosystemeSlugRoute: typeof EcosystemeSlugRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
   EcosystemeIndexRoute: typeof EcosystemeIndexRoute
@@ -500,6 +513,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcosystemeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ecosysteme/$slug': {
+      id: '/ecosysteme/$slug'
+      path: '/ecosysteme/$slug'
+      fullPath: '/ecosysteme/$slug'
+      preLoaderRoute: typeof EcosystemeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -587,6 +607,7 @@ const rootRouteChildren: RootRouteChildren = {
   MotDePasseOublieRoute: MotDePasseOublieRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
+  EcosystemeSlugRoute: EcosystemeSlugRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
   EcosystemeIndexRoute: EcosystemeIndexRoute,

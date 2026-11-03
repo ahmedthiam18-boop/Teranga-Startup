@@ -252,12 +252,20 @@ export function matchOrganizations<T extends Org>(a: Answers, orgs: T[], limit =
       const place = norm(`${o.city} ${o.region}`);
       const sameRegion = !!region && !!place.trim() && place.includes(region);
       const reasons = [
-        `Peut être utile pour : ${served.map((n) => NEEDS.find((x) => x.value === n)?.label ?? n).join(", ").toLowerCase()}`,
+        `Peut être utile pour : ${served
+          .map((n) => NEEDS.find((x) => x.value === n)?.label ?? n)
+          .join(", ")
+          .toLowerCase()}`,
       ];
       if (sameRegion) reasons.push(`Présente dans votre région (${a.region})`);
       return { ...o, reasons, sameRegion, score: served.length };
     })
     .filter((o): o is T & { reasons: string[]; sameRegion: boolean; score: number } => o !== null)
-    .sort((x, y) => Number(y.sameRegion) - Number(x.sameRegion) || y.score - x.score || x.name.localeCompare(y.name, "fr"))
+    .sort(
+      (x, y) =>
+        Number(y.sameRegion) - Number(x.sameRegion) ||
+        y.score - x.score ||
+        x.name.localeCompare(y.name, "fr"),
+    )
     .slice(0, limit);
 }

@@ -23,6 +23,7 @@ import {
 } from "@/lib/diagnostic";
 import {
   getDiagnosticMatches,
+  getDiagnosticOrganizations,
   getMyDiagnostic,
   saveMyDiagnostic,
 } from "@/lib/diagnostic.functions";

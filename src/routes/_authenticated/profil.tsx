@@ -16,6 +16,7 @@ import {
   missingProfileFields,
 } from "@/lib/profiles";
 import { useProfile } from "@/lib/auth";
+import { EntrepreneurProfileSection } from "@/components/teranga/EntrepreneurProfileSection";
 
 export const Route = createFileRoute("/_authenticated/profil")({
   head: () => ({
@@ -121,6 +122,7 @@ function ProfilPage() {
             </div>
           </form>
         )}
+        {profile && <EntrepreneurProfileSection />}
       </section>
     </>
   );

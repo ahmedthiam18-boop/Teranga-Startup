@@ -8,10 +8,10 @@ export type PublicSearch = {
   page?: number;
 };
 export function parsePublicSearch(input: Record<string, unknown>): PublicSearch {
-  const q = typeof input.q === "string" ? input.q.trim().slice(0, 100) : "";
-  const region = typeof input.region === "string" ? input.region.trim().slice(0, 100) : "";
-  const type = OPPORTUNITY_TYPES.find((t) => t === input.type);
-  const page = Math.min(1000, Math.max(1, Math.floor(Number(input.page) || 1)));
+  const q = typeof input["q"] === "string" ? input["q"].trim().slice(0, 100) : "";
+  const region = typeof input["region"] === "string" ? input["region"].trim().slice(0, 100) : "";
+  const type = OPPORTUNITY_TYPES.find((t) => t === input["type"]);
+  const page = Math.min(1000, Math.max(1, Math.floor(Number(input["page"]) || 1)));
   return {
     ...(q ? { q } : {}),
     ...(region ? { region } : {}),

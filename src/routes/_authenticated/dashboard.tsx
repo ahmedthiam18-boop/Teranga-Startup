@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth, useProfile } from "@/lib/auth";
 import { ROLE_LABEL } from "@/lib/profiles";
 import { APPLICATION_STATUS_LABEL } from "@/lib/opportunities";
-import { getMyFavorites } from "@/lib/favorites.functions";
+import { useFavorites } from "@/lib/favorites";
 import { getMyApplications } from "@/lib/applications.functions";
 import { getDiagnosticOrganizations, getMyDiagnostic } from "@/lib/diagnostic.functions";
 import { ORG_CATEGORY_LABEL, type OrgCategory } from "@/lib/ecosystem";

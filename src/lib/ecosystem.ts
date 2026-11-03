@@ -20,7 +20,13 @@ export const ORG_CATEGORY_LABEL: Record<OrgCategory, string> = {
   partenaire: "Partenaire",
   startup: "Startup",
 };
-export const ORG_STATUSES = ["draft", "pending_review", "verified", "published", "archived"] as const;
+export const ORG_STATUSES = [
+  "draft",
+  "pending_review",
+  "verified",
+  "published",
+  "archived",
+] as const;
 export type OrgStatus = (typeof ORG_STATUSES)[number];
 export const ORG_STATUS_LABEL: Record<OrgStatus, string> = {
   draft: "Brouillon",
@@ -146,13 +152,23 @@ export function controlChecklist(o: ControlInput, today = new Date().toISOString
     { key: "name", label: "Identité officielle (nom)", ok: o.name.trim().length >= 2 },
     { key: "description", label: "Description factuelle", ok: !!o.description.trim() },
     { key: "place", label: "Région ou ville", ok: !!(o.region.trim() || o.city.trim()) },
-    { key: "source_url", label: "Source URL consultable", ok: !!o.source_url && safeOfficialUrl(o.source_url) !== null },
+    {
+      key: "source_url",
+      label: "Source URL consultable",
+      ok: !!o.source_url && safeOfficialUrl(o.source_url) !== null,
+    },
     { key: "source", label: "Source probante décrite", ok: !!o.verification_source.trim() },
-    { key: "date", label: "Date de vérification (non future)", ok: !!o.verified_at && o.verified_at <= today },
+    {
+      key: "date",
+      label: "Date de vérification (non future)",
+      ok: !!o.verified_at && o.verified_at <= today,
+    },
   ];
 }
 export function orgPublishBlockers(o: ControlInput) {
-  return controlChecklist(o).filter((c) => !c.ok).map((c) => c.label);
+  return controlChecklist(o)
+    .filter((c) => !c.ok)
+    .map((c) => c.label);
 }
 
 /** Defense in depth: keep only published, verified rows even if a query is misconfigured. */

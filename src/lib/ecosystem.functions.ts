@@ -131,8 +131,12 @@ export const saveOrg = createServerFn({ method: "POST" })
     if (res.error) throw new Error(friendly(res.error.message));
     const notes = await db
       .from("ecosystem_org_reviews")
-      .upsert({ org_id: res.data.id, internal_notes: data.internal_notes }, { onConflict: "org_id" });
-    if (notes.error) throw new Error("Fiche enregistrée, mais les notes internes n'ont pas pu l'être.");
+      .upsert(
+        { org_id: res.data.id, internal_notes: data.internal_notes },
+        { onConflict: "org_id" },
+      );
+    if (notes.error)
+      throw new Error("Fiche enregistrée, mais les notes internes n'ont pas pu l'être.");
     return res.data.id;
   });
 

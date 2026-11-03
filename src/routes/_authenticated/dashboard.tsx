@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { name: "description", content: "Suivez vos opportunités, échéances et recommandations." },
       { property: "og:title", content: "Tableau de bord — TERANGA STARTUP" },
       { property: "og:description", content: "Suivez vos opportunités, échéances et recommandations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DashboardPage,
@@ -31,6 +33,7 @@ function DashboardPage() {
     <>
       <PageHeader eyebrow="Tableau de bord" title={first ? `Bonjour ${first}` : "Votre tableau de bord"} description="Votre projet mérite les bonnes connexions." />
       <section className="container-page py-12">
+        <Button asChild variant="outline" className="mb-6"><Link to="/mes-candidatures">Mes candidatures</Link></Button>
         {isLoading ? <Loading /> : error ? <FormError message="Impossible de charger votre profil." /> : (
           <div className="grid gap-4 sm:grid-cols-3">
             <Stat label="Profil" value={profile ? ROLE_LABEL[profile.role] : "—"} />

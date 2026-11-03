@@ -32,6 +32,8 @@ import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.ind
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
 import { Route as StartupsIdRouteImport } from './routes/startups.$id'
+import { Route as AuthenticatedMesCandidaturesIndexRouteImport } from './routes/_authenticated/mes-candidatures.index'
+import { Route as AuthenticatedMesCandidaturesIdRouteImport } from './routes/_authenticated/mes-candidatures.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -149,6 +151,18 @@ const StartupsIdRoute = StartupsIdRouteImport.update({
   path: '/startups/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMesCandidaturesIndexRoute =
+  AuthenticatedMesCandidaturesIndexRouteImport.update({
+    id: '/mes-candidatures/',
+    path: '/mes-candidatures/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMesCandidaturesIdRoute =
+  AuthenticatedMesCandidaturesIdRouteImport.update({
+    id: '/mes-candidatures/$id',
+    path: '/mes-candidatures/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +187,8 @@ export interface FileRoutesByFullPath {
   '/startups/$id': typeof StartupsIdRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
+  '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
+  '/mes-candidatures/': typeof AuthenticatedMesCandidaturesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -197,6 +213,8 @@ export interface FileRoutesByTo {
   '/startups/$id': typeof StartupsIdRoute
   '/opportunites': typeof OpportunitesIndexRoute
   '/startups': typeof StartupsIndexRoute
+  '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
+  '/mes-candidatures': typeof AuthenticatedMesCandidaturesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -223,6 +241,8 @@ export interface FileRoutesById {
   '/startups/$id': typeof StartupsIdRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
+  '/_authenticated/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
+  '/_authenticated/mes-candidatures/': typeof AuthenticatedMesCandidaturesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -249,6 +269,8 @@ export interface FileRouteTypes {
     | '/startups/$id'
     | '/opportunites/'
     | '/startups/'
+    | '/mes-candidatures/$id'
+    | '/mes-candidatures/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -273,6 +295,8 @@ export interface FileRouteTypes {
     | '/startups/$id'
     | '/opportunites'
     | '/startups'
+    | '/mes-candidatures/$id'
+    | '/mes-candidatures'
   id:
     | '__root__'
     | '/'
@@ -298,6 +322,8 @@ export interface FileRouteTypes {
     | '/startups/$id'
     | '/opportunites/'
     | '/startups/'
+    | '/_authenticated/mes-candidatures/$id'
+    | '/_authenticated/mes-candidatures/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -482,6 +508,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartupsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/mes-candidatures/': {
+      id: '/_authenticated/mes-candidatures/'
+      path: '/mes-candidatures'
+      fullPath: '/mes-candidatures/'
+      preLoaderRoute: typeof AuthenticatedMesCandidaturesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-candidatures/$id': {
+      id: '/_authenticated/mes-candidatures/$id'
+      path: '/mes-candidatures/$id'
+      fullPath: '/mes-candidatures/$id'
+      preLoaderRoute: typeof AuthenticatedMesCandidaturesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -493,6 +533,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInvestisseurRoute: typeof AuthenticatedInvestisseurRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedMesCandidaturesIdRoute: typeof AuthenticatedMesCandidaturesIdRoute
+  AuthenticatedMesCandidaturesIndexRoute: typeof AuthenticatedMesCandidaturesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -503,6 +545,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInvestisseurRoute: AuthenticatedInvestisseurRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedMesCandidaturesIdRoute: AuthenticatedMesCandidaturesIdRoute,
+  AuthenticatedMesCandidaturesIndexRoute:
+    AuthenticatedMesCandidaturesIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

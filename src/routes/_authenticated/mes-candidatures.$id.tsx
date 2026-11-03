@@ -26,8 +26,6 @@ function ApplicationPage() {
 function ApplicationEditor({ data }: { data: Awaited<ReturnType<typeof getApplication>> }) {
   const { application: a, events, profile } = data;
   const [pitch, setPitch] = useState(a.pitch);
-  const parsedAnswers = applicationFormSchema.shape;
-  void parsedAnswers;
   const initial = a.criteria_answers && typeof a.criteria_answers === "object" && !Array.isArray(a.criteria_answers) ? Object.fromEntries(Object.entries(a.criteria_answers).filter(([, value]) => typeof value === "boolean")) as Record<string, boolean> : {};
   const [answers, setAnswers] = useState(initial);
   const [error, setError] = useState("");

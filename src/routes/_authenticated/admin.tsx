@@ -142,6 +142,7 @@ function AdminPage() {
             <Plus />
             Nouvelle opportunité
           </Button>
+          <Button asChild variant="outline"><Link to="/admin-candidatures">Candidatures</Link></Button>
           <Button asChild variant="ghost">
             <Link to="/growth" search={{ view: "overview" }}>
               TERANGA GROWTH AI

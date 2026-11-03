@@ -7,6 +7,7 @@ import { publicDetailOptions } from "@/lib/public-opportunities.queries";
 import { isRealOpportunityId } from "@/lib/opportunities";
 import { OpportunityReadError } from "@/components/teranga/OpportunityReadError";
 import { FavoriteButton } from "@/components/teranga/FavoriteButton";
+import { ApplicationButton } from "@/components/teranga/ApplicationButton";
 
 export const Route = createFileRoute("/opportunites/$id")({
   loader: async ({ context, params }) => {
@@ -78,6 +79,7 @@ function OpportunityDetail() {
           )}
         </article>
         <aside className="space-y-5 border-t pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <ApplicationButton opportunityId={o.id} />
           <FavoriteButton opportunityId={o.id} />
           <dl className="space-y-4 text-sm">
             {[

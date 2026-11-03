@@ -5,13 +5,18 @@ export type PublicSearch = {
   q?: string;
   type?: (typeof OPPORTUNITY_TYPES)[number];
   region?: string;
-  page?: number;
+  page?: number | undefined;
 };
 export function parsePublicSearch(input: Record<string, unknown>): PublicSearch {
   const q = typeof input["q"] === "string" ? input["q"].trim().slice(0, 100) : "";
   const region = typeof input["region"] === "string" ? input["region"].trim().slice(0, 100) : "";
   const type = OPPORTUNITY_TYPES.find((t) => t === input["type"]);
-  const page = Math.min(1000, Math.max(1, Math.floor(Number(input["page"]) || 1)));
+  const rawPage = input["page"];
+  const parsedPage =
+    typeof rawPage === "number" || typeof rawPage === "string" ? Number(rawPage) : 1;
+  const page = Number.isFinite(parsedPage)
+    ? Math.min(1000, Math.max(1, Math.floor(parsedPage)))
+    : 1;
   return {
     ...(q ? { q } : {}),
     ...(region ? { region } : {}),
@@ -37,6 +42,7 @@ export function deadlineLabel(
   today = new Date().toISOString().slice(0, 10),
 ) {
   if (!deadline) return "Date limite non renseignée";
+  if (deadline === today) return "Date limite aujourd’hui — voir les conditions officielles";
   return deadline < today
     ? "Date limite dépassée"
     : "Date limite à venir — voir les conditions officielles";
@@ -50,10 +56,12 @@ export function dateLabel(value: string | null) {
     : "Non renseignée";
 }
 
-export const opportunityEmptyTitle = (filtered: boolean) =>
-  filtered
-    ? "Aucune opportunité ne correspond à votre recherche"
-    : "Aucune opportunité publiée pour le moment";
+export const opportunityEmptyTitle = (filtered: boolean, page = 1) =>
+  page > 1
+    ? "Aucune opportunité sur cette page"
+    : filtered
+      ? "Aucune opportunité ne correspond à votre recherche"
+      : "Aucune opportunité publiée pour le moment";
 
 export type PublicOpportunity = {
   id: string;

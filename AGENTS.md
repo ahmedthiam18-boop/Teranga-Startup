@@ -14,4 +14,5 @@
 - Header permissions use an authenticated server function calling has_role for context.userId, with an identity-scoped retryable cache; why: match Growth's authority without depending on browser table reads or product profiles.
 - Opportunity applications change status only through the database guard (candidate: submit/withdraw) and the admin `review_application` function; never update review statuses directly. Why: candidates must not self-approve.
 - Favorites and applications reference only published database opportunities (UUIDs); demo fiches stay in `src/lib/demo-data.ts`. Why: demo data must never pass as real.
+- Favorites reads/mutations use authenticated server functions deriving user_id from context and owner-scoped RLS; hidden opportunities show only a removal affordance, never hidden content. Why: preserve private ownership and public visibility.
 - Admin opportunity saves use the invoker SQL function with a row lock and a single transaction for fields and ordered criteria; why: failed or concurrent saves must not lose criteria, and RLS remains authoritative.

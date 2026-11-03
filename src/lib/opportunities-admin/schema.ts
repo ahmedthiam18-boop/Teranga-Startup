@@ -19,7 +19,10 @@ const optionalText = (max: number) => z.string().trim().max(max, `${max} caractÃ
 const isoDate = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Date invalide")
-  .refine((d) => !Number.isNaN(Date.parse(d)), "Date invalide");
+  .refine((d) => {
+    const parsed = new Date(d);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === d;
+  }, "Date invalide");
 
 export const opportunityFormSchema = z.object({
   title: z

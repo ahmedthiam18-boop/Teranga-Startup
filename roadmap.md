@@ -13,4 +13,8 @@
   - [x] Fonction atomique appliquée, annulation complète d'une création invalide vérifiée sans ligne conservée ; 28 tests, lint ciblé, compilation automatique et aperçu admin desktop/mobile OK.
   - [ ] Remplacement réussi de critères existants et parcours d'un vrai non-admin : bloqués par l'absence de données réelles et l'interdiction de créer des données de contrôle ; connexion SQL sans droit SET ROLE.
 - [ ] Lot C — lecture publique réelle, recherche, filtres et fiche.
+  - [x] Lectures/SSR, normalisation, critères, URLs, dates, pagination hors plage et reprise sur erreur ; tests lecteurs/unitaires en mémoire et parcours liste vide/recherche/page 2/404/admin invalide/mobile réussis ; compilation automatique OK.
+  - [ ] Fiche remplie réelle, filtre/pagination sur résultats, publication→lecture et invisibilité de brouillon existant : aucune opportunité réelle disponible, aucune fixture persistante autorisée.
+  - [ ] Durcissement identifié du Lot B : invariant de publication et changement de statut atomique (actuellement contrôle serveur puis UPDATE séparé) ; aucune migration ajoutée dans ce lot.
+- [ ] Lot D — favoris : boutons/cartes/fiche, page privée et fonctions owner-scoped implémentés ; 5 tests de règles, page vide authentifiée vérifiée. Ajout/relecture/retrait en réel et isolation non-admin bloqués par base vide et second compte absent.
 - [ ] Lots D–F — favoris, candidatures, suivi.

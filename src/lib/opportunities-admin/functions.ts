@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canChangeStatus, opportunityFormSchema, publishBlockers, type OpportunityStatus } from "./schema";
 
-type Ctx = { supabase: any; userId: string };
+type Ctx = { supabase: SupabaseClient<Database>; userId: string };
 
 async function assertAdmin(context: Ctx) {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
@@ -39,19 +41,13 @@ export const saveOpportunity = createServerFn({ method: "POST" })
       source: f.source, verified_at: f.verified_at ? `${f.verified_at}T12:00:00Z` : null,
     };
     const db = context.supabase;
-    // New opportunities are always drafts; status only changes through setOpportunityStatus.
-    const result = data.id
-      ? await db.from("opportunities").update(row).eq("id", data.id).select("id").single()
-      : await db.from("opportunities").insert({ ...row, status: "draft" }).select("id").single();
+    // One invoker transaction saves both the opportunity and its ordered criteria.
+    const result = await db.rpc("save_admin_opportunity", {
+      p_id: data.id ?? null,
+      p_form: { ...row, criteria },
+    });
     if (result.error) throw new Error(result.error.message);
-    const id = result.data.id as string;
-    const del = await db.from("opportunity_criteria").delete().eq("opportunity_id", id);
-    if (del.error) throw new Error(del.error.message);
-    if (criteria.length) {
-      const ins = await db.from("opportunity_criteria").insert(criteria.map((label, position) => ({ opportunity_id: id, label, position })));
-      if (ins.error) throw new Error(ins.error.message);
-    }
-    return id;
+    return result.data;
   });
 
 const statusSchema = z.object({ id: z.string().uuid(), status: z.enum(["draft", "published", "archived"]) });

@@ -1,60 +1,142 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { SearchX } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHeader } from "@/components/teranga/PageHeader";
-import { SearchBar } from "@/components/teranga/SearchBar";
-import { OpportunityCard } from "@/components/teranga/OpportunityCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/teranga/EmptyState";
-import { opportunities, type OpportunityType } from "@/lib/demo-data";
-
-const TYPES: (OpportunityType | "Tous")[] = ["Tous", "Financement", "Appel à projets", "Accompagnement", "Incubation", "Concours", "Formation"];
+import { PublishedOpportunityCard } from "@/components/teranga/PublishedOpportunityCard";
+import { OPPORTUNITY_TYPES } from "@/lib/opportunities-admin/schema";
+import {
+  parsePublicSearch,
+  opportunityEmptyTitle,
+  PUBLIC_PAGE_SIZE,
+} from "@/lib/public-opportunities";
+import { publicListOptions } from "@/lib/public-opportunities.queries";
 
 export const Route = createFileRoute("/opportunites/")({
-  validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
+  validateSearch: parsePublicSearch,
+  loaderDeps: ({ search }) => search,
+  loader: async ({ context, deps }) => {
+    await context.queryClient.ensureQueryData(publicListOptions(deps));
+  },
   head: () => ({
     meta: [
-      { title: "Opportunités — TERANGA STARTUP" },
-      { name: "description", content: "Financements, appels à projets, incubation et concours pour entrepreneurs au Sénégal." },
-      { property: "og:title", content: "Opportunités — TERANGA STARTUP" },
-      { property: "og:description", content: "Trouvez les opportunités qui correspondent à votre projet." },
+      { title: "Opportunités publiées — TERANGA STARTUP" },
+      {
+        name: "description",
+        content:
+          "Consultez les financements, formations et programmes publiés avec leurs sources et dates de vérification.",
+      },
+      { property: "og:title", content: "Opportunités publiées — TERANGA STARTUP" },
+      {
+        property: "og:description",
+        content:
+          "Les opportunités de l’écosystème entrepreneurial sénégalais, avec leurs conditions et sources.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: OpportunitiesPage,
+  pendingComponent: () => <p className="container-page py-12">Chargement des opportunités…</p>,
+  errorComponent: () => (
+    <p role="alert" className="container-page py-12">
+      Impossible de charger les opportunités. Réessayez dans un instant.
+    </p>
+  ),
+  notFoundComponent: () => <p className="container-page py-12">Page introuvable.</p>,
 });
 
 function OpportunitiesPage() {
-  const { q } = Route.useSearch();
-  const [type, setType] = useState<(typeof TYPES)[number]>("Tous");
-  const list = useMemo(() => {
-    const term = (q ?? "").toLowerCase();
-    return opportunities.filter((o) =>
-      (type === "Tous" || o.type === type) &&
-      (!term || [o.title, o.type, o.sector, o.summary, o.region].join(" ").toLowerCase().includes(term)),
-    );
-  }, [q, type]);
-
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { data } = useSuspenseQuery(publicListOptions(search));
+  const filtered = Boolean(search.q || search.type || search.region);
+  const page = search.page ?? 1;
   return (
     <>
-      <PageHeader eyebrow="Opportunités" title="Financements, appels à projets et programmes"
-        description="Filtrez et trouvez ce qui correspond à votre projet.">
-        <SearchBar key={q} defaultValue={q ?? ""} className="max-w-2xl" />
-      </PageHeader>
-      <section className="container-page py-12">
-        <div className="mb-8 flex flex-wrap gap-2">
-          {TYPES.map((t) => (
-            <button key={t} onClick={() => setType(t)}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition ${type === t ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
-              {t}
-            </button>
-          ))}
-        </div>
-        <p className="mb-6 text-sm text-muted-foreground">
-          {list.length} résultat(s){q ? ` pour « ${q} »` : ""} — catalogue de démonstration, aucune opportunité réelle n'est encore publiée.
-        </p>
-        {list.length ? (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.map((o) => <OpportunityCard key={o.id} opportunity={o} />)}</div>
+      <PageHeader
+        eyebrow="Opportunités"
+        title="Financements, appels à projets et programmes"
+        description="Informer. Former. Orienter. Connecter."
+      />
+      <section className="container-page space-y-6 py-12">
+        <form
+          key={JSON.stringify(search)}
+          className="flex flex-wrap items-end gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const values = new FormData(event.currentTarget);
+            void navigate({ search: parsePublicSearch(Object.fromEntries(values)) });
+          }}
+        >
+          <label className="min-w-0 flex-1 space-y-2 text-sm">
+            Recherche
+            <Input name="q" defaultValue={search.q} placeholder="Titre, organisme, secteur…" />
+          </label>
+          <label className="space-y-2 text-sm">
+            Type
+            <select
+              name="type"
+              defaultValue={search.type ?? ""}
+              className="h-10 max-w-full rounded-md border bg-background px-3"
+            >
+              <option value="">Tous les types</option>
+              {OPPORTUNITY_TYPES.map((type) => (
+                <option key={type}>{type}</option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-2 text-sm">
+            Région / pays
+            <Input name="region" defaultValue={search.region} placeholder="Sénégal" />
+          </label>
+          <Button type="submit">Rechercher</Button>
+          {filtered && (
+            <Button asChild variant="outline">
+              <Link to="/opportunites" search={{}}>
+                Réinitialiser
+              </Link>
+            </Button>
+          )}
+        </form>
+        {data.items.length ? (
+          <>
+            <p className="text-sm text-muted-foreground">{data.total} opportunité(s) publiée(s)</p>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {data.items.map((o) => (
+                <PublishedOpportunityCard key={o.id} opportunity={o} />
+              ))}
+            </div>
+          </>
         ) : (
-          <EmptyState icon={<SearchX className="h-6 w-6" />} title="Aucune opportunité trouvée" description="Essayez un autre mot-clé ou un autre type." />
+          <EmptyState
+            title={opportunityEmptyTitle(filtered)}
+            description={
+              filtered
+                ? "Essayez un autre mot-clé, type ou lieu."
+                : "Les opportunités apparaîtront ici après leur publication par l’équipe. Vous pouvez consulter les autres espaces de la plateforme."
+            }
+          />
+        )}
+        {(page > 1 || page * PUBLIC_PAGE_SIZE < data.total) && (
+          <nav aria-label="Pagination" className="flex items-center gap-4">
+            <Button
+              variant="outline"
+              disabled={page === 1}
+              onClick={() => void navigate({ search: { ...search, page: page - 1 } })}
+            >
+              Précédent
+            </Button>
+            <span>Page {page}</span>
+            <Button
+              variant="outline"
+              disabled={page * PUBLIC_PAGE_SIZE >= data.total}
+              onClick={() => void navigate({ search: { ...search, page: page + 1 } })}
+            >
+              Suivant
+            </Button>
+          </nav>
         )}
       </section>
     </>

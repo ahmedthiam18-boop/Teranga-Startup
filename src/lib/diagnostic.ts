@@ -74,12 +74,12 @@ export function dimensions(a: Answers): Dimension[] {
     (a.teamSkills === "oui" ? 1 : 0) +
     (a.fullTime === "oui" ? 1 : 0);
   const market =
-    { non: 0, hypothese: 1, valide: 2 }[a.customers ?? "non"] +
-    { aucun: 0, quelques: 1, reguliers: 2 }[a.paying ?? "aucun"] +
+    pts({ non: 0, hypothese: 1, valide: 2 }, a.customers) +
+    pts({ aucun: 0, quelques: 1, reguliers: 2 }, a.paying) +
     (a.competition === "oui" ? 1 : 0);
   const business =
-    { aucun: 0, defini: 1, teste: 2 }[a.revenueModel ?? "aucun"] +
-    { non: 0, en_cours: 0, oui: 1 }[a.formalized ?? "non"];
+    pts({ aucun: 0, defini: 1, teste: 2 }, a.revenueModel) +
+    pts({ non: 0, en_cours: 0, oui: 1 }, a.formalized);
   return [
     {
       key: "stage",

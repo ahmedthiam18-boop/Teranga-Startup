@@ -35,6 +35,7 @@ import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.ind
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
 import { Route as StartupsIdRouteImport } from './routes/startups.$id'
+import { Route as AuthenticatedAdminAnnuaireRouteImport } from './routes/_authenticated/admin_.annuaire'
 import { Route as AuthenticatedMesCandidaturesIndexRouteImport } from './routes/_authenticated/mes-candidatures.index'
 import { Route as AuthenticatedMesCandidaturesIdRouteImport } from './routes/_authenticated/mes-candidatures.$id'
 
@@ -171,6 +172,12 @@ const StartupsIdRoute = StartupsIdRouteImport.update({
   path: '/startups/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminAnnuaireRoute =
+  AuthenticatedAdminAnnuaireRouteImport.update({
+    id: '/admin_/annuaire',
+    path: '/admin/annuaire',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMesCandidaturesIndexRoute =
   AuthenticatedMesCandidaturesIndexRouteImport.update({
     id: '/mes-candidatures/',
@@ -210,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/ecosysteme/': typeof EcosystemeIndexRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
+  '/admin/annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
   '/mes-candidatures/': typeof AuthenticatedMesCandidaturesIndexRoute
 }
@@ -239,6 +247,7 @@ export interface FileRoutesByTo {
   '/ecosysteme': typeof EcosystemeIndexRoute
   '/opportunites': typeof OpportunitesIndexRoute
   '/startups': typeof StartupsIndexRoute
+  '/admin/annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
   '/mes-candidatures': typeof AuthenticatedMesCandidaturesIndexRoute
 }
@@ -270,6 +279,7 @@ export interface FileRoutesById {
   '/ecosysteme/': typeof EcosystemeIndexRoute
   '/opportunites/': typeof OpportunitesIndexRoute
   '/startups/': typeof StartupsIndexRoute
+  '/_authenticated/admin_/annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/_authenticated/mes-candidatures/$id': typeof AuthenticatedMesCandidaturesIdRoute
   '/_authenticated/mes-candidatures/': typeof AuthenticatedMesCandidaturesIndexRoute
 }
@@ -301,6 +311,7 @@ export interface FileRouteTypes {
     | '/ecosysteme/'
     | '/opportunites/'
     | '/startups/'
+    | '/admin/annuaire'
     | '/mes-candidatures/$id'
     | '/mes-candidatures/'
   fileRoutesByTo: FileRoutesByTo
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/ecosysteme'
     | '/opportunites'
     | '/startups'
+    | '/admin/annuaire'
     | '/mes-candidatures/$id'
     | '/mes-candidatures'
   id:
@@ -360,6 +372,7 @@ export interface FileRouteTypes {
     | '/ecosysteme/'
     | '/opportunites/'
     | '/startups/'
+    | '/_authenticated/admin_/annuaire'
     | '/_authenticated/mes-candidatures/$id'
     | '/_authenticated/mes-candidatures/'
   fileRoutesById: FileRoutesById
@@ -568,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartupsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin_/annuaire': {
+      id: '/_authenticated/admin_/annuaire'
+      path: '/admin/annuaire'
+      fullPath: '/admin/annuaire'
+      preLoaderRoute: typeof AuthenticatedAdminAnnuaireRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/mes-candidatures/': {
       id: '/_authenticated/mes-candidatures/'
       path: '/mes-candidatures'
@@ -595,6 +615,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedInvestisseurRoute: typeof AuthenticatedInvestisseurRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedAdminAnnuaireRoute: typeof AuthenticatedAdminAnnuaireRoute
   AuthenticatedMesCandidaturesIdRoute: typeof AuthenticatedMesCandidaturesIdRoute
   AuthenticatedMesCandidaturesIndexRoute: typeof AuthenticatedMesCandidaturesIndexRoute
 }
@@ -609,6 +630,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInvestisseurRoute: AuthenticatedInvestisseurRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedAdminAnnuaireRoute: AuthenticatedAdminAnnuaireRoute,
   AuthenticatedMesCandidaturesIdRoute: AuthenticatedMesCandidaturesIdRoute,
   AuthenticatedMesCandidaturesIndexRoute:
     AuthenticatedMesCandidaturesIndexRoute,

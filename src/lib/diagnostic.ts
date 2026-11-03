@@ -65,8 +65,10 @@ export const isComplete = (a: Answers) => firstIncompleteStep(a) === STEPS.lengt
 
 type Dimension = { key: string; label: string; points: number; max: number; reason: string };
 
+const pts = (map: Record<string, number>, key: string | undefined) => (key ? (map[key] ?? 0) : 0);
+
 export function dimensions(a: Answers): Dimension[] {
-  const stagePts = { idee: 0, prototype: 1, lancement: 2, croissance: 3 }[a.stage ?? "idee"];
+  const stagePts = pts({ idee: 0, prototype: 1, lancement: 2, croissance: 3 }, a.stage);
   const team =
     (a.teamSize === "solo" || !a.teamSize ? 0 : 1) +
     (a.teamSkills === "oui" ? 1 : 0) +

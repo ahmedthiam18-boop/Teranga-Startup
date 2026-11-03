@@ -118,9 +118,7 @@ function OpportunitiesPage() {
             }
             action={
               page > 1 ? (
-                <Button onClick={() => void navigate({ search: { ...search, page: 1 } })}>
-                  Première page
-                </Button>
+                <Button asChild><Link to="/opportunites" search={{ ...search, page: undefined }}>Première page</Link></Button>
               ) : undefined
             }
           />
@@ -130,7 +128,7 @@ function OpportunitiesPage() {
             <Button
               variant="outline"
               disabled={page === 1}
-              onClick={() => void navigate({ search: { ...search, page: page - 1 } })}
+              onClick={() => void navigate({ to: "/opportunites", search: { ...search, page: page > 2 ? page - 1 : undefined } })}
             >
               Précédent
             </Button>
@@ -138,7 +136,7 @@ function OpportunitiesPage() {
             <Button
               variant="outline"
               disabled={page * PUBLIC_PAGE_SIZE >= data.total}
-              onClick={() => void navigate({ search: { ...search, page: page + 1 } })}
+              onClick={() => void navigate({ to: "/opportunites", search: { ...search, page: page + 1 } })}
             >
               Suivant
             </Button>

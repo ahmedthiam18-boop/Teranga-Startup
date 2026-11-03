@@ -85,6 +85,13 @@
       "when": 1793716657403,
       "tag": "0011_ecosystem_verification_queue",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793716686628,
+      "tag": "0012_ecosystem_transition_definer",
+      "breakpoints": true
     }
   ]
 }

@@ -19,11 +19,16 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ApplicationHistory } from "@/components/teranga/ApplicationHistory";
 import { OpportunityReadError } from "@/components/teranga/OpportunityReadError";
 import { toast } from "sonner";
+import { useAuth } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
 
-const options = (id: string) =>
-  queryOptions({ queryKey: ["application", id], queryFn: () => getApplication({ data: { id } }) });
+const options = (id: string, userId: string | undefined) =>
+  queryOptions({ queryKey: ["application", id, userId], queryFn: () => getApplication({ data: { id } }) });
 export const Route = createFileRoute("/_authenticated/mes-candidatures/$id")({
-  loader: ({ context, params }) => context.queryClient.ensureQueryData(options(params.id)),
+  loader: async ({ context, params }) => {
+    const { data } = await supabase.auth.getUser();
+    return context.queryClient.ensureQueryData(options(params.id, data.user?.id));
+  },
   head: () => ({
     meta: [
       { title: "Suivi de candidature — TERANGA STARTUP" },
@@ -40,7 +45,8 @@ export const Route = createFileRoute("/_authenticated/mes-candidatures/$id")({
 });
 function ApplicationPage() {
   const { id } = Route.useParams();
-  const { data } = useSuspenseQuery(options(id));
+  const { session } = useAuth();
+  const { data } = useSuspenseQuery(options(id, session?.user.id));
   return <ApplicationEditor key={`${id}-${data.application.updated_at}`} data={data} />;
 }
 function ApplicationEditor({ data }: { data: Awaited<ReturnType<typeof getApplication>> }) {

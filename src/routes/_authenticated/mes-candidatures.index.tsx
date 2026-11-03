@@ -6,13 +6,18 @@ import { PageHeader } from "@/components/teranga/PageHeader";
 import { Button } from "@/components/ui/button";
 import { dateLabel } from "@/lib/public-opportunities";
 import { OpportunityReadError } from "@/components/teranga/OpportunityReadError";
+import { useAuth } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
 
-const options = queryOptions({
-  queryKey: ["applications", "mine"],
+const options = (userId: string | undefined) => queryOptions({
+  queryKey: ["applications", userId],
   queryFn: () => getMyApplications(),
 });
 export const Route = createFileRoute("/_authenticated/mes-candidatures/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(options),
+  loader: async ({ context }) => {
+    const { data } = await supabase.auth.getUser();
+    return context.queryClient.ensureQueryData(options(data.user?.id));
+  },
   head: () => ({
     meta: [
       { title: "Mes candidatures — TERANGA STARTUP" },
@@ -28,7 +33,8 @@ export const Route = createFileRoute("/_authenticated/mes-candidatures/")({
   component: ApplicationsPage,
 });
 function ApplicationsPage() {
-  const { data } = useSuspenseQuery(options);
+  const { session } = useAuth();
+  const { data } = useSuspenseQuery(options(session?.user.id));
   return (
     <>
       <PageHeader

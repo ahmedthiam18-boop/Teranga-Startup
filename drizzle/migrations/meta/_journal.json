@@ -50,6 +50,13 @@
       "when": 1793668078124,
       "tag": "0006_application_atomic_candidate_flow",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793668247022,
+      "tag": "0007_application_review_authority_guard",
+      "breakpoints": true
     }
   ]
 }

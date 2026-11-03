@@ -70,6 +70,7 @@ function AdminPage() {
         Vérification des droits…
       </div>
     );
+  if (admin.isError) return <div className="container-page space-y-4 py-12"><p role="alert">Impossible de vérifier vos permissions.</p><Button onClick={() => void admin.refetch()}>Réessayer</Button></div>;
   if (!admin.data)
     return (
       <div className="container-page py-20">
@@ -89,6 +90,8 @@ function AdminPage() {
     try {
       await changeStatus({ data: { id: row.id, status: to } });
       await qc.invalidateQueries({ queryKey: ["admin-opportunities"] });
+      await qc.invalidateQueries({ queryKey: ["public-opportunities"] });
+      await qc.invalidateQueries({ queryKey: ["public-opportunity", row.id] });
       toast.success(`Statut : ${OPPORTUNITY_STATUS_LABEL[to]}`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Action impossible.");
@@ -152,9 +155,7 @@ function AdminPage() {
             Chargement…
           </p>
         ) : query.error ? (
-          <p role="alert" className="text-destructive">
-            {query.error.message}
-          </p>
+          <div className="space-y-3"><p role="alert" className="text-destructive">Impossible de charger les opportunités.</p><Button variant="outline" onClick={() => void query.refetch()}>Réessayer</Button></div>
         ) : rows.length === 0 ? (
           <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
             {query.data?.length
@@ -244,6 +245,8 @@ function OpportunityEditor({ row, onDone }: { row?: Row | undefined; onDone: () 
     try {
       await save({ data: { ...(row ? { id: row.id } : {}), form: parsed.data } });
       await qc.invalidateQueries({ queryKey: ["admin-opportunities"] });
+      await qc.invalidateQueries({ queryKey: ["public-opportunities"] });
+      if (row) await qc.invalidateQueries({ queryKey: ["public-opportunity", row.id] });
       toast.success(row ? "Opportunité mise à jour." : "Brouillon créé (non public).");
       onDone();
     } catch (err) {

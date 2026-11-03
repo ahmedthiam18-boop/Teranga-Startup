@@ -12,14 +12,16 @@ export function PublishedOpportunityCard({ opportunity: o }: { opportunity: Publ
       <span className="self-start rounded-md bg-secondary px-3 py-1 text-xs font-semibold text-primary">
         {o.type}
       </span>
-      <h2 className="mt-4 text-lg font-semibold">{o.title}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{o.organization}</p>
-      <p className="mt-4 line-clamp-3 text-sm">{o.summary}</p>
+      <h2 className="mt-4 break-words text-lg font-semibold">{o.title}</h2>
+      <p className="mt-1 break-words text-sm text-muted-foreground">{o.organization}</p>
+      <p className="mt-4 line-clamp-3 break-words text-sm">{o.summary}</p>
       <div className="mt-4 space-y-2 text-xs text-muted-foreground">
-        <p className="flex items-center gap-2">
+        <p className="flex min-w-0 items-center gap-2">
           <MapPin className="size-4 shrink-0" />
+          <span className="min-w-0 break-words">
           {o.region}
           {o.sector ? ` · ${o.sector}` : ""}
+          </span>
         </p>
         <p className="flex items-center gap-2">
           <CalendarDays className="size-4 shrink-0" />

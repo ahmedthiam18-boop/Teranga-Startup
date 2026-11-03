@@ -12,6 +12,7 @@ import {
   PUBLIC_PAGE_SIZE,
 } from "@/lib/public-opportunities";
 import { publicListOptions } from "@/lib/public-opportunities.queries";
+import { OpportunityReadError } from "@/components/teranga/OpportunityReadError";
 
 export const Route = createFileRoute("/opportunites/")({
   validateSearch: parsePublicSearch,
@@ -39,11 +40,7 @@ export const Route = createFileRoute("/opportunites/")({
   }),
   component: OpportunitiesPage,
   pendingComponent: () => <p className="container-page py-12">Chargement des opportunités…</p>,
-  errorComponent: () => (
-    <p role="alert" className="container-page py-12">
-      Impossible de charger les opportunités. Réessayez dans un instant.
-    </p>
-  ),
+  errorComponent: OpportunityReadError,
   notFoundComponent: () => <p className="container-page py-12">Page introuvable.</p>,
 });
 
@@ -70,7 +67,7 @@ function OpportunitiesPage() {
             void navigate({ search: parsePublicSearch(Object.fromEntries(values)) });
           }}
         >
-          <label className="min-w-0 flex-1 space-y-2 text-sm">
+          <label className="w-full min-w-0 space-y-2 text-sm sm:w-auto sm:flex-1">
             Recherche
             <Input name="q" defaultValue={search.q} placeholder="Titre, organisme, secteur…" />
           </label>
@@ -111,12 +108,13 @@ function OpportunitiesPage() {
           </>
         ) : (
           <EmptyState
-            title={opportunityEmptyTitle(filtered)}
+            title={opportunityEmptyTitle(filtered, page)}
             description={
-              filtered
+              page > 1 ? "Revenez à la première page pour consulter les résultats disponibles." : filtered
                 ? "Essayez un autre mot-clé, type ou lieu."
                 : "Les opportunités apparaîtront ici après leur publication par l’équipe. Vous pouvez consulter les autres espaces de la plateforme."
             }
+            action={page > 1 ? <Button onClick={() => void navigate({ search: { ...search, page: 1 } })}>Première page</Button> : undefined}
           />
         )}
         {(page > 1 || page * PUBLIC_PAGE_SIZE < data.total) && (

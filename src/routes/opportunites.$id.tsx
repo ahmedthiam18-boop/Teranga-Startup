@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { dateLabel, deadlineLabel } from "@/lib/public-opportunities";
 import { publicDetailOptions } from "@/lib/public-opportunities.queries";
 import { isRealOpportunityId } from "@/lib/opportunities";
+import { OpportunityReadError } from "@/components/teranga/OpportunityReadError";
 
 export const Route = createFileRoute("/opportunites/$id")({
   loader: async ({ context, params }) => {
@@ -31,11 +32,7 @@ export const Route = createFileRoute("/opportunites/$id")({
   }),
   component: OpportunityDetail,
   pendingComponent: () => <p className="container-page py-12">Chargement de l’opportunité…</p>,
-  errorComponent: () => (
-    <p role="alert" className="container-page py-12">
-      Impossible de charger cette opportunité. Réessayez dans un instant.
-    </p>
-  ),
+  errorComponent: OpportunityReadError,
   notFoundComponent: () => (
     <div className="container-page py-16">
       <h1 className="text-2xl">Opportunité introuvable ou non publiée</h1>
@@ -62,7 +59,7 @@ function OpportunityDetail() {
           <h1 className="mt-5 break-words text-3xl font-semibold text-primary-deep md:text-4xl">
             {o.title}
           </h1>
-          <p className="mt-3 text-lg text-muted-foreground">{o.organization}</p>
+          <p className="mt-3 break-words text-lg text-muted-foreground">{o.organization}</p>
           <p className="mt-8 whitespace-pre-wrap break-words text-lg">{o.summary}</p>
           <h2 className="mt-10 text-xl font-semibold">Critères d’éligibilité</h2>
           {o.opportunity_criteria.length ? (

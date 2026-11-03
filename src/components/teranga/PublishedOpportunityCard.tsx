@@ -1,13 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { dateLabel, deadlineLabel, type PublicOpportunity } from "@/lib/public-opportunities";
+import { FavoriteButton } from "./FavoriteButton";
 
 export function PublishedOpportunityCard({ opportunity: o }: { opportunity: PublicOpportunity }) {
   return (
+    <article className="flex min-w-0 flex-col rounded-lg border bg-card shadow-soft">
     <Link
       to="/opportunites/$id"
       params={{ id: o.id }}
-      className="group flex flex-col rounded-lg border bg-card p-6 shadow-soft transition hover:border-primary"
+      className="group flex flex-1 flex-col p-6 transition hover:text-primary"
     >
       <span className="self-start rounded-md bg-secondary px-3 py-1 text-xs font-semibold text-primary">
         {o.type}
@@ -42,5 +44,7 @@ export function PublishedOpportunityCard({ opportunity: o }: { opportunity: Publ
         <ArrowUpRight className="mt-4 size-5 shrink-0 text-primary" />
       </div>
     </Link>
+    <div className="px-6 pb-6"><FavoriteButton opportunityId={o.id} /></div>
+    </article>
   );
 }

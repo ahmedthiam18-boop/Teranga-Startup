@@ -21,6 +21,7 @@ import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oubl
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminAnnuaireRouteImport } from './routes/_authenticated/admin-annuaire'
 import { Route as AuthenticatedAdminCandidaturesRouteImport } from './routes/_authenticated/admin-candidatures'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedFavorisRouteImport } from './routes/_authenticated/favoris'
@@ -96,6 +97,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminAnnuaireRoute =
+  AuthenticatedAdminAnnuaireRouteImport.update({
+    id: '/admin-annuaire',
+    path: '/admin-annuaire',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminCandidaturesRoute =
   AuthenticatedAdminCandidaturesRouteImport.update({
     id: '/admin-candidatures',
@@ -189,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
@@ -217,6 +225,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
@@ -247,6 +256,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/_authenticated/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/favoris': typeof AuthenticatedFavorisRoute
@@ -277,6 +287,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-annuaire'
     | '/admin-candidatures'
     | '/dashboard'
     | '/favoris'
@@ -305,6 +316,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-annuaire'
     | '/admin-candidatures'
     | '/dashboard'
     | '/favoris'
@@ -334,6 +346,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/_authenticated/admin'
+    | '/_authenticated/admin-annuaire'
     | '/_authenticated/admin-candidatures'
     | '/_authenticated/dashboard'
     | '/_authenticated/favoris'
@@ -457,6 +470,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin-annuaire': {
+      id: '/_authenticated/admin-annuaire'
+      path: '/admin-annuaire'
+      fullPath: '/admin-annuaire'
+      preLoaderRoute: typeof AuthenticatedAdminAnnuaireRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin-candidatures': {
       id: '/_authenticated/admin-candidatures'
       path: '/admin-candidatures'
@@ -567,6 +587,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminAnnuaireRoute: typeof AuthenticatedAdminAnnuaireRoute
   AuthenticatedAdminCandidaturesRoute: typeof AuthenticatedAdminCandidaturesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedFavorisRoute: typeof AuthenticatedFavorisRoute
@@ -580,6 +601,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminAnnuaireRoute: AuthenticatedAdminAnnuaireRoute,
   AuthenticatedAdminCandidaturesRoute: AuthenticatedAdminCandidaturesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedFavorisRoute: AuthenticatedFavorisRoute,

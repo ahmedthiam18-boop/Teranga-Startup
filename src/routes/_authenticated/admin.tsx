@@ -145,6 +145,9 @@ function AdminPage() {
           <Button asChild variant="outline">
             <Link to="/admin-candidatures">Candidatures</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link to="/admin-annuaire">Annuaire</Link>
+          </Button>
           <Button asChild variant="ghost">
             <Link to="/growth" search={{ view: "overview" }}>
               TERANGA GROWTH AI

@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth";
+import { ORG_CATEGORY_LABEL, type OrgCategory } from "@/lib/ecosystem";
+import { safeOfficialUrl } from "@/lib/public-opportunities";
 import {
   NEEDS,
   STEPS,
@@ -509,6 +511,92 @@ function Summary({
           </p>
         )}
       </div>
+      <DirectorySuggestions userId={userId} completed={completed} />
     </div>
+  );
+}
+
+function DirectorySuggestions({ userId, completed }: { userId: string; completed: boolean }) {
+  const fetchOrgs = useServerFn(getDiagnosticOrganizations);
+  const orgs = useQuery({
+    queryKey: ["diagnostic-organizations", userId],
+    queryFn: () => fetchOrgs(),
+    enabled: completed,
+  });
+  return (
+    <section aria-labelledby="diag-orgs">
+      <h3 id="diag-orgs" className="font-semibold">
+        Structures de l'écosystème à contacter
+      </h3>
+      <p className="text-xs text-muted-foreground">
+        Suggestions fondées sur vos besoins et la catégorie des fiches vérifiées de l'annuaire.
+        Elles n'indiquent ni un appel à candidatures ouvert ni un financement garanti.
+      </p>
+      {!completed ? (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Terminez le diagnostic pour voir les structures suggérées.
+        </p>
+      ) : orgs.isPending ? (
+        <p className="mt-2 text-sm">Recherche…</p>
+      ) : orgs.error ? (
+        <div className="mt-2 space-y-2">
+          <p role="alert" className="text-sm text-destructive">
+            Impossible de charger les structures.
+          </p>
+          <Button size="sm" variant="outline" onClick={() => void orgs.refetch()}>
+            Réessayer
+          </Button>
+        </div>
+      ) : orgs.data?.length ? (
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {orgs.data.map((o) => {
+            const site = safeOfficialUrl(o.website);
+            return (
+              <li key={o.id} className="min-w-0 rounded-xl border p-4">
+                <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-primary">
+                  {ORG_CATEGORY_LABEL[o.category as OrgCategory] ?? o.category}
+                </span>
+                <Link
+                  to="/ecosysteme/$slug"
+                  params={{ slug: o.slug }}
+                  className="mt-2 block break-words font-medium text-primary underline-offset-2 hover:underline"
+                >
+                  {o.name}
+                </Link>
+                {(o.city || o.region) && (
+                  <p className="text-xs text-muted-foreground">
+                    {[o.city, o.region].filter(Boolean).join(", ")}
+                  </p>
+                )}
+                <p className="mt-2 line-clamp-3 text-sm">{o.description}</p>
+                <p className="mt-2 text-xs text-muted-foreground">{o.reasons.join(" · ")}</p>
+                {site && (
+                  <a
+                    href={site}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="mt-2 inline-block text-xs underline"
+                  >
+                    Site officiel
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="mt-2 text-sm text-muted-foreground">
+          Aucune structure publiée de l'annuaire ne correspond pour l'instant à vos besoins.{" "}
+          <Link to="/ecosysteme" className="underline">
+            Consulter l'annuaire
+          </Link>
+        </p>
+      )}
+      {completed && (
+        <Button asChild size="sm" variant="outline" className="mt-4">
+          <Link to="/ecosysteme">Explorer tout l'annuaire</Link>
+        </Button>
+      )}
+    </section>
   );
 }

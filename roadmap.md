@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [x] Détection admin du Header via has_role authentifié, cache par identité et reprise sur erreur ; rôle existant confirmé en lecture seule, lien desktop/mobile vers Growth et disparition après déconnexion vérifiés ; 35 tests réussis, lint ciblé 0 erreur/4 avertissements, compilation automatique OK ; panne initiale non reproduite dans une session neuve.
+
 - [x] Restore preview and preserve existing authentication.
 - [x] Build admin-only Growth AI with strict access, human approval, drafts and immutable audit history.
 - [ ] Connect real AI generation; add all requested Growth views and manual analytics.

@@ -9,6 +9,8 @@ describe("Administration link", () => {
   it("is hidden while the role check is loading", () =>
     expect(shouldShowAdminLink(true, undefined)).toBe(false));
   it("is hidden from visitors", () => expect(shouldShowAdminLink(false, true)).toBe(false));
+  it("hides a previously confirmed link when permission verification fails", () =>
+    expect(shouldShowAdminLink(true, true, true)).toBe(false));
 });
 
 describe("Approval invalidation", () => {

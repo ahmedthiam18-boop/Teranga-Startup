@@ -102,6 +102,60 @@ export type Database = {
           },
         ]
       }
+      ecosystem_organizations: {
+        Row: {
+          category: string
+          city: string
+          created_at: string
+          created_by: string
+          description: string
+          id: string
+          logo_url: string | null
+          name: string
+          region: string
+          slug: string
+          status: string
+          updated_at: string
+          verification_source: string
+          verified_at: string | null
+          website: string | null
+        }
+        Insert: {
+          category: string
+          city?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          id?: string
+          logo_url?: string | null
+          name: string
+          region?: string
+          slug: string
+          status?: string
+          updated_at?: string
+          verification_source?: string
+          verified_at?: string | null
+          website?: string | null
+        }
+        Update: {
+          category?: string
+          city?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          id?: string
+          logo_url?: string | null
+          name?: string
+          region?: string
+          slug?: string
+          status?: string
+          updated_at?: string
+          verification_source?: string
+          verified_at?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
       entrepreneur_profiles: {
         Row: {
           created_at: string

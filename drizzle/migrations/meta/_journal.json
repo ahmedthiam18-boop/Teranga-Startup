@@ -71,6 +71,13 @@
       "when": 1793715988522,
       "tag": "0009_entrepreneur_profiles_restrict_anon",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793716214802,
+      "tag": "0010_ecosystem_organizations",
+      "breakpoints": true
     }
   ]
 }

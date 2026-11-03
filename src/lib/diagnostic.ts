@@ -214,3 +214,50 @@ export function matchOpportunities(
     .filter((o): o is Opp & { reasons: string[] } => o !== null)
     .slice(0, 6);
 }
+
+/** Directory categories (ecosystem_organizations.category) that may help with each need. */
+export const NEED_ORG_CATEGORIES: Record<Need, string[]> = {
+  financement: ["investisseur", "financeur"],
+  accompagnement: ["incubateur", "accelerateur", "accompagnement"],
+  formation: ["accompagnement", "incubateur"],
+  reseau: ["partenaire", "accelerateur", "incubateur"],
+  commercialisation: ["accelerateur", "partenaire", "accompagnement"],
+};
+
+type Org = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  region: string;
+  city: string;
+  status: string;
+  verified_at: string | null;
+  verification_source: string;
+};
+
+/**
+ * Deterministic directory suggestions: only published, verified entries whose category serves a
+ * declared need. Same-region entries come first. Never implies open calls or guaranteed funding.
+ */
+export function matchOrganizations<T extends Org>(a: Answers, orgs: T[], limit = 6) {
+  const needs = a.needs ?? [];
+  if (!needs.length) return [];
+  const region = a.region ? norm(a.region) : "";
+  return orgs
+    .filter((o) => o.status === "published" && !!o.verified_at && !!o.verification_source)
+    .map((o) => {
+      const served = needs.filter((n) => NEED_ORG_CATEGORIES[n].includes(o.category));
+      if (!served.length) return null;
+      const place = norm(`${o.city} ${o.region}`);
+      const sameRegion = !!region && !!place.trim() && place.includes(region);
+      const reasons = [
+        `Peut être utile pour : ${served.map((n) => NEEDS.find((x) => x.value === n)?.label ?? n).join(", ").toLowerCase()}`,
+      ];
+      if (sameRegion) reasons.push(`Présente dans votre région (${a.region})`);
+      return { ...o, reasons, sameRegion, score: served.length };
+    })
+    .filter((o): o is T & { reasons: string[]; sameRegion: boolean; score: number } => o !== null)
+    .sort((x, y) => Number(y.sameRegion) - Number(x.sameRegion) || y.score - x.score || x.name.localeCompare(y.name, "fr"))
+    .slice(0, limit);
+}

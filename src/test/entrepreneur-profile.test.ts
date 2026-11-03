@@ -68,7 +68,11 @@ describe("profil entrepreneurial", () => {
       /GRANT SELECT \(sector, stage, region, description, website\) ON public\.entrepreneur_profiles TO anon/,
     );
     expect(sql).not.toMatch(/GRANT SELECT ON public\.entrepreneur_profiles TO anon/);
-    const fix = readFileSync("drizzle/migrations/" + readdirSync("drizzle/migrations").find((f) => f.includes("restrict_anon"))!, "utf8");
+    const fix = readFileSync(
+      "drizzle/migrations/" +
+        readdirSync("drizzle/migrations").find((f) => f.includes("restrict_anon"))!,
+      "utf8",
+    );
     expect(fix).toMatch(/REVOKE ALL ON public\.entrepreneur_profiles FROM anon/);
     expect((sql.match(/user_id = auth\.uid\(\)/g) ?? []).length).toBeGreaterThanOrEqual(5);
   });

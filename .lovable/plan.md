@@ -128,3 +128,9 @@ Chaque lot se termine par la compilation, les tests et un parcours Playwright.
 
 ## État Candidatures (3 nov. 2026)
 Code candidat/admin en place et vérifié par tests/lint/typecheck. Parcours réel bloqué : aucune opportunité publiée, un seul compte. Pièces jointes en attente d’un stockage privé.
+
+## État Profil et annuaire (3 nov. 2026)
+- Schéma réel : `profiles` = id, full_name, email, phone, role (product_role), created_at, updated_at. RLS : lecture/modification de son propre profil uniquement ; trigger `profiles_guard` fige id, role, email, created_at. Aucune table startups/organizations/partners/investors.
+- Fait et testé : page `/profil` (nom, téléphone), voir roadmap.
+- Proposition non appliquée — migration additive : table `entrepreneur_profiles` (user_id PK = auth.uid(), sector, stage, region, description, website, is_public bool default false) avec RLS propriétaire ; pas de colonnes ajoutées à `profiles` pour ne pas élargir sa surface privée. Justification : profil entrepreneurial sans toucher aux permissions existantes.
+- Annuaire : nécessite une table `organizations` (nom, type, région, site officiel, source, verified_at, status draft/published) gérée par admin, lecture publique `published` seulement, comme `opportunities`. Aucune donnée réelle disponible : rien construit, aucune organisation inventée.

@@ -109,4 +109,5 @@ Chaque lot se termine par la compilation, les tests et un parcours Playwright.
 
 ## Avancement
 - Lot A terminé : tables, sécurité, transitions et `review_application` en place ; contrôles en direct (visiteur + admin) réussis. Isolation entre deux comptes non-admin à tester dès qu'un second compte existe (script `supabase/tests/opportunities_rls.sql`).
-- Prochain : Lot B (administration des opportunités).
+- Lot B : fonction SQL `save_admin_opportunity` appliquée (invoker, contrôle admin, verrou de ligne, transaction unique champs + critères). Tests unitaires et lint ciblé réussis ; compilation automatique OK ; aperçu `/admin` vérifié avec le compte existant sur ordinateur/mobile, formulaire vide refusé, aucun débordement ni erreur runtime.
+- Vérification complète encore ouverte : remplacement de critères existants et accès d'un vrai compte non-admin. Le test SQL transactionnel est conservé dans `scripts/db-checks/opportunity_admin_atomic.sql`, mais son exécution est bloquée : la connexion de contrôle ne peut pas prendre le rôle `authenticated`. Aucun compte ni aucune donnée de contrôle conservée. Le lot C reste différé tant que ces vérifications du lot B ne sont pas closes.

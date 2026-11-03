@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [ ] Fiabiliser la détection admin du Header et vérifier le lien desktop/mobile sans modifier les permissions.
+
 - [x] Restore preview and preserve existing authentication.
 - [x] Build admin-only Growth AI with strict access, human approval, drafts and immutable audit history.
 - [ ] Connect real AI generation; add all requested Growth views and manual analytics.

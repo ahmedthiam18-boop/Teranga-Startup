@@ -15,7 +15,8 @@
 - [ ] Lot C — lecture publique réelle, recherche, filtres et fiche.
   - [x] Lectures/SSR, normalisation, critères, URLs, dates, pagination hors plage et reprise sur erreur ; tests lecteurs/unitaires en mémoire et parcours liste vide/recherche/page 2/404/admin invalide/mobile réussis ; compilation automatique OK.
   - [ ] Fiche remplie réelle, filtre/pagination sur résultats, publication→lecture et invisibilité de brouillon existant : aucune opportunité réelle disponible, aucune fixture persistante autorisée.
-  - [ ] Durcissement identifié du Lot B : invariant de publication et changement de statut atomique (actuellement contrôle serveur puis UPDATE séparé) ; aucune migration ajoutée dans ce lot.
+  - [x] Durcissement publication (3 nov. 2026) : migration 0013_opportunity_publication_guard — set_opportunity_status (has_role admin, verrou de ligne, transition explicite, invariant source/date passée/résumé/lien/date limite/≥1 critère, UPDATE dans la même transaction) ; triggers : création forcée en brouillon, statut modifiable uniquement via la fonction, contenu et critères d'une fiche publiée figés (repasser en brouillon). Serveur et /admin adaptés. 109/109 Vitest, lint ciblé 0, typecheck 0 ; contrôles réels : visiteur refusé, admin sur fiche absente → introuvable, création invalide annulée sans ligne ni critère.
+  - [ ] Durcissement : publication réussie/refusée, blocage d'édition d'une fiche publiée et refus non-admin en session non vérifiés en réel (aucune opportunité, un seul compte).
 - [ ] Lot D — favoris : boutons/cartes/fiche, page privée et fonctions owner-scoped implémentés ; 5 tests de règles, page vide authentifiée vérifiée. Ajout/relecture/retrait en réel et isolation non-admin bloqués par base vide et second compte absent.
 - [ ] Lots D–F — favoris, candidatures, suivi.
 - [ ] Lot Candidatures — implémenté, validation complète ouverte.

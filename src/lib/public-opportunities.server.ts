@@ -59,6 +59,7 @@ export async function readPublicList(db: SupabaseClient<Database>, filters: Publ
     .order("id")
     .range(start, start + PUBLIC_PAGE_SIZE - 1)
     .returns<PublicOpportunity[]>();
+  if (error?.code === "PGRST103" && count !== null) return { items: [], total: count };
   if (error) throw new Error("Impossible de charger les opportunités. Réessayez dans un instant.");
   return { items: publishedOnly(data ?? []), total: count ?? 0 };
 }

@@ -35,15 +35,22 @@ describe("Tableau de bord : accueil et profil", () => {
   });
   it("profil complet", () =>
     expect(
-      profileCompletion({ full_name: "Awa Diop", phone: "+221771234567" }, { sector: "Agri", region: "Dakar" })
-        .complete,
+      profileCompletion(
+        { full_name: "Awa Diop", phone: "+221771234567" },
+        { sector: "Agri", region: "Dakar" },
+      ).complete,
     ).toBe(true));
 });
 
 describe("Tableau de bord : diagnostic", () => {
   it("aucun diagnostic", () => expect(diagnosticSummary(null).state).toBe("none"));
   it("brouillon sans niveau", () =>
-    expect(diagnosticSummary({ status: "draft", answers: {} })).toEqual({ state: "draft", level: null }));
+    expect(diagnosticSummary({ status: "draft", answers: {} })).toEqual({
+      state: "draft",
+      level: null,
+    }));
   it("terminé avec niveau", () =>
-    expect(diagnosticSummary({ status: "completed", answers: { stage: "idee" } }).level).toBe("Exploration"));
+    expect(diagnosticSummary({ status: "completed", answers: { stage: "idee" } }).level).toBe(
+      "Exploration",
+    ));
 });

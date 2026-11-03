@@ -13,4 +13,5 @@
   - [x] Fonction atomique appliquée, annulation complète d'une création invalide vérifiée sans ligne conservée ; 28 tests, lint ciblé, compilation automatique et aperçu admin desktop/mobile OK.
   - [ ] Remplacement réussi de critères existants et parcours d'un vrai non-admin : bloqués par l'absence de données réelles et l'interdiction de créer des données de contrôle ; connexion SQL sans droit SET ROLE.
 - [ ] Lot C — lecture publique réelle, recherche, filtres et fiche.
+  - [ ] Stabilisation demandée : lectures/SSR, tests des filtres/liens/dates, contrôles admin et pages desktop/mobile sans données persistantes ; Lot D conditionné à ce contrôle.
 - [ ] Lots D–F — favoris, candidatures, suivi.

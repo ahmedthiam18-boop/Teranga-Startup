@@ -54,6 +54,12 @@ export async function readPublicList(db: SupabaseClient<Database>, filters: Publ
   if (filters.type) query = query.eq("type", filters.type);
   if (filters.region) query = query.ilike("region", filters.region.replace(/[%_\\]/g, "\\$&"));
   const start = ((filters.page ?? 1) - 1) * PUBLIC_PAGE_SIZE;
+  if (start > 0) {
+    // PostgREST may return 416 without a count for an offset beyond the last row.
+    const result = await query.range(0, 0).returns<PublicOpportunity[]>();
+    if (result.error) throw new Error("Impossible de charger les opportunités. Réessayez dans un instant.");
+    if (start >= (result.count ?? 0)) return { items: [], total: result.count ?? 0 };
+  }
   const { data, error, count } = await query
     .order("created_at", { ascending: false })
     .order("id")

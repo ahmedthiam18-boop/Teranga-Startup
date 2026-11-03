@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
+import { Bell, LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/lib/auth";
+import { useUnreadNotifications } from "@/lib/use-notifications";
 
 /** Show the admin link only once the role check has positively confirmed admin. */
 export function shouldShowAdminLink(
@@ -31,6 +32,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { session, loading } = useAuth();
   const admin = useIsAdmin();
+  const unread = useUnreadNotifications().data ?? 0;
   const showAdmin = shouldShowAdminLink(!!session && !loading, admin.data, admin.isError);
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -77,6 +79,23 @@ export function Header() {
             </Link>
           </Button>
         )}
+        <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
+          <Link
+            to="/notifications"
+            onClick={() => setOpen(false)}
+            aria-label={unread ? `Mes alertes, ${unread} non lue(s)` : "Mes alertes"}
+            title="Mes alertes"
+            className="relative"
+          >
+            <Bell className="h-4 w-4" />
+            {mobile && "Mes alertes"}
+            {unread > 0 && (
+              <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sunset px-1 text-center text-[10px] font-bold leading-5 text-primary-foreground">
+                {unread > 99 ? "99+" : unread}
+              </span>
+            )}
+          </Link>
+        </Button>
         <Button asChild variant={mobile ? "outline" : "ghost"}>
           <Link to="/dashboard" onClick={() => setOpen(false)}>
             <User className="h-4 w-4" />

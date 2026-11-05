@@ -146,7 +146,7 @@ function AdminPage() {
             <Link to="/admin-candidatures">Candidatures</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/admin-annuaire">Annuaire</Link>
+            <Link to="/admin-annuaire">Gestion de l’annuaire</Link>
           </Button>
           <Button asChild variant="ghost">
             <Link to="/growth" search={{ view: "overview" }}>

@@ -76,9 +76,11 @@ function NotificationsPage() {
       />
       <section className="container-page max-w-4xl space-y-5 py-10">
         <p className="rounded-xl bg-secondary p-3 text-xs text-muted-foreground">
-          Les alertes d'opportunités et d'échéances sont calculées à l'ouverture de cette page ;
-          aucun e-mail ni notification push n'est envoyé. Les correspondances reposent sur votre
-          secteur et votre région : vérifiez toujours les critères d'éligibilité sur la fiche.
+          Les alertes d'opportunités et d'échéances sont calculées automatiquement chaque jour à
+          06:00 (heure de Dakar), et mises à jour aussi à l'ouverture de cette page. Elles
+          s'affichent uniquement ici : aucun e-mail ni notification push n'est envoyé. Les
+          correspondances reposent sur votre secteur et votre région : vérifiez toujours les
+          critères d'éligibilité sur la fiche.
         </p>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div role="tablist" aria-label="Filtrer" className="flex flex-wrap gap-2">

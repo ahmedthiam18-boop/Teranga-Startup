@@ -7,7 +7,8 @@
 
 - [x] Restore preview and preserve existing authentication.
 - [x] Build admin-only Growth AI with strict access, human approval, drafts and immutable audit history.
-- [ ] Connect real AI generation; add all requested Growth views and manual analytics.
+- [x] Growth (6 nov. 2026) : suivi par réseau (LinkedIn/Facebook/Instagram : brouillons, à valider, approuvées, rejetées, dates ≤ 7 j, alerte dates prévues sans approbation) et synthèse des mesures manuelles (réel/estimation/objectif, progression seulement réel÷objectif, filtre canal). 6 tests, 164/164 Vitest, typecheck/lint ciblé 0, aperçu admin 1280/390.
+- [ ] Growth : génération IA réelle et connexions sociales non vérifiées/non configurées ; rendu avec mesures/propositions réelles non testé (aucune donnée saisie).
 - [ ] Test admin/non-admin access, approval lifecycle and main pages on desktop/mobile.
 - [x] Audit opportunities, favorites and applications; document the next implementation lot without publishing.
 - [x] Lot A — socle base opportunités, favoris, candidatures (tables, RLS, transitions, review_application).

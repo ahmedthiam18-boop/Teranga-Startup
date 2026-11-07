@@ -9,7 +9,7 @@ import {
 
 export function createResponsesCall(
   request: Request,
-  config: { baseURL: string; apiKey: string; model: string },
+  config: { baseURL: string; apiKey: string; model: string; maxOutputTokens?: number },
   messages: ModelMessage[],
   instructions?: string,
 ) {
@@ -27,6 +27,7 @@ export function createResponsesCall(
     ...(instructions ? { instructions } : {}),
     messages,
     maxRetries: 0,
+    ...(config.maxOutputTokens ? { maxOutputTokens: config.maxOutputTokens } : {}),
     abortSignal: request.signal,
     providerOptions: {
       openai: {
@@ -45,6 +46,9 @@ export function createResponsesCall(
   return {
     result,
     response: () =>
-      withLovableAiGatewayRunIdHeader(result.toUIMessageStreamResponse({ sendReasoning: true }), runIdFetch),
+      withLovableAiGatewayRunIdHeader(
+        result.toUIMessageStreamResponse({ sendReasoning: true }),
+        runIdFetch,
+      ),
   };
 }

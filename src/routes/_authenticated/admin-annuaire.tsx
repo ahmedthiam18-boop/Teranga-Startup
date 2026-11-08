@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { CheckCircle2, CircleAlert, Loader2, Plus, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/teranga/PageHeader";
+import { ProposalModeration } from "@/components/teranga/ProposalModeration";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -101,6 +102,7 @@ function AdminDirectory() {
         description="Brouillon → À vérifier → Vérifiée → Publiée. Chaque étape est contrôlée par la base et journalisée."
       />
       <section className="container-page space-y-6 py-10">
+        <Button asChild variant="outline"><a href="#propositions">Propositions reçues</a></Button>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Statuts">
           {(["all", ...ORG_STATUSES] as const).map((s) => (
             <button
@@ -210,6 +212,7 @@ function AdminDirectory() {
             })}
           </ul>
         )}
+        <div id="propositions"><ProposalModeration /></div>
       </section>
     </>
   );

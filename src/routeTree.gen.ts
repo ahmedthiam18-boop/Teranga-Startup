@@ -18,6 +18,7 @@ import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as FormationsRouteImport } from './routes/formations'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
+import { Route as ProposerStructureRouteImport } from './routes/proposer-structure'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -80,6 +81,11 @@ const InscriptionRoute = InscriptionRouteImport.update({
 const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
   id: '/mot-de-passe-oublie',
   path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposerStructureRoute = ProposerStructureRouteImport.update({
+  id: '/proposer-structure',
+  path: '/proposer-structure',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -253,6 +261,7 @@ export interface FileRoutesById {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -284,6 +293,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
     | '/admin'
@@ -313,6 +323,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
     | '/admin'
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
     | '/_authenticated/admin'
@@ -374,6 +386,7 @@ export interface RootRouteChildren {
   FormationsRoute: typeof FormationsRoute
   InscriptionRoute: typeof InscriptionRoute
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
+  ProposerStructureRoute: typeof ProposerStructureRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
   EcosystemeSlugRoute: typeof EcosystemeSlugRoute
@@ -447,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/mot-de-passe-oublie'
       fullPath: '/mot-de-passe-oublie'
       preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposer-structure': {
+      id: '/proposer-structure'
+      path: '/proposer-structure'
+      fullPath: '/proposer-structure'
+      preLoaderRoute: typeof ProposerStructureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -627,6 +647,7 @@ const rootRouteChildren: RootRouteChildren = {
   FormationsRoute: FormationsRoute,
   InscriptionRoute: InscriptionRoute,
   MotDePasseOublieRoute: MotDePasseOublieRoute,
+  ProposerStructureRoute: ProposerStructureRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
   EcosystemeSlugRoute: EcosystemeSlugRoute,

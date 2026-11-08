@@ -1,3 +1,36 @@
+# Proposer une structure : collecte publique et modération privée
+
+## Existant confirmé
+- Annuaire public : `/ecosysteme`, `/ecosysteme/$slug`, lecture par `listDirectory` et `getDirectoryEntry`, uniquement fiches publiées et vérifiées.
+- Gestion existante : `/admin-annuaire`, contrôle admin serveur par `has_role`, fiches et historique privés.
+- Sept organisations sont toujours en brouillon, avec `verified_at = NULL`. Elles ne seront pas modifiées.
+- Catégories réutilisées : incubateur, accelerateur, accompagnement, investisseur, financeur, partenaire, startup.
+
+## Parcours proposé
+1. Ajouter un lien « Proposer une structure » dans l’annuaire vers un formulaire public dédié, sans compte obligatoire.
+2. Demander nom officiel, catégorie, ville, région, site officiel, description factuelle et URL de source. Tous les champs sont requis ; aucun contact, logo, statut ni champ de vérification n’est demandé.
+3. Confirmer uniquement la réception pour examen, jamais la validation ou la publication. Aucun accès public à la file de propositions ou aux décisions.
+4. Ajouter une section « Propositions reçues » dans Gestion de l’annuaire : filtres en attente/approuvées/rejetées, détail, notes internes et historique.
+5. Décision explicite : approuver crée une fiche **en brouillon**, avec source fournie à vérifier et sans date de vérification ; rejeter exige un motif. Une proposition traitée ne peut plus recevoir une seconde décision.
+6. La fiche approuvée suit ensuite le processus de vérification/publication existant, sans aucun raccourci.
+
+## Sécurité et détails techniques
+- Migration additive : table de propositions distincte et table d’événements immuables, droits explicites et RLS admin-only pour toute lecture.
+- Dépôt via fonction publique à arguments strictement limités, sans droits directs d’écriture sur les tables ; validation en navigateur, serveur et base. Aucun champ public permettant de choisir statut, auteur, notes, décision ou fiche cible.
+- Décision via fonction SQL transactionnelle : `has_role(auth.uid(), 'admin')`, verrou de proposition, transition depuis « en attente » seulement, création du brouillon et audit dans une même transaction. Auteur de la fiche = administrateur authentifié.
+- Limitation des longueurs, URLs http(s) sans identifiants, texte brut sans HTML, requêtes paramétrées ; protection contre doublons de soumission et soumissions répétées. Aucun téléchargement automatique de source ni API externe.
+- Les notes internes et motifs sont accessibles uniquement aux administrateurs ; modifications de notes journalisées par fonction dédiée. Aucun droit de modification/suppression directe du journal.
+- Réutiliser les composants de formulaire, catégories, routes et contrôles d’accès existants ; ne changer ni les rôles ni les politiques des tables existantes.
+
+## Vérifications et limites
+- Tests ciblés : validation, champs supplémentaires interdits, URLs dangereuses/injections, dépôt anonyme, refus non-admin, décisions et rejet avec motif, double décision/approbation idempotente, absence de publication automatique et audit privé.
+- Exécuter suite Vitest et lint ciblé ; consulter les résultats automatiques de typage/compilation sans lancer de build manuel.
+- Contrôles réels de droits et métadonnées de migration ; comparaison des sept brouillons avant/après.
+- Navigateur 1280/390 : formulaire public, validation, accès admin à la file et redirection visiteur. Aucun faux compte ou proposition persistante créé pour tester. Le parcours rempli approbation/rejet et le refus avec un véritable second compte resteront explicitement non vérifiés si aucune proposition réelle n’existe.
+- Rien publié ni déployé ; pas d’envoi externe. Rapporter les fichiers, migration, tests réellement passés et limites.
+
+<!-- Historical plan below, retained for reference. -->
+
 # Lot suivant : Opportunités, Favoris et Candidatures
 
 ## 1. Audit de l'existant (vérifié)

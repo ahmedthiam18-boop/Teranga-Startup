@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [ ] Propositions publiques d’annuaire : formulaire validé, file distincte privée, décision admin atomique créant uniquement un brouillon, motif de refus et audit immuable ; tests et vérifications à réaliser, sept brouillons préservés.
+
 - [ ] Navigation Administration → Gestion de l’annuaire : libellé explicite et bouton visible dans /growth, lien cohérent dans /admin ; vérifications admin desktop/mobile et absence non-admin en cours, sans changement aux permissions ni aux données.
 
 - [x] Détection admin du Header via has_role authentifié, cache par identité et reprise sur erreur ; rôle existant confirmé en lecture seule, lien desktop/mobile vers Growth et disparition après déconnexion vérifiés ; 35 tests réussis, lint ciblé 0 erreur/4 avertissements, compilation automatique OK ; panne initiale non reproduite dans une session neuve.

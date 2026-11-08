@@ -83,6 +83,7 @@ function DirectoryPage() {
         description="Seules les fiches vérifiées et publiées par l'équipe TERANGA STARTUP apparaissent ici, avec leur source."
       />
       <section className="container-page space-y-6 py-12">
+        <Button asChild variant="outline"><Link to="/proposer-structure">Proposer une structure</Link></Button>
         <form
           key={JSON.stringify(search)}
           className="flex flex-wrap items-end gap-3"

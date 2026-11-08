@@ -235,6 +235,109 @@ export type Database = {
         }
         Relationships: []
       }
+      ecosystem_proposal_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          id: string
+          note: string
+          proposal_id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          note?: string
+          proposal_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          note?: string
+          proposal_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ecosystem_proposal_events_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "ecosystem_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ecosystem_proposals: {
+        Row: {
+          category: string
+          city: string
+          created_at: string
+          description: string
+          fingerprint: string
+          id: string
+          internal_notes: string
+          name: string
+          organization_id: string | null
+          region: string
+          rejection_reason: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source_url: string
+          status: string
+          updated_at: string
+          website: string
+        }
+        Insert: {
+          category: string
+          city: string
+          created_at?: string
+          description: string
+          fingerprint: string
+          id?: string
+          internal_notes?: string
+          name: string
+          organization_id?: string | null
+          region: string
+          rejection_reason?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_url: string
+          status?: string
+          updated_at?: string
+          website: string
+        }
+        Update: {
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string
+          fingerprint?: string
+          id?: string
+          internal_notes?: string
+          name?: string
+          organization_id?: string | null
+          region?: string
+          rejection_reason?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_url?: string
+          status?: string
+          updated_at?: string
+          website?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ecosystem_proposals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "ecosystem_organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       entrepreneur_diagnostics: {
         Row: {
           answers: Json
@@ -852,6 +955,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ecosystem_proposal_url_valid: {
+        Args: { p_url: string }
+        Returns: boolean
+      }
       ecosystem_transition: {
         Args: { p_id: string; p_note?: string; p_to: string }
         Returns: undefined
@@ -878,6 +985,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      review_ecosystem_proposal: {
+        Args: { p_decision: string; p_id: string; p_note?: string }
+        Returns: string
+      }
       save_admin_opportunity: {
         Args: { p_form: Json; p_id: string }
         Returns: string
@@ -891,10 +1002,26 @@ export type Database = {
         }
         Returns: string
       }
+      save_ecosystem_proposal_notes: {
+        Args: { p_id: string; p_notes: string }
+        Returns: undefined
+      }
       set_opportunity_status: {
         Args: {
           p_id: string
           p_to: Database["public"]["Enums"]["opportunity_status"]
+        }
+        Returns: undefined
+      }
+      submit_ecosystem_proposal: {
+        Args: {
+          p_category: string
+          p_city: string
+          p_description: string
+          p_name: string
+          p_region: string
+          p_source_url: string
+          p_website: string
         }
         Returns: undefined
       }

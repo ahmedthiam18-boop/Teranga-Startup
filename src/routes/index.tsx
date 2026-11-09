@@ -10,6 +10,7 @@ import { StartupCard } from "@/components/teranga/StartupCard";
 import { DemoDataBadge } from "@/components/teranga/DemoDataBadge";
 import { opportunities, startups, courses, resources } from "@/lib/demo-data";
 import hero from "@/assets/hero-entrepreneurs.jpg";
+import { courseTwo } from "@/lib/academy";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Trouvez opportunités, financements, formations et partenaires adaptés à votre projet au Sénégal." },
       { property: "og:title", content: "TERANGA STARTUP — Votre projet mérite les bonnes connexions" },
       { property: "og:description", content: "Informer. Former. Orienter. Connecter. La plateforme de l'écosystème entrepreneurial sénégalais." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -164,15 +167,16 @@ function Index() {
           <div className="relative">
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-semibold uppercase tracking-widest text-gold">Teranga Academy</p>
-              <DemoDataBadge />
+              <span className="text-xs text-gold">Formation 02 disponible</span>
             </div>
             <h2 className="mt-3 text-3xl font-semibold">Apprenez à votre rythme</h2>
             <div className="mt-8 space-y-3">
-              {courses.map((c) => (
+              <div className="border-b border-primary-foreground/20 pb-5"><h3 className="text-xl font-semibold">{courseTwo.title}</h3><p className="mt-2 text-sm text-primary-foreground/80">6 modules · 12 leçons · Exercices et quiz</p><Button asChild variant="gold" className="mt-4 h-auto min-h-10 whitespace-normal"><Link to="/formations/creer-formaliser-entreprise-senegal">Commencer la formation <ArrowRight /></Link></Button></div>
+              {courses.filter((c) => c.id !== "c3").map((c) => (
                 <div key={c.id} className="flex items-center justify-between rounded-2xl bg-primary-foreground/10 p-4 backdrop-blur">
                   <div>
                     <p className="font-semibold">{c.title}</p>
-                    <p className="text-xs text-primary-foreground/70">{c.level} · {c.modules} modules · {c.duration}</p>
+                    <p className="text-xs text-primary-foreground/70">Exemple de parcours · contenu non disponible</p>
                   </div>
                   <GraduationCap className="h-5 w-5 text-gold" />
                 </div>

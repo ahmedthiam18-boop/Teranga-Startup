@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [ ] TERANGA ACADEMY — formation 2 « Créer et formaliser son entreprise au Sénégal » : sources officielles datées, modules/leçons/exercices/quiz, intégration catalogue, vérifications navigateur et tests ; aucun frais ou délai non vérifié.
+
 - [ ] Propositions publiques d’annuaire : formulaire validé, file distincte privée, décision admin atomique créant uniquement un brouillon, motif de refus et audit immuable ; tests et vérifications à réaliser, sept brouillons préservés.
 
 - [ ] Navigation Administration → Gestion de l’annuaire : libellé explicite et bouton visible dans /growth, lien cohérent dans /admin ; vérifications admin desktop/mobile et absence non-admin en cours, sans changement aux permissions ni aux données.

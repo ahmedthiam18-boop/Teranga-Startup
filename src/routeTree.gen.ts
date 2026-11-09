@@ -32,6 +32,7 @@ import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authen
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
 import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
+import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from './routes/formations_.creer-formaliser-entreprise-senegal'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -157,6 +158,12 @@ const EcosystemeSlugRoute = EcosystemeSlugRouteImport.update({
   path: '/ecosysteme/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FormationsCreerFormaliserEntrepriseSenegalRoute =
+  FormationsCreerFormaliserEntrepriseSenegalRouteImport.update({
+    id: '/formations_/creer-formaliser-entreprise-senegal',
+    path: '/formations/creer-formaliser-entreprise-senegal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
   path: '/opportunites/',
@@ -212,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
+  '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -242,6 +250,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
+  '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme': typeof EcosystemeIndexRoute
@@ -274,6 +283,7 @@ export interface FileRoutesById {
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
+  '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profil'
     | '/ecosysteme/$slug'
+    | '/formations/creer-formaliser-entreprise-senegal'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profil'
     | '/ecosysteme/$slug'
+    | '/formations/creer-formaliser-entreprise-senegal'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme'
@@ -367,6 +379,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notifications'
     | '/_authenticated/profil'
     | '/ecosysteme/$slug'
+    | '/formations_/creer-formaliser-entreprise-senegal'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -390,6 +403,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
   EcosystemeSlugRoute: typeof EcosystemeSlugRoute
+  FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
   EcosystemeIndexRoute: typeof EcosystemeIndexRoute
@@ -560,6 +574,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcosystemeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/creer-formaliser-entreprise-senegal': {
+      id: '/formations_/creer-formaliser-entreprise-senegal'
+      path: '/formations/creer-formaliser-entreprise-senegal'
+      fullPath: '/formations/creer-formaliser-entreprise-senegal'
+      preLoaderRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -651,6 +672,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
   EcosystemeSlugRoute: EcosystemeSlugRoute,
+  FormationsCreerFormaliserEntrepriseSenegalRoute:
+    FormationsCreerFormaliserEntrepriseSenegalRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
   EcosystemeIndexRoute: EcosystemeIndexRoute,

@@ -1,3 +1,34 @@
+# TERANGA ACADEMY — Formation 2
+
+## Formation à intégrer
+- Remplacer la page d’attente de l’Academy par un catalogue avec la formation 2 « Créer et formaliser son entreprise au Sénégal », accessible depuis l’accueil et `/formations`.
+- Créer une page dédiée comprenant six modules : cadrer son activité ; choisir sa forme juridique ; préparer son dossier ; comprendre RCCM et NINEA ; organiser ses obligations après création ; construire son plan de formalisation.
+- Chaque module comporte deux leçons, un exercice concret et un quiz corrigé avec explications. Ajouter un quiz de synthèse et une checklist personnelle.
+- Les exercices sont pédagogiques, pas des démarches administratives envoyées. Aucun certificat officiel, création d’entreprise réelle ou sauvegarde Cloud ne sera annoncé.
+- Pour cette première version, la progression reste dans la session de consultation ; aucune donnée personnelle n’est envoyée ni conservée durablement.
+
+## Informations officielles
+- Sources consultées le **9 novembre 2026** : APIX (création d’entreprise), OHADA (sociétés commerciales et droit commercial général), DGID (NINEA et déclaration d’existence).
+- Afficher les liens officiels et dates de vérification auprès des leçons concernées et dans une bibliographie.
+- Distinguer RCCM, identification NINEA et déclaration d’existence ; préciser que la liste des pièces dépend de la forme juridique et de la situation.
+- Ne pas annoncer de frais ni de délai de traitement. Le délai légal de déclaration d’existence de **20 jours**, explicitement confirmé par la DGID, pourra être expliqué avec sa source.
+- La fiche historique Sénégal Services sur l’IPRES redirige aujourd’hui vers un portail sans son contenu : ne pas reprendre ses anciennes pièces ni modalités comme vérifiées. Orienter vers une confirmation auprès des organismes sociaux sans détailler de procédure non vérifiée.
+- Contenu d’orientation pédagogique, sans avis juridique personnalisé ni garantie de conformité ou de financement.
+
+## Détails techniques
+- Contenu typé dans un module Academy indépendant des données fictives ; conserver les autres exemples existants avec leur étiquette de démonstration.
+- Réutiliser les boutons, formulaires et couleurs du projet ; créer une page de formation dédiée avec navigation entre leçons, réponses aux exercices et corrections des quiz.
+- Ne modifier ni les rôles, ni les règles d’accès, ni les sept fiches de l’annuaire. Corriger uniquement d’éventuelles erreurs bloquant l’aperçu si elles sont confirmées.
+- Documenter la structure dans `AGENTS.md` et l’avancement réel dans la roadmap.
+
+## Vérifications
+- Tests ciblés sur la correction des quiz, les réponses absentes et le calcul de progression ; exécuter la suite existante et le lint des fichiers modifiés.
+- Vérifier le parcours accueil → Academy → formation → leçon → exercice → quiz sur ordinateur et mobile.
+- Consulter les résultats automatiques de compilation ; signaler honnêtement toute vérification empêchée ou crédit bloquant une édition.
+- Aucune publication, aucun déploiement et aucune migration nécessaires.
+
+<!-- Previous plan retained below. -->
+
 # Proposer une structure : collecte publique et modération privée
 
 ## Existant confirmé

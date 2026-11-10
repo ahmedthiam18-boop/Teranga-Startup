@@ -12,7 +12,7 @@ export type AcademySource = keyof typeof academySources;
 export type QuizQuestion = { id: string; question: string; choices: string[]; correct: number; explanation: string };
 export type AcademyLesson = { id: string; title: string; objective: string; paragraphs: string[]; takeaway: string; sources: AcademySource[] };
 export type AcademyModule = { id: string; title: string; lessons: AcademyLesson[]; exercise: { prompt: string; guide: string }; quiz: QuizQuestion[] };
-export const courseTwo = {
+export const courseTwo: { number: number; title: string; description: string; modules: AcademyModule[] } = {
   number: 2,
   title: "Créer et formaliser son entreprise au Sénégal",
   description: "Choisir sa forme juridique, préparer son dossier et organiser ses obligations : un parcours concret pour avancer avec les bons repères.",
@@ -46,7 +46,7 @@ export const courseTwo = {
 export const finalQuiz: QuizQuestion[] = courseTwo.modules.flatMap((module) => module.quiz);
 export const formalizationChecklist = ["Mon activité et ses porteurs sont décrits", "Le choix de forme est motivé et reste à confirmer", "La checklist actuelle du dossier est à confirmer ou confirmée", "Je distingue RCCM et NINEA", "J’ai repéré la déclaration d’existence et son point de départ", "Mes questions fiscales, sociales et sectorielles sont listées", "Mes prochaines actions et preuves attendues sont définies"];
 export function gradeQuiz(questions: QuizQuestion[], answers: Record<string, number>) {
-  const answered = questions.filter((q) => Number.isInteger(answers[q.id]) && answers[q.id] >= 0 && answers[q.id] < q.choices.length).length;
+  const answered = questions.filter((q) => { const answer = answers[q.id]; return answer !== undefined && Number.isInteger(answer) && answer >= 0 && answer < q.choices.length; }).length;
   return { answered, total: questions.length, correct: questions.filter((q) => answers[q.id] === q.correct).length, complete: answered === questions.length };
 }
 export function lessonProgress(completed: string[]) {

@@ -48,7 +48,7 @@ export function AcademyCourse() {
           <div className="space-y-4 leading-relaxed">{lesson.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
           <div className="border-l-4 border-primary pl-4"><h3 className="font-semibold">À retenir</h3><p className="mt-2">{lesson.takeaway}</p></div>
           <section className="space-y-3 border-t pt-5"><h3 className="text-lg font-semibold">Sources de la leçon</h3>{lesson.sources.map((key) => <a key={key} href={academySources[key].url} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 text-sm text-primary underline"><ExternalLink className="mt-0.5 h-4 w-4 shrink-0" /><span>{academySources[key].name} · consulté le 9 novembre 2026</span></a>)}</section>
-          {module.lessons[1].id === lesson.id && <>
+          {module.lessons.at(-1)?.id === lesson.id && <>
             <section className="space-y-4 border-t pt-6"><h3 className="text-xl font-semibold">Exercice · {module.title}</h3><p>{module.exercise.prompt}</p><label className="block space-y-2"><span className="text-sm font-medium">Ma réponse à l’exercice</span><Textarea rows={5} maxLength={5000} value={exercises[module.id] ?? ""} onChange={(e) => setExercises((values) => ({ ...values, [module.id]: e.target.value }))} /></label><Button variant="outline" onClick={() => setGuide(!guide)}>{guide ? "Masquer les pistes" : "Voir les pistes de correction"}</Button>{guide && <p className="border-l-4 border-gold pl-4 text-sm">{module.exercise.guide}</p>}</section>
             <AcademyQuiz key={module.id} questions={module.quiz} title="Quiz du module" />
           </>}

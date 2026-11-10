@@ -8,9 +8,9 @@ import { SearchBar } from "@/components/teranga/SearchBar";
 import { OpportunityCard } from "@/components/teranga/OpportunityCard";
 import { StartupCard } from "@/components/teranga/StartupCard";
 import { DemoDataBadge } from "@/components/teranga/DemoDataBadge";
-import { opportunities, startups, courses, resources } from "@/lib/demo-data";
+import { opportunities, startups, resources } from "@/lib/demo-data";
 import hero from "@/assets/hero-entrepreneurs.jpg";
-import { courseTwo } from "@/lib/academy";
+import { courseOne } from "@/lib/academy-one";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -167,20 +167,11 @@ function Index() {
           <div className="relative">
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-semibold uppercase tracking-widest text-gold">Teranga Academy</p>
-              <span className="text-xs text-gold">Formation 02 disponible</span>
+              <span className="text-xs text-gold">Formation 01 disponible</span>
             </div>
             <h2 className="mt-3 text-3xl font-semibold">Apprenez à votre rythme</h2>
             <div className="mt-8 space-y-3">
-              <div className="border-b border-primary-foreground/20 pb-5"><h3 className="text-xl font-semibold">{courseTwo.title}</h3><p className="mt-2 text-sm text-primary-foreground/80">6 modules · 12 leçons · Exercices et quiz</p><Button asChild variant="gold" className="mt-4 h-auto min-h-10 whitespace-normal"><Link to="/formations/creer-formaliser-entreprise-senegal">Commencer la formation <ArrowRight /></Link></Button></div>
-              {courses.filter((c) => c.id !== "c3").map((c) => (
-                <div key={c.id} className="flex items-center justify-between rounded-2xl bg-primary-foreground/10 p-4 backdrop-blur">
-                  <div>
-                    <p className="font-semibold">{c.title}</p>
-                    <p className="text-xs text-primary-foreground/70">Exemple de parcours · contenu non disponible</p>
-                  </div>
-                  <GraduationCap className="h-5 w-5 text-gold" />
-                </div>
-              ))}
+              <div className="border-b border-primary-foreground/20 pb-5"><h3 className="text-xl font-semibold">{courseOne.title}</h3><p className="mt-2 text-sm text-primary-foreground/80">5 modules · 6 à 8 heures indicatives · Exercices et quiz</p><Button asChild variant="gold" className="mt-4 h-auto min-h-10 whitespace-normal"><Link to="/formations/de-lidee-au-projet-entrepreneurial">Découvrir la formation 1 <ArrowRight /></Link></Button></div>
             </div>
             <Button asChild variant="gold" className="mt-8"><Link to="/formations">Explorer l'Academy</Link></Button>
           </div>

@@ -63,11 +63,7 @@ export function Header() {
           </Button>
         )}
         {showAdmin && !mobile && (
-          <Button
-            asChild
-            variant={mobile ? "outline" : "ghost"}
-            className={mobile ? "col-span-2" : undefined}
-          >
+          <Button asChild variant="ghost" size="sm" className="px-2 2xl:h-9 2xl:px-4">
             <Link
               to="/growth"
               search={{ view: "overview" }}
@@ -96,13 +92,23 @@ export function Header() {
             )}
           </Link>
         </Button>
-        <Button asChild variant={mobile ? "outline" : "ghost"}>
+        <Button
+          asChild
+          variant={mobile ? "outline" : "ghost"}
+          size={mobile ? "default" : "sm"}
+          className={mobile ? undefined : "px-2.5 2xl:h-9 2xl:px-4"}
+        >
           <Link to="/dashboard" onClick={() => setOpen(false)}>
             <User className="h-4 w-4" />
             Mon espace
           </Link>
         </Button>
-        <Button variant="outline" onClick={signOut}>
+        <Button
+          variant="outline"
+          size={mobile ? "default" : "sm"}
+          className={mobile ? undefined : "px-2.5 2xl:h-9 2xl:px-4"}
+          onClick={signOut}
+        >
           <LogOut className="h-4 w-4" />
           Déconnexion
         </Button>
@@ -124,24 +130,26 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page flex min-h-16 items-center justify-between gap-4 py-2">
+      <div className="container-page flex min-h-16 flex-nowrap items-center justify-between gap-4 py-2 xl:max-w-[96rem] xl:gap-2 xl:px-4 2xl:gap-4 2xl:px-8">
         <div className="shrink-0">
           <Logo />
         </div>
-        <nav className="hidden min-w-0 flex-wrap items-center gap-1 xl:flex">
+        <nav className="hidden shrink-0 flex-nowrap items-center xl:flex 2xl:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:text-primary"
+              className="whitespace-nowrap rounded-full px-[7px] py-2 text-[13px] font-medium text-muted-foreground transition hover:text-primary 2xl:px-3 2xl:text-sm"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden shrink-0 items-center gap-2 xl:flex">{actions(false)}</div>
+        <div className="hidden shrink-0 flex-nowrap items-center gap-0.5 whitespace-nowrap xl:flex 2xl:gap-2">
+          {actions(false)}
+        </div>
         <Button
           variant="ghost"
           size="icon"

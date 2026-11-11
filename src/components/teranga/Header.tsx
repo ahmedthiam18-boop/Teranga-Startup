@@ -63,7 +63,7 @@ export function Header() {
           </Button>
         )}
         {showAdmin && !mobile && (
-          <Button asChild variant="ghost" size="sm" className="px-2.5 2xl:h-9 2xl:px-4">
+          <Button asChild variant="ghost" size="sm" className="px-2 2xl:h-9 2xl:px-4">
             <Link
               to="/growth"
               search={{ view: "overview" }}
@@ -130,24 +130,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page flex min-h-16 flex-nowrap items-center justify-between gap-4 py-2 xl:max-w-[96rem] xl:gap-3 xl:px-6">
+      <div className="container-page flex min-h-16 flex-nowrap items-center justify-between gap-4 py-2 xl:max-w-[96rem] xl:gap-2 xl:px-4 2xl:gap-4 2xl:px-8">
         <div className="shrink-0">
           <Logo />
         </div>
-        <nav className="hidden min-w-0 flex-nowrap items-center gap-0.5 xl:flex 2xl:gap-1">
+        <nav className="hidden shrink-0 flex-nowrap items-center xl:flex 2xl:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium text-muted-foreground transition hover:text-primary 2xl:px-3 2xl:text-sm"
+              className="whitespace-nowrap rounded-full px-[7px] py-2 text-[13px] font-medium text-muted-foreground transition hover:text-primary 2xl:px-3 2xl:text-sm"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden shrink-0 flex-nowrap items-center gap-1 whitespace-nowrap xl:flex 2xl:gap-2">
+        <div className="hidden shrink-0 flex-nowrap items-center gap-0.5 whitespace-nowrap xl:flex 2xl:gap-2">
           {actions(false)}
         </div>
         <Button

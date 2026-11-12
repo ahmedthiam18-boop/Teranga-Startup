@@ -70,19 +70,24 @@ export function describeProviderError(err: ProviderError): { message: string; pa
     case 400:
       return {
         message:
-          (upstream ?? "La demande a été refusée par le service IA (contenu ou format invalide).") + suffix,
+          (upstream ?? "La demande a été refusée par le service IA (contenu ou format invalide).") +
+          suffix,
         pause: false,
       };
     case 401:
       return { message: "La clé du service IA est invalide côté serveur." + suffix, pause: false };
     case 404:
-      return { message: (upstream ?? "Le modèle ou service IA demandé est indisponible.") + suffix, pause: false };
+      return {
+        message: (upstream ?? "Le modèle ou service IA demandé est indisponible.") + suffix,
+        pause: false,
+      };
     default:
       return {
         message:
-          (upstream ?? (err.status && err.status >= 500
-            ? "Le service IA est momentanément indisponible."
-            : "La génération a échoué.")) + suffix,
+          (upstream ??
+            (err.status && err.status >= 500
+              ? "Le service IA est momentanément indisponible."
+              : "La génération a échoué.")) + suffix,
         pause: false,
       };
   }

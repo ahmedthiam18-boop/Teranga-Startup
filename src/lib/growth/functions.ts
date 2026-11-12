@@ -46,7 +46,11 @@ const actionSchema = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("submit"), id: z.string().uuid() }),
   z.object({ action: z.literal("decide"), ...decisionSchema.innerType().shape }),
-  z.object({ action: z.literal("review"), ...decisionSchema.innerType().shape, revision: z.number().int().positive() }),
+  z.object({
+    action: z.literal("review"),
+    ...decisionSchema.innerType().shape,
+    revision: z.number().int().positive(),
+  }),
   z.object({ action: z.literal("pause"), paused: z.boolean(), confirmation: z.literal(true) }),
   z.object({ action: z.literal("schedule"), id: z.string().uuid(), date: z.string().datetime() }),
   z.object({
@@ -88,13 +92,26 @@ export const growthAction = createServerFn({ method: "POST" })
     if (data.action === "pause") {
       const current = await db.from("growth_settings").select("ai_pause_reason").maybeSingle();
       if (current.error) throw new Error(current.error.message);
-      if (!data.paused && current.data?.ai_pause_reason && current.data.ai_pause_reason !== "Pause manuelle du CEO")
-        throw new Error("Pause fournisseur : accès ou crédits à rétablir avant reprise. Aucune nouvelle tentative automatique.");
-      const result = await db.from("growth_settings").upsert({ id: "brand", ai_pause_reason: data.paused ? "Pause manuelle du CEO" : null, updated_by: context.userId });
+      if (
+        !data.paused &&
+        current.data?.ai_pause_reason &&
+        current.data.ai_pause_reason !== "Pause manuelle du CEO"
+      )
+        throw new Error(
+          "Pause fournisseur : accès ou crédits à rétablir avant reprise. Aucune nouvelle tentative automatique.",
+        );
+      const result = await db
+        .from("growth_settings")
+        .upsert({
+          id: "brand",
+          ai_pause_reason: data.paused ? "Pause manuelle du CEO" : null,
+          updated_by: context.userId,
+        });
       if (result.error) throw new Error(result.error.message);
     } else if (data.action === "decide" || data.action === "review") {
       const d = decisionSchema.parse(data);
-      if (data.action !== "review") throw new Error("Rechargez la proposition : une révision explicite est requise.");
+      if (data.action !== "review")
+        throw new Error("Rechargez la proposition : une révision explicite est requise.");
       const result = await db.rpc("review_growth_revision", {
         p_task_id: d.id,
         p_revision: data.revision,

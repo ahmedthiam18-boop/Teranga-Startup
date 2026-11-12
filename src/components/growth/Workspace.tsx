@@ -88,7 +88,13 @@ export function GrowthWorkspace() {
     event.preventDefault();
     if (!selected) return;
     try {
-      await mutate({ action: "review", id: selected.id, revision: selected.revision, decision, comment });
+      await mutate({
+        action: "review",
+        id: selected.id,
+        revision: selected.revision,
+        decision,
+        comment,
+      });
       setSelected(null);
       setComment("");
     } catch {
@@ -233,7 +239,12 @@ export function GrowthWorkspace() {
               aiReason={data.settings?.ai_pause_reason ?? undefined}
               onCancel={() => setEditor(null)}
               onSave={async (proposal, id, revision) => {
-                await mutate({ action: "save", proposal, ...(id ? { id } : {}), ...(revision ? { revision } : {}) });
+                await mutate({
+                  action: "save",
+                  proposal,
+                  ...(id ? { id } : {}),
+                  ...(revision ? { revision } : {}),
+                });
                 setEditor(null);
               }}
             />
@@ -313,11 +324,13 @@ export function GrowthWorkspace() {
                     onChange={(e) => setScheduleTask(e.target.value)}
                   >
                     <option value="">Choisir une proposition</option>
-                    {data.tasks.filter((t) => t.status !== "executed").map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.title}
-                      </option>
-                    ))}
+                    {data.tasks
+                      .filter((t) => t.status !== "executed")
+                      .map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.title}
+                        </option>
+                      ))}
                   </select>
                 </label>
                 <label className="space-y-2 text-sm font-medium">
@@ -406,7 +419,14 @@ export function GrowthWorkspace() {
                       >
                         Modifier
                       </Button>
-                      <Button size="sm" variant="outline" disabled title="Aucun compte ni permission de publication vérifié ; approbation et clic final requis.">Publication indisponible</Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled
+                        title="Aucun compte ni permission de publication vérifié ; approbation et clic final requis."
+                      >
+                        Publication indisponible
+                      </Button>
                       {["draft", "rejected"].includes(task.status) && (
                         <Button
                           size="sm"
@@ -560,7 +580,11 @@ export function GrowthWorkspace() {
               )}
             </div>
           )}
-          {view.id === "overview" && data.audit.length >= 100 && <p className="text-sm text-muted-foreground">Les 100 événements les plus récents sont affichés.</p>}
+          {view.id === "overview" && data.audit.length >= 100 && (
+            <p className="text-sm text-muted-foreground">
+              Les 100 événements les plus récents sont affichés.
+            </p>
+          )}
         </section>
       </div>
     </div>
@@ -883,20 +907,82 @@ function SettingsPanel({ data, busy, mutate }: { data: Data; busy: boolean; muta
       {channels.map((channel) => (
         <div key={channel} className="flex flex-wrap justify-between gap-3 border-b py-3 text-sm">
           <span>{channel}</span>
-          <span className="text-muted-foreground">À connecter · publication et synchronisation indisponibles</span>
+          <span className="text-muted-foreground">
+            À connecter · publication et synchronisation indisponibles
+          </span>
         </div>
       ))}
       <ol className="list-decimal space-y-3 pl-5 text-sm">
-        <li>Autoriser le compte du CEO via <a className="text-primary underline" href="https://lovable.dev/connectors/linkedin/connect?workspace=kUqkkZFDJAlKZd3n2ttQ" target="_blank" rel="noreferrer">la connexion LinkedIn sécurisée</a>. La publication membre et la gestion d’une Page nécessitent des permissions différentes.</li>
-        <li>Vérifier les actifs accessibles via <a className="text-primary underline" href="https://lovable.dev/connectors/meta_ads/connect?workspace=kUqkkZFDJAlKZd3n2ttQ" target="_blank" rel="noreferrer">la connexion Meta sécurisée</a>. Ne créez ni campagne payante ni compte publicitaire pour ce lot organique. L’accès publicitaire ne prouve pas le droit de publier sur Facebook ou Instagram.</li>
-        <li>Confirmer la Page Facebook, le compte Instagram professionnel et les permissions réellement accordées. Si elles ne couvrent pas la publication organique, celle-ci reste bloquée ; aucune revue d’application ne sera contournée.</li>
-        <li>Revenir ici après autorisation pour faire relier et vérifier la connexion : identité, actifs, scopes, expiration/révocation et lecture des métriques. Aucune connexion n’est validée dans ce lot.</li>
+        <li>
+          Autoriser le compte du CEO via{" "}
+          <a
+            className="text-primary underline"
+            href="https://lovable.dev/connectors/linkedin/connect?workspace=kUqkkZFDJAlKZd3n2ttQ"
+            target="_blank"
+            rel="noreferrer"
+          >
+            la connexion LinkedIn sécurisée
+          </a>
+          . La publication membre et la gestion d’une Page nécessitent des permissions différentes.
+        </li>
+        <li>
+          Vérifier les actifs accessibles via{" "}
+          <a
+            className="text-primary underline"
+            href="https://lovable.dev/connectors/meta_ads/connect?workspace=kUqkkZFDJAlKZd3n2ttQ"
+            target="_blank"
+            rel="noreferrer"
+          >
+            la connexion Meta sécurisée
+          </a>
+          . Ne créez ni campagne payante ni compte publicitaire pour ce lot organique. L’accès
+          publicitaire ne prouve pas le droit de publier sur Facebook ou Instagram.
+        </li>
+        <li>
+          Confirmer la Page Facebook, le compte Instagram professionnel et les permissions
+          réellement accordées. Si elles ne couvrent pas la publication organique, celle-ci reste
+          bloquée ; aucune revue d’application ne sera contournée.
+        </li>
+        <li>
+          Revenir ici après autorisation pour faire relier et vérifier la connexion : identité,
+          actifs, scopes, expiration/révocation et lecture des métriques. Aucune connexion n’est
+          validée dans ce lot.
+        </li>
       </ol>
-      <p className="text-sm text-muted-foreground">Les autorisations se gèrent dans les connexions sécurisées Lovable, jamais dans le chat. Les éventuels secrets d’application se saisissent uniquement dans Project Settings → Secrets, après validation du chemin d’intégration.</p>
-      <p className="text-sm text-muted-foreground">Le calendrier conserve des dates de préparation ; aucun envoi planifié. Messages et commentaires restent des brouillons à copier. Les liens UTM n’installent aucun suivi et ne prouvent pas une attribution des inscriptions.</p>
+      <p className="text-sm text-muted-foreground">
+        Les autorisations se gèrent dans les connexions sécurisées Lovable, jamais dans le chat. Les
+        éventuels secrets d’application se saisissent uniquement dans Project Settings → Secrets,
+        après validation du chemin d’intégration.
+      </p>
+      <p className="text-sm text-muted-foreground">
+        Le calendrier conserve des dates de préparation ; aucun envoi planifié. Messages et
+        commentaires restent des brouillons à copier. Les liens UTM n’installent aucun suivi et ne
+        prouvent pas une attribution des inscriptions.
+      </p>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" disabled={busy || Boolean(data.settings?.ai_pause_reason)} onClick={() => { mutate({ action: "pause", paused: true, confirmation: true }).catch(() => {}); }}>Mettre l’IA en pause</Button>
-        <Button variant="outline" disabled={busy || data.settings?.ai_pause_reason !== "Pause manuelle du CEO"} onClick={() => { if (window.confirm("Reprendre les générations à votre demande ? Elles peuvent consommer des crédits IA.")) mutate({ action: "pause", paused: false, confirmation: true }).catch(() => {}); }}>Reprendre après pause manuelle</Button>
+        <Button
+          variant="outline"
+          disabled={busy || Boolean(data.settings?.ai_pause_reason)}
+          onClick={() => {
+            mutate({ action: "pause", paused: true, confirmation: true }).catch(() => {});
+          }}
+        >
+          Mettre l’IA en pause
+        </Button>
+        <Button
+          variant="outline"
+          disabled={busy || data.settings?.ai_pause_reason !== "Pause manuelle du CEO"}
+          onClick={() => {
+            if (
+              window.confirm(
+                "Reprendre les générations à votre demande ? Elles peuvent consommer des crédits IA.",
+              )
+            )
+              mutate({ action: "pause", paused: false, confirmation: true }).catch(() => {});
+          }}
+        >
+          Reprendre après pause manuelle
+        </Button>
       </div>
       <p className="text-sm text-muted-foreground">
         IA :{" "}

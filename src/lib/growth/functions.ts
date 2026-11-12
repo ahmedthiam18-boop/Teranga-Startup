@@ -94,7 +94,6 @@ export const growthAction = createServerFn({ method: "POST" })
       const current = await db.from("growth_settings").select("ai_pause_reason").maybeSingle();
       if (current.error) throw new Error(current.error.message);
       if (
-        !data.paused &&
         current.data?.ai_pause_reason &&
         current.data.ai_pause_reason !== "Pause manuelle du CEO"
       )

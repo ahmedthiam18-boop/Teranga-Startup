@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Bell, LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Logo } from "./Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/lib/auth";
@@ -45,6 +46,16 @@ export function Header() {
     navigate({ to: "/connexion", replace: true });
   }
 
+  const actionTooltip = (mobile: boolean, label: string, action: ReactElement) =>
+    mobile ? (
+      action
+    ) : (
+      <Tooltip>
+        <TooltipTrigger asChild>{action}</TooltipTrigger>
+        <TooltipContent side="bottom">{label}</TooltipContent>
+      </Tooltip>
+    );
+
   const actions = (mobile: boolean) =>
     loading ? (
       <div className="h-9" />
@@ -62,24 +73,23 @@ export function Header() {
             <RotateCw className="h-4 w-4" />
           </Button>
         )}
-        {showAdmin && !mobile && (
-          <Button
-            asChild
-            variant="ghost"
-            size="sm"
-            className="gap-1.5 px-1.5 2xl:h-9 2xl:gap-2 2xl:px-4"
-          >
-            <Link
-              to="/growth"
-              search={{ view: "overview" }}
-              onClick={() => setOpen(false)}
-              title="TERANGA GROWTH AI"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              Administration
-            </Link>
-          </Button>
-        )}
+        {showAdmin &&
+          !mobile &&
+          actionTooltip(
+            false,
+            "Administration",
+            <Button asChild variant="ghost" size="icon">
+              <Link
+                to="/growth"
+                search={{ view: "overview" }}
+                onClick={() => setOpen(false)}
+                aria-label="Administration"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                <span className="sr-only">Administration</span>
+              </Link>
+            </Button>,
+          )}
         <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
           <Link
             to="/notifications"
@@ -97,26 +107,29 @@ export function Header() {
             )}
           </Link>
         </Button>
-        <Button
-          asChild
-          variant={mobile ? "outline" : "ghost"}
-          size={mobile ? "default" : "sm"}
-          className={mobile ? undefined : "gap-1.5 px-2 2xl:h-9 2xl:gap-2 2xl:px-4"}
-        >
-          <Link to="/dashboard" onClick={() => setOpen(false)}>
-            <User className="h-4 w-4" />
-            Mon espace
-          </Link>
-        </Button>
-        <Button
-          variant="outline"
-          size={mobile ? "default" : "sm"}
-          className={mobile ? undefined : "gap-1.5 px-2 2xl:h-9 2xl:gap-2 2xl:px-4"}
-          onClick={signOut}
-        >
-          <LogOut className="h-4 w-4" />
-          Déconnexion
-        </Button>
+        {actionTooltip(
+          mobile,
+          "Mon espace",
+          <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
+            <Link to="/dashboard" aria-label="Mon espace" onClick={() => setOpen(false)}>
+              <User className="h-4 w-4" />
+              {mobile && "Mon espace"}
+            </Link>
+          </Button>,
+        )}
+        {actionTooltip(
+          mobile,
+          "Déconnexion",
+          <Button
+            variant="outline"
+            size={mobile ? "default" : "icon"}
+            aria-label="Déconnexion"
+            onClick={signOut}
+          >
+            <LogOut className="h-4 w-4" />
+            {mobile && "Déconnexion"}
+          </Button>,
+        )}
       </>
     ) : (
       <>
@@ -135,25 +148,25 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 xl:flex xl:flex-nowrap xl:max-w-[96rem] xl:gap-1.5 xl:px-4 2xl:gap-4 2xl:px-8">
+      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 xl:flex xl:flex-nowrap xl:max-w-[96rem] xl:px-4 2xl:px-8">
         <div className="min-w-0 xl:shrink-0 xl:[&>a]:gap-2 xl:[&>a>span:first-child]:h-8 xl:[&>a>span:first-child]:w-8 xl:[&>a>span:last-child]:text-base 2xl:[&>a]:gap-2.5 2xl:[&>a>span:first-child]:h-9 2xl:[&>a>span:first-child]:w-9 2xl:[&>a>span:last-child]:text-lg">
           <Logo />
         </div>
-        <nav className="hidden shrink-0 flex-nowrap items-center xl:flex 2xl:gap-1">
+        <nav className="hidden shrink-0 flex-nowrap items-center gap-1 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="whitespace-nowrap rounded-full px-1.5 py-2 text-[13px] font-medium text-muted-foreground transition hover:text-primary 2xl:px-3 2xl:text-sm"
+              className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:text-primary"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden shrink-0 flex-nowrap items-center gap-0.5 whitespace-nowrap xl:flex 2xl:gap-2">
-          {actions(false)}
+        <div className="hidden shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap xl:flex">
+          <TooltipProvider delayDuration={200}>{actions(false)}</TooltipProvider>
         </div>
         <Button
           variant="ghost"

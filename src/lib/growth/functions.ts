@@ -93,10 +93,7 @@ export const growthAction = createServerFn({ method: "POST" })
     if (data.action === "pause") {
       const current = await db.from("growth_settings").select("ai_pause_reason").maybeSingle();
       if (current.error) throw new Error(current.error.message);
-      if (
-        current.data?.ai_pause_reason &&
-        current.data.ai_pause_reason !== "Pause manuelle du CEO"
-      )
+      if (current.data?.ai_pause_reason && current.data.ai_pause_reason !== "Pause manuelle du CEO")
         throw new Error(
           "Pause fournisseur : accès ou crédits à rétablir avant reprise. Aucune nouvelle tentative automatique.",
         );

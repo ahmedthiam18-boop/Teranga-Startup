@@ -86,6 +86,7 @@ export function Header() {
               aria-label="Administration"
             >
               <ShieldCheck className="h-4 w-4" />
+              <span className="sr-only">Administration</span>
             </Link>
           </Button>)
         )}

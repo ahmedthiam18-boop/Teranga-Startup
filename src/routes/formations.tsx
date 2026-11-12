@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AcademyCover } from "@/components/teranga/AcademyCover";
 import { courseOne } from "@/lib/academy-one";
 import { courseTwo } from "@/lib/academy";
 import { courseThree } from "@/lib/academy-three";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
+import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
 
 export const Route = createFileRoute("/formations")({
@@ -71,28 +73,32 @@ function FormationsPage() {
             </Button>
           </div>
         </div>
-        <article className="mt-8 max-w-3xl space-y-4 rounded-lg border bg-card p-6">
-          <p className="text-sm font-semibold text-primary">FORMATION 02 · DÉBUTANT · DISPONIBLE</p>
-          <h3 className="text-2xl font-semibold">{courseTwo.title}</h3>
-          <p className="text-muted-foreground">{courseTwo.description}</p>
-          <p className="text-sm">6 modules · 12 leçons · Exercices et quiz corrigés</p>
-          <p className="text-sm text-muted-foreground">
-            À suivre après la formation 1 · Sources consultées le 9 novembre 2026
-          </p>
-          <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
-            <Link to="/formations/creer-formaliser-entreprise-senegal">
-              Consulter la formation 2<ArrowRight />
-            </Link>
-          </Button>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={formalization}
+            alt="Entrepreneur sénégalais préparant son dossier de création avec un conseiller"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 02 · DÉBUTANT · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseTwo.title}</h3>
+            <p className="text-muted-foreground">{courseTwo.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · Exercices et quiz corrigés</p>
+            <p className="text-sm text-muted-foreground">
+              À suivre après la formation 1 · Sources consultées le 9 novembre 2026
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/creer-formaliser-entreprise-senegal">
+                Consulter la formation 2<ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </article>
         <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <img
+          <AcademyCover
             src={marketStudy}
             alt="Entrepreneure sénégalaise analysant son marché, ses clients et la concurrence"
-            className="aspect-[4/3] w-full rounded-lg object-cover"
-            loading="lazy"
-            width={1280}
-            height={960}
           />
           <div className="space-y-4">
             <p className="text-sm font-semibold text-primary">

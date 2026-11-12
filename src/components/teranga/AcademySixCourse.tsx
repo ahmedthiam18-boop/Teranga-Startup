@@ -54,7 +54,9 @@ export function AcademySixCourse() {
               TERANGA ACADEMY
             </Link>
           </Button>
-          <p className="mt-4 text-sm font-semibold text-primary">FORMATION 06 · DÉBUTANT–INTERMÉDIAIRE</p>
+          <p className="mt-4 text-sm font-semibold text-primary">
+            FORMATION 06 · DÉBUTANT–INTERMÉDIAIRE
+          </p>
           <h1 className="mt-3 max-w-4xl text-3xl font-semibold md:text-4xl">{courseSix.title}</h1>
           <p className="mt-4 max-w-3xl text-muted-foreground">{courseSix.description}</p>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -152,10 +154,10 @@ export function AcademySixCourse() {
           }
         >
           <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm text-gold-foreground print:hidden">
-            Cas fil rouge : AWA SACS, ses situations et résultats sont entièrement fictifs ; les coûts
-            illustratifs sont en unités monétaires fictives (UM). Approche organique possible sans
-            budget publicitaire ; aucun nombre d’abonnés ou de ventes promis. Fonctionnalités et
-            conditions à revérifier auprès des plateformes. Aucun conseil juridique personnalisé.
+            Cas fil rouge : AWA SACS, ses situations et résultats sont entièrement fictifs ; les
+            coûts illustratifs sont en unités monétaires fictives (UM). Approche organique possible
+            sans budget publicitaire ; aucun nombre d’abonnés ou de ventes promis. Fonctionnalités
+            et conditions à revérifier auprès des plateformes. Aucun conseil juridique personnalisé.
           </p>
           {view === "lesson" ? (
             <>
@@ -251,10 +253,10 @@ export function AcademySixCourse() {
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground">
-                Checklist opérationnelle pédagogique : notez objectifs, contenus, autorisations à vérifier
-                et décisions, sans coordonnées réelles ni conversations clients. Aucune publication
-                ni campagne n’est lancée ici. Les notes restent temporaires ; imprimez-les avant
-                de quitter la page.
+                Checklist opérationnelle pédagogique : notez objectifs, contenus, autorisations à
+                vérifier et décisions, sans coordonnées réelles ni conversations clients. Aucune
+                publication ni campagne n’est lancée ici. Les notes restent temporaires ;
+                imprimez-les avant de quitter la page.
               </p>
               <div className="grid gap-5 sm:grid-cols-2">
                 {digitalChecklistFields.map((field) => (
@@ -322,8 +324,9 @@ export function AcademySixCourse() {
               sont des repères, sans affiliation ni conseil juridique personnalisé.
             </p>
             <p className="text-sm text-muted-foreground">
-              Sources consultées le 12 novembre 2026, certaines en anglais. Revérifiez les conditions
-              actuelles et la disponibilité des outils sur votre compte avant toute utilisation.
+              Sources consultées le 12 novembre 2026, certaines en anglais. Revérifiez les
+              conditions actuelles et la disponibilité des outils sur votre compte avant toute
+              utilisation.
             </p>
             <ul className="space-y-3">
               {digitalResources.map((source) => (
@@ -345,13 +348,19 @@ export function AcademySixCourse() {
             </ul>
             <div className="grid gap-3 sm:grid-cols-2">
               <Button asChild variant="outline" className="h-auto justify-start whitespace-normal">
-                <Link to="/formations/etude-de-marche-strategie-commerciale">Reprendre ma cible et mon offre · Formation 3</Link>
+                <Link to="/formations/etude-de-marche-strategie-commerciale">
+                  Reprendre ma cible et mon offre · Formation 3
+                </Link>
               </Button>
               <Button asChild variant="outline" className="h-auto justify-start whitespace-normal">
-                <Link to="/formations/business-plan-previsionnel-financier">Reprendre mes moyens et capacités · Formation 4</Link>
+                <Link to="/formations/business-plan-previsionnel-financier">
+                  Reprendre mes moyens et capacités · Formation 4
+                </Link>
               </Button>
               <Button asChild variant="outline" className="h-auto justify-start whitespace-normal">
-                <Link to="/formations/rechercher-financement-preparer-dossier">Reprendre mes décisions de financement · Formation 5</Link>
+                <Link to="/formations/rechercher-financement-preparer-dossier">
+                  Reprendre mes décisions de financement · Formation 5
+                </Link>
               </Button>
             </div>
           </section>

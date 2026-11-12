@@ -5,9 +5,11 @@ import { AcademyCover } from "@/components/teranga/AcademyCover";
 import { courseOne } from "@/lib/academy-one";
 import { courseTwo } from "@/lib/academy";
 import { courseThree } from "@/lib/academy-three";
+import { courseFour } from "@/lib/academy-four";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
+import businessPlan from "@/assets/business-plan-financial-forecast.jpg";
 
 export const Route = createFileRoute("/formations")({
   head: () => ({
@@ -113,6 +115,28 @@ function FormationsPage() {
             <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
               <Link to="/formations/etude-de-marche-strategie-commerciale">
                 Découvrir la formation 3<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </article>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={businessPlan}
+            alt="Entrepreneurs sénégalais construisant le business plan et le prévisionnel de leur petite entreprise"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 04 · INTERMÉDIAIRE · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseFour.title}</h3>
+            <p className="text-muted-foreground">{courseFour.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · 6 exercices corrigés · Quiz final</p>
+            <p className="text-sm text-muted-foreground">
+              Formation 3 recommandée · Business plan personnel et plan de travail sur 30 jours
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/business-plan-previsionnel-financier">
+                Découvrir la formation 4<ArrowRight />
               </Link>
             </Button>
           </div>

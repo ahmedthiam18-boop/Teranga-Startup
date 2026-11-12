@@ -42,9 +42,9 @@ describe("Formation 5 — évaluation et progression", () => {
       percent: 8,
       modulesDone: 0,
     });
-    expect(
-      mergeProgress(lessonIds, [first], [first, second, "unknown"]),
-    ).toEqual(lessonIds.slice(0, 2));
+    expect(mergeProgress(lessonIds, [first], [first, second, "unknown"])).toEqual(
+      lessonIds.slice(0, 2),
+    );
   });
 
   it("valide le nouveau slug sans retirer les quatre formations existantes", () => {

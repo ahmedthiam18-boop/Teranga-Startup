@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useCourseProgress } from "@/hooks/use-course-progress";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,11 @@ import {
 export function AcademyOneCourse() {
   const lessons = courseOne.modules.flatMap((m) => m.lessons);
   const [index, setIndex] = useState(0);
-  const [completed, setCompleted] = useState<string[]>([]);
+  const saved = useCourseProgress(
+    "de-lidee-au-projet-entrepreneurial",
+    lessons.map((l) => l.id),
+  );
+  const completed = saved.completed;
   const [exercises, setExercises] = useState<Record<string, string>>({});
   const [project, setProject] = useState<Record<string, string>>({});
   const [actions, setActions] = useState<Record<string, string>>({});
@@ -182,7 +187,7 @@ export function AcademyOneCourse() {
               <div className="flex flex-wrap gap-3 border-t pt-5 print:hidden">
                 <Button
                   disabled={completed.includes(lesson.id)}
-                  onClick={() => setCompleted((items) => [...items, lesson.id])}
+                  onClick={() => saved.markDone(lesson.id)}
                 >
                   <Check />
                   {completed.includes(lesson.id) ? "Leçon terminée" : "Marquer la leçon terminée"}

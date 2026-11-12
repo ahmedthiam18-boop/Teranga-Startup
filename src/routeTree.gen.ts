@@ -36,6 +36,7 @@ import { Route as FormationsBusinessPlanPrevisionnelFinancierRouteImport } from 
 import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from './routes/formations_.creer-formaliser-entreprise-senegal'
 import { Route as FormationsDeLideeAuProjetEntrepreneurialRouteImport } from './routes/formations_.de-lidee-au-projet-entrepreneurial'
 import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from './routes/formations_.etude-de-marche-strategie-commerciale'
+import { Route as FormationsMarketingDigitalReseauxSociauxRouteImport } from './routes/formations_.marketing-digital-reseaux-sociaux'
 import { Route as FormationsRechercherFinancementPreparerDossierRouteImport } from './routes/formations_.rechercher-financement-preparer-dossier'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
@@ -186,6 +187,12 @@ const FormationsEtudeDeMarcheStrategieCommercialeRoute =
     path: '/formations/etude-de-marche-strategie-commerciale',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FormationsMarketingDigitalReseauxSociauxRoute =
+  FormationsMarketingDigitalReseauxSociauxRouteImport.update({
+    id: '/formations_/marketing-digital-reseaux-sociaux',
+    path: '/formations/marketing-digital-reseaux-sociaux',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FormationsRechercherFinancementPreparerDossierRoute =
   FormationsRechercherFinancementPreparerDossierRouteImport.update({
     id: '/formations_/rechercher-financement-preparer-dossier',
@@ -251,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
@@ -286,6 +294,7 @@ export interface FileRoutesByTo {
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
@@ -323,6 +332,7 @@ export interface FileRoutesById {
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations_/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations_/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations_/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations_/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
@@ -360,6 +370,7 @@ export interface FileRouteTypes {
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/etude-de-marche-strategie-commerciale'
+    | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
     | '/startups/$id'
@@ -395,6 +406,7 @@ export interface FileRouteTypes {
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/etude-de-marche-strategie-commerciale'
+    | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
     | '/startups/$id'
@@ -431,6 +443,7 @@ export interface FileRouteTypes {
     | '/formations_/creer-formaliser-entreprise-senegal'
     | '/formations_/de-lidee-au-projet-entrepreneurial'
     | '/formations_/etude-de-marche-strategie-commerciale'
+    | '/formations_/marketing-digital-reseaux-sociaux'
     | '/formations_/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
     | '/startups/$id'
@@ -459,6 +472,7 @@ export interface RootRouteChildren {
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   FormationsDeLideeAuProjetEntrepreneurialRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   FormationsEtudeDeMarcheStrategieCommercialeRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  FormationsMarketingDigitalReseauxSociauxRoute: typeof FormationsMarketingDigitalReseauxSociauxRoute
   FormationsRechercherFinancementPreparerDossierRoute: typeof FormationsRechercherFinancementPreparerDossierRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
@@ -658,6 +672,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/marketing-digital-reseaux-sociaux': {
+      id: '/formations_/marketing-digital-reseaux-sociaux'
+      path: '/formations/marketing-digital-reseaux-sociaux'
+      fullPath: '/formations/marketing-digital-reseaux-sociaux'
+      preLoaderRoute: typeof FormationsMarketingDigitalReseauxSociauxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/formations_/rechercher-financement-preparer-dossier': {
       id: '/formations_/rechercher-financement-preparer-dossier'
       path: '/formations/rechercher-financement-preparer-dossier'
@@ -764,6 +785,8 @@ const rootRouteChildren: RootRouteChildren = {
     FormationsDeLideeAuProjetEntrepreneurialRoute,
   FormationsEtudeDeMarcheStrategieCommercialeRoute:
     FormationsEtudeDeMarcheStrategieCommercialeRoute,
+  FormationsMarketingDigitalReseauxSociauxRoute:
+    FormationsMarketingDigitalReseauxSociauxRoute,
   FormationsRechercherFinancementPreparerDossierRoute:
     FormationsRechercherFinancementPreparerDossierRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,

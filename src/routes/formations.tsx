@@ -7,11 +7,13 @@ import { courseTwo } from "@/lib/academy";
 import { courseThree } from "@/lib/academy-three";
 import { courseFour } from "@/lib/academy-four";
 import { courseFive } from "@/lib/academy-five";
+import { courseSix } from "@/lib/academy-six";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
 import businessPlan from "@/assets/business-plan-financial-forecast.jpg";
 import funding from "@/assets/funding-application-senegal.jpg";
+import digitalMarketing from "@/assets/digital-marketing-social-senegal.jpg";
 
 export const Route = createFileRoute("/formations")({
   head: () => ({
@@ -161,6 +163,28 @@ function FormationsPage() {
             <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
               <Link to="/formations/rechercher-financement-preparer-dossier">
                 Découvrir la formation 5<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </article>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={digitalMarketing}
+            alt="Illustration pédagogique d’une entrepreneure sénégalaise filmant ses sacs en tissu avec un téléphone pour créer du contenu"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 06 · DÉBUTANT–INTERMÉDIAIRE · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseSix.title}</h3>
+            <p className="text-muted-foreground">{courseSix.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · 6 exercices corrigés · Quiz final</p>
+            <p className="text-sm text-muted-foreground">
+              Formations 3–5 recommandées · Checklist digitale et plan d’action sur 30 jours
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/marketing-digital-reseaux-sociaux">
+                Découvrir la formation 6<ArrowRight />
               </Link>
             </Button>
           </div>

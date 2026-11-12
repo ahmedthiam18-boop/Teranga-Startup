@@ -1,6 +1,6 @@
 # TERANGA STARTUP
 
-- [ ] Complément formation 3 : couverture distincte et pertinente, reprise exacte de la convention de la formation 1 (asset importé, grille responsive, ratio 4:3, object-cover), sans modifier les autres formations ; affichage ordinateur/mobile à vérifier.
+- [x] Complément formation 3 : couverture distincte générée sur le thème de l’analyse du marché, asset JPG local 1280×960 (171 Ko), même convention que la formation 1 (import, grille responsive, ratio 4:3, object-cover). 24 tests ciblés, lint ciblé et TypeScript PASS ; captures ordinateur/mobile contrôlées, image chargée, visuels 1 et 3 distincts, aucun débordement ni erreur JavaScript. Formations 1 et 2 inchangées.
 
 - [x] Priorité 2 — formation 3 uniquement « Étude de marché et stratégie commerciale » : 6 modules, 12 leçons rédigées, 6 exercices, étude personnelle imprimable, plan commercial 30 jours, quiz corrigé de 10 questions et quatre ressources internes. Catalogue et route ajoutés, slug intégré à la progression existante sans migration. 31 tests ciblés et TypeScript PASS ; navigateur connecté : leçon conservée après rechargement, exercice, quiz 10/10, formations 1/2 ouvertes ; visiteur mobile 390 px sans débordement ni erreur JavaScript. Une leçon de formation 3 reste marquée sur le compte de contrôle. Déconnexion/reconnexion et isolation A/B non testées.
 

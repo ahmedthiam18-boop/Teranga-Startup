@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { courseOne } from "@/lib/academy-one";
 import { courseTwo } from "@/lib/academy";
+import { courseThree } from "@/lib/academy-three";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 
 export const Route = createFileRoute("/formations")({
@@ -80,6 +81,22 @@ function FormationsPage() {
           <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
             <Link to="/formations/creer-formaliser-entreprise-senegal">
               Consulter la formation 2<ArrowRight />
+            </Link>
+          </Button>
+        </article>
+        <article className="mt-8 max-w-3xl space-y-4 rounded-lg border bg-card p-6">
+          <p className="text-sm font-semibold text-primary">
+            FORMATION 03 · INTERMÉDIAIRE · DISPONIBLE
+          </p>
+          <h3 className="text-2xl font-semibold">{courseThree.title}</h3>
+          <p className="text-muted-foreground">{courseThree.description}</p>
+          <p className="text-sm">6 modules · 12 leçons · 6 exercices · Quiz final corrigé</p>
+          <p className="text-sm text-muted-foreground">
+            Formation 1 recommandée · Étude personnelle et plan commercial sur 30 jours
+          </p>
+          <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+            <Link to="/formations/etude-de-marche-strategie-commerciale">
+              Découvrir la formation 3<ArrowRight />
             </Link>
           </Button>
         </article>

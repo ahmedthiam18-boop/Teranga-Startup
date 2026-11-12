@@ -82,9 +82,10 @@ export const growthAction = createServerFn({ method: "POST" })
     const db = context.supabase;
     if (data.action === "save") {
       const result = await db.rpc("save_growth_proposal", {
-        p_id: data.id ?? null,
+        // Generated RPC types omit PostgreSQL argument nullability; null means create.
+        p_id: (data.id ?? null) as unknown as string,
         p_form: data.proposal,
-        p_revision: data.revision ?? null,
+        ...(data.revision ? { p_revision: data.revision } : {}),
       });
       if (result.error) throw new Error(result.error.message);
       return result.data;

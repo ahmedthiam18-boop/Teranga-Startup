@@ -14,6 +14,12 @@ import {
 } from "@/lib/growth/schema";
 import { generateGrowth } from "@/lib/growth/ai.functions";
 import type { z } from "zod";
+import {
+  manualDraft,
+  manualTemplates,
+  registrationLink,
+  type ManualTemplate,
+} from "@/lib/growth/tools";
 
 export function ProposalEditor({
   task,
@@ -27,7 +33,11 @@ export function ProposalEditor({
   initialType?: (typeof taskTypes)[number];
   aiAvailable: boolean;
   aiReason?: string | undefined;
-  onSave: (proposal: z.infer<typeof proposalSchema>, id?: string) => Promise<void>;
+  onSave: (
+    proposal: z.infer<typeof proposalSchema>,
+    id?: string,
+    revision?: number,
+  ) => Promise<void>;
   onCancel: () => void;
 }) {
   const [form, setForm] = useState({
@@ -41,6 +51,7 @@ export function ProposalEditor({
   });
   const [busy, setBusy] = useState<"save" | "ai" | null>(null);
   const [error, setError] = useState("");
+  const [template, setTemplate] = useState<ManualTemplate>("Publication");
   const generate = useServerFn(generateGrowth);
   const update = (key: keyof typeof form, value: string) =>
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -54,7 +65,7 @@ export function ProposalEditor({
     }
     setBusy("save");
     try {
-      await onSave(parsed.data, task?.id);
+      await onSave(parsed.data, task?.id, task?.revision);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Enregistrement impossible.");
     } finally {
@@ -161,6 +172,56 @@ export function ProposalEditor({
         />
       </label>
       <div className="flex flex-wrap items-center gap-3">
+        <label className="space-y-2 text-sm font-medium">
+          Modèle manuel
+          <select
+            className={selectClass}
+            value={template}
+            disabled={Boolean(busy)}
+            onChange={(e) => {
+              const value = manualTemplates.find((item) => item === e.target.value);
+              if (value) setTemplate(value);
+            }}
+          >
+            {manualTemplates.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </label>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={Boolean(busy)}
+          onClick={() => {
+            const parsed = proposalSchema.safeParse(form);
+            if (!parsed.success) {
+              setError("Renseignez le titre et l’objectif avant de préparer le modèle.");
+              return;
+            }
+            if (
+              form.body.trim() &&
+              !window.confirm("Remplacer le texte actuel par le modèle manuel ?")
+            )
+              return;
+            update("body", manualDraft(parsed.data, template));
+            setError("");
+          }}
+        >
+          Préparer sans IA
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={Boolean(busy)}
+          onClick={() => {
+            update(
+              "body",
+              `${form.body}\n\nInscription : ${registrationLink(window.location.origin, form.channel, form.title)}`,
+            );
+          }}
+        >
+          Ajouter le lien d’inscription UTM
+        </Button>
         <Button
           type="button"
           variant="gold"
@@ -184,7 +245,7 @@ export function ProposalEditor({
           onChange={(e) => update("body", e.target.value)}
         />
       </label>
-      {task?.status === "approved" && (
+      {(task?.status === "approved" || task?.status === "pending") && (
         <p className="text-sm text-sunset">Toute modification annule l’approbation précédente.</p>
       )}
       {error && (

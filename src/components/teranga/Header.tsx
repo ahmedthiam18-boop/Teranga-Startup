@@ -63,7 +63,12 @@ export function Header() {
           </Button>
         )}
         {showAdmin && !mobile && (
-          <Button asChild variant="ghost" size="sm" className="px-2 2xl:h-9 2xl:px-4">
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="gap-1.5 px-1.5 2xl:h-9 2xl:gap-2 2xl:px-4"
+          >
             <Link
               to="/growth"
               search={{ view: "overview" }}
@@ -96,7 +101,7 @@ export function Header() {
           asChild
           variant={mobile ? "outline" : "ghost"}
           size={mobile ? "default" : "sm"}
-          className={mobile ? undefined : "px-2.5 2xl:h-9 2xl:px-4"}
+          className={mobile ? undefined : "gap-1.5 px-2 2xl:h-9 2xl:gap-2 2xl:px-4"}
         >
           <Link to="/dashboard" onClick={() => setOpen(false)}>
             <User className="h-4 w-4" />
@@ -106,7 +111,7 @@ export function Header() {
         <Button
           variant="outline"
           size={mobile ? "default" : "sm"}
-          className={mobile ? undefined : "px-2.5 2xl:h-9 2xl:px-4"}
+          className={mobile ? undefined : "gap-1.5 px-2 2xl:h-9 2xl:gap-2 2xl:px-4"}
           onClick={signOut}
         >
           <LogOut className="h-4 w-4" />
@@ -130,8 +135,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page flex min-h-16 flex-nowrap items-center justify-between gap-4 py-2 xl:max-w-[96rem] xl:gap-2 xl:px-4 2xl:gap-4 2xl:px-8">
-        <div className="shrink-0">
+      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 xl:flex xl:flex-nowrap xl:max-w-[96rem] xl:gap-1.5 xl:px-4 2xl:gap-4 2xl:px-8">
+        <div className="min-w-0 xl:shrink-0 xl:[&>a]:gap-2 xl:[&>a>span:first-child]:h-8 xl:[&>a>span:first-child]:w-8 xl:[&>a>span:last-child]:text-base 2xl:[&>a]:gap-2.5 2xl:[&>a>span:first-child]:h-9 2xl:[&>a>span:first-child]:w-9 2xl:[&>a>span:last-child]:text-lg">
           <Logo />
         </div>
         <nav className="hidden shrink-0 flex-nowrap items-center xl:flex 2xl:gap-1">
@@ -140,7 +145,7 @@ export function Header() {
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="whitespace-nowrap rounded-full px-[7px] py-2 text-[13px] font-medium text-muted-foreground transition hover:text-primary 2xl:px-3 2xl:text-sm"
+              className="whitespace-nowrap rounded-full px-1.5 py-2 text-[13px] font-medium text-muted-foreground transition hover:text-primary 2xl:px-3 2xl:text-sm"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}

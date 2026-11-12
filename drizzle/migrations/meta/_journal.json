@@ -134,6 +134,13 @@
       "when": 1794449741097,
       "tag": "0018_learning_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1794499002146,
+      "tag": "0019_growth_operational_guards",
+      "breakpoints": true
     }
   ]
 }

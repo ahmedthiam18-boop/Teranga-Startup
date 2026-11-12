@@ -1010,6 +1010,15 @@ export type Database = {
         Args: { p_decision: string; p_id: string; p_note?: string }
         Returns: string
       }
+      review_growth_revision: {
+        Args: {
+          p_comment?: string
+          p_decision: string
+          p_revision: number
+          p_task_id: string
+        }
+        Returns: undefined
+      }
       save_admin_opportunity: {
         Args: { p_form: Json; p_id: string }
         Returns: string
@@ -1026,6 +1035,10 @@ export type Database = {
       save_ecosystem_proposal_notes: {
         Args: { p_id: string; p_notes: string }
         Returns: undefined
+      }
+      save_growth_proposal: {
+        Args: { p_form: Json; p_id: string; p_revision?: number }
+        Returns: string
       }
       set_opportunity_status: {
         Args: {

@@ -36,6 +36,7 @@ import { Route as FormationsBusinessPlanPrevisionnelFinancierRouteImport } from 
 import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from './routes/formations_.creer-formaliser-entreprise-senegal'
 import { Route as FormationsDeLideeAuProjetEntrepreneurialRouteImport } from './routes/formations_.de-lidee-au-projet-entrepreneurial'
 import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from './routes/formations_.etude-de-marche-strategie-commerciale'
+import { Route as FormationsRechercherFinancementPreparerDossierRouteImport } from './routes/formations_.rechercher-financement-preparer-dossier'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -185,6 +186,12 @@ const FormationsEtudeDeMarcheStrategieCommercialeRoute =
     path: '/formations/etude-de-marche-strategie-commerciale',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FormationsRechercherFinancementPreparerDossierRoute =
+  FormationsRechercherFinancementPreparerDossierRouteImport.update({
+    id: '/formations_/rechercher-financement-preparer-dossier',
+    path: '/formations/rechercher-financement-preparer-dossier',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
   path: '/opportunites/',
@@ -244,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -278,6 +286,7 @@ export interface FileRoutesByTo {
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme': typeof EcosystemeIndexRoute
@@ -314,6 +323,7 @@ export interface FileRoutesById {
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations_/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations_/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations_/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/etude-de-marche-strategie-commerciale'
+    | '/formations/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -384,6 +395,7 @@ export interface FileRouteTypes {
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/etude-de-marche-strategie-commerciale'
+    | '/formations/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme'
@@ -419,6 +431,7 @@ export interface FileRouteTypes {
     | '/formations_/creer-formaliser-entreprise-senegal'
     | '/formations_/de-lidee-au-projet-entrepreneurial'
     | '/formations_/etude-de-marche-strategie-commerciale'
+    | '/formations_/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -446,6 +459,7 @@ export interface RootRouteChildren {
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   FormationsDeLideeAuProjetEntrepreneurialRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   FormationsEtudeDeMarcheStrategieCommercialeRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  FormationsRechercherFinancementPreparerDossierRoute: typeof FormationsRechercherFinancementPreparerDossierRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
   EcosystemeIndexRoute: typeof EcosystemeIndexRoute
@@ -644,6 +658,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/rechercher-financement-preparer-dossier': {
+      id: '/formations_/rechercher-financement-preparer-dossier'
+      path: '/formations/rechercher-financement-preparer-dossier'
+      fullPath: '/formations/rechercher-financement-preparer-dossier'
+      preLoaderRoute: typeof FormationsRechercherFinancementPreparerDossierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -743,6 +764,8 @@ const rootRouteChildren: RootRouteChildren = {
     FormationsDeLideeAuProjetEntrepreneurialRoute,
   FormationsEtudeDeMarcheStrategieCommercialeRoute:
     FormationsEtudeDeMarcheStrategieCommercialeRoute,
+  FormationsRechercherFinancementPreparerDossierRoute:
+    FormationsRechercherFinancementPreparerDossierRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
   EcosystemeIndexRoute: EcosystemeIndexRoute,

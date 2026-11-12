@@ -6,10 +6,12 @@ import { courseOne } from "@/lib/academy-one";
 import { courseTwo } from "@/lib/academy";
 import { courseThree } from "@/lib/academy-three";
 import { courseFour } from "@/lib/academy-four";
+import { courseFive } from "@/lib/academy-five";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
 import businessPlan from "@/assets/business-plan-financial-forecast.jpg";
+import funding from "@/assets/funding-application-senegal.jpg";
 
 export const Route = createFileRoute("/formations")({
   head: () => ({
@@ -137,6 +139,28 @@ function FormationsPage() {
             <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
               <Link to="/formations/business-plan-previsionnel-financier">
                 Découvrir la formation 4<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </article>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={funding}
+            alt="Entrepreneure sénégalaise préparant un dossier de financement et ses preuves avec un conseiller"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 05 · INTERMÉDIAIRE · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseFive.title}</h3>
+            <p className="text-muted-foreground">{courseFive.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · 6 exercices corrigés · Quiz final</p>
+            <p className="text-sm text-muted-foreground">
+              Business plan existant recommandé · Checklist du dossier et plan d’action sur 30 jours
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/rechercher-financement-preparer-dossier">
+                Découvrir la formation 5<ArrowRight />
               </Link>
             </Button>
           </div>

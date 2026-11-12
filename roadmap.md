@@ -1,6 +1,6 @@
 # TERANGA STARTUP
 
-- [ ] Volet VISUELS Academy : couvertures propres aux formations existantes 1–3, convention commune obligatoire pour 2–10 ; formation 1 inchangée, formations 4–10 non créées et sans contenu pédagogique. Images effectivement présentes : 1 et 3 ; 2 à ajouter ; 4–10 à produire lors de leurs lots respectifs. Vérifier desktop/mobile, sans autre module ni DB.
+- [x] Volet VISUELS Academy : formation 1 inchangée ; couverture distincte ajoutée à la formation 2 (création/formalisation) et couverture de la formation 3 conservée ; composant AcademyCover commun aux formations 2–10 avec src/alt obligatoires, ratio 4:3, object-cover et grille responsive. Images maintenant présentes : 1, 2 et 3. Formations 4–10 : non créées, aucun contenu ajouté ; leurs sept images restent à produire dans leurs lots respectifs. 24 tests ciblés, TypeScript et lint ciblés PASS ; construction automatique OK ; trois images chargées et distinctes, ratio et recadrage vérifiés à 1440 et 390 px, sans débordement ni erreur JavaScript. Aucune DB/migration/publication.
 
 - [x] Complément formation 3 : couverture distincte générée sur le thème de l’analyse du marché, asset JPG local 1280×960 (171 Ko), même convention que la formation 1 (import, grille responsive, ratio 4:3, object-cover). 24 tests ciblés, lint ciblé et TypeScript PASS ; captures ordinateur/mobile contrôlées, image chargée, visuels 1 et 3 distincts, aucun débordement ni erreur JavaScript. Formations 1 et 2 inchangées.
 

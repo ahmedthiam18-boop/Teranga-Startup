@@ -144,7 +144,11 @@ export function Header() {
       </>
     ) : (
       <>
-        <Button asChild variant={mobile ? "outline" : "ghost"} className={mobile ? undefined : "px-2"}>
+        <Button
+          asChild
+          variant={mobile ? "outline" : "ghost"}
+          className={mobile ? undefined : "px-2"}
+        >
           <Link to="/connexion" search={{}} onClick={() => setOpen(false)}>
             Se connecter
           </Link>

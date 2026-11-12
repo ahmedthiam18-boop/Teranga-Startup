@@ -29,8 +29,7 @@ beforeEach(() => {
   state.saved = [];
   state.mutate.mockClear();
 });
-const useProgress = () =>
-  useCourseProgress("de-lidee-au-projet-entrepreneurial", ["a", "b"]);
+const useProgress = () => useCourseProgress("de-lidee-au-projet-entrepreneurial", ["a", "b"]);
 
 describe("course progress session isolation (mocked identities)", () => {
   it("keeps visitor completion local and clears it when signing in", () => {

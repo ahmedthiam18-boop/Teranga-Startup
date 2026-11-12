@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [ ] Lot 5 — tests de parcours et sécurité : lectures visiteur/admin, accès directs, formulaires invalides, progression existante rechargée, FAQ ASSIST ; corriger seulement les bugs reproduits. Aucun compte, candidature ou proposition créé. Tests réels A/B bloqués par l'autorisation d'un deuxième compte ; parcours avec données non vides bloqués par absence d'opportunités publiées. Aucune migration/publication.
+
 - [x] Priorité TERANGA ACADEMY — formation 1 « De l'idée au projet entrepreneurial » : cinq modules, cas fictif TERANGA FRAIS, quiz de dix questions/seuil pédagogique 70 %, fiche projet et plan 30 jours ; catalogue, tests et navigateur ordinateur/mobile. Aucune formation 3 ; formation 2 préservée. Suivi existant temporaire, pas de promesse de sauvegarde. Vérifié 11 nov. 2026 : 10 tests, TypeScript 0, lint 0, navigateur 1280/390 (fiche 14 champs, quiz 10 questions corrigé), aucune erreur.
 
 - [x] TERANGA ACADEMY — formation 2 « Créer et formaliser son entreprise au Sénégal » : sources officielles datées, modules/leçons/exercices/quiz, intégration catalogue, vérifications navigateur et tests ; aucun frais ou délai non vérifié. Vérifié 11 nov. 2026 : 6 tests, TypeScript 0, lint corrigé, navigateur 1280/390 sans erreur ; quiz de 7 questions non soumis en navigateur.

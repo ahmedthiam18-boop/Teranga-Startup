@@ -144,12 +144,12 @@ export function Header() {
       </>
     ) : (
       <>
-        <Button asChild variant={mobile ? "outline" : "ghost"}>
+        <Button asChild variant={mobile ? "outline" : "ghost"} className={mobile ? undefined : "px-2"}>
           <Link to="/connexion" search={{}} onClick={() => setOpen(false)}>
             Se connecter
           </Link>
         </Button>
-        <Button asChild>
+        <Button asChild className={mobile ? undefined : "px-3"}>
           <Link to="/inscription" onClick={() => setOpen(false)}>
             Créer un compte
           </Link>

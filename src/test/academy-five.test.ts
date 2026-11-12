@@ -48,7 +48,13 @@ describe("Formation 5 — évaluation et progression", () => {
   });
 
   it("valide le nouveau slug sans retirer les quatre formations existantes", () => {
-    expect(COURSE_SLUGS).toHaveLength(5);
+    expect(COURSE_SLUGS).toEqual(expect.arrayContaining([
+      "de-lidee-au-projet-entrepreneurial",
+      "creer-formaliser-entreprise-senegal",
+      "etude-de-marche-strategie-commerciale",
+      "business-plan-previsionnel-financier",
+      "rechercher-financement-preparer-dossier",
+    ]));
     for (const courseSlug of COURSE_SLUGS) {
       expect(progressInput.safeParse({ courseSlug, lessonId: "besoin-usage" }).success).toBe(true);
     }

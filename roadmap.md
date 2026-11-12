@@ -5,7 +5,8 @@
 - [x] TERANGA ACADEMY — formation 2 « Créer et formaliser son entreprise au Sénégal » : sources officielles datées, modules/leçons/exercices/quiz, intégration catalogue, vérifications navigateur et tests ; aucun frais ou délai non vérifié. Vérifié 11 nov. 2026 : 6 tests, TypeScript 0, lint corrigé, navigateur 1280/390 sans erreur ; quiz de 7 questions non soumis en navigateur.
 
 - [x] Propositions publiques d’annuaire (12 nov. 2026) : 9 tests de validation/décision/non-admin, formulaire et modération vérifiés en navigateur 1280/390, visiteur refusé en lecture et décision ; sept brouillons intacts. Aucun dépôt réel effectué (éviter une fausse proposition).
-- [ ] Plan 100 crédits : lots 2 progression formations, 3 Ressources/À propos, 4 TERANGA ASSIST, 5 parcours complet, 6 pièces jointes, 7 catalogue 3-10, 8 lancement.
+- [x] Lot 2 progression formations (12 nov. 2026) : table learning_progress, RLS propriétaire lecture/insertion ; formations 1 et 2 ; rechargement connecté vérifié, visiteur refusé en écriture. Isolation entre deux comptes non testée.
+- [ ] Plan 100 crédits : lots 3 Ressources/À propos, 4 TERANGA ASSIST, 5 parcours complet, 6 pièces jointes, 7 catalogue 3-10, 8 lancement.
 
 - [ ] Navigation Administration → Gestion de l’annuaire : libellé explicite et bouton visible dans /growth, lien cohérent dans /admin ; vérifications admin desktop/mobile et absence non-admin en cours, sans changement aux permissions ni aux données.
 

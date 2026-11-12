@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useCourseProgress } from "@/hooks/use-course-progress";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,11 @@ import {
 export function AcademyCourse() {
   const lessons = courseTwo.modules.flatMap((m) => m.lessons);
   const [index, setIndex] = useState(0);
-  const [completed, setCompleted] = useState<string[]>([]);
+  const saved = useCourseProgress(
+    "creer-formaliser-entreprise-senegal",
+    lessons.map((l) => l.id),
+  );
+  const completed = saved.completed;
   const [exercises, setExercises] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState<number[]>([]);
   const [guide, setGuide] = useState(false);
@@ -96,7 +101,13 @@ export function AcademyCourse() {
             Synthèse et quiz final
           </Button>
           <p className="text-xs text-muted-foreground">
-            Progression et réponses temporaires, perdues si vous quittez ou rechargez la formation.
+            {saved.synced
+              ? saved.error
+                ? "Progression non synchronisée pour le moment. Réessayez plus tard."
+                : saved.loading
+                  ? "Chargement de votre progression…"
+                  : "Leçons terminées enregistrées sur votre compte. Réponses temporaires."
+              : "Progression et réponses temporaires : connectez-vous pour enregistrer les leçons terminées."}{" "}
             Aucun document administratif à saisir.
           </p>
         </aside>
@@ -198,7 +209,7 @@ export function AcademyCourse() {
               <div className="flex flex-wrap items-center gap-3 border-t pt-5">
                 <Button
                   disabled={completed.includes(lesson.id)}
-                  onClick={() => setCompleted((items) => [...items, lesson.id])}
+                  onClick={() => saved.markDone(lesson.id)}
                 >
                   <Check />
                   {completed.includes(lesson.id) ? "Leçon terminée" : "Marquer la leçon terminée"}

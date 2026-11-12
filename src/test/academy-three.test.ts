@@ -111,7 +111,9 @@ describe("Formation 3 — contenu et progression", () => {
     expect(courseOne.modules.flatMap((module) => module.lessons)).toHaveLength(10);
     expect(courseTwo.modules).toHaveLength(6);
     expect(courseTwo.modules.flatMap((module) => module.lessons)).toHaveLength(12);
-    expect(lessonIds.some((id) => courseOne.modules.some((module) => module.id === id))).toBe(false);
+    expect(lessonIds.some((id) => courseOne.modules.some((module) => module.id === id))).toBe(
+      false,
+    );
   });
 
   it("fournit une étude personnelle et un plan continu sur 30 jours", () => {

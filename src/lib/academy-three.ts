@@ -25,7 +25,8 @@ export const courseThree = {
         {
           id: "perimetre-marche",
           title: "Délimiter le marché réellement étudié",
-          objective: "Passer d’un marché trop vaste à un périmètre observable et utile à vos décisions.",
+          objective:
+            "Passer d’un marché trop vaste à un périmètre observable et utile à vos décisions.",
           paragraphs: [
             "Un marché réunit une demande, une offre et les conditions dans lesquelles les échanges se font. Pour l’étudier, précisez le besoin, les clients, la zone, le type d’achat et la période observée. « Le marché sénégalais de l’habillement » est trop large pour guider une première décision ; « l’achat de tenues de travail par de petites équipes dans une zone définie » donne déjà un terrain d’observation.",
             "Distinguez le marché potentiel, qui regroupe les personnes ou organisations susceptibles d’être concernées, du marché accessible avec vos moyens actuels. Votre zone desservie, votre capacité de production, vos horaires et vos canaux limitent ce que vous pouvez réellement servir. Cette formation ne fournit aucune estimation de taille de marché : construisez vos propres données datées et documentées.",
@@ -38,7 +39,8 @@ export const courseThree = {
         {
           id: "segmentation-cible",
           title: "Segmenter puis choisir une cible prioritaire",
-          objective: "Créer des groupes de clients utiles et choisir où concentrer vos premiers efforts.",
+          objective:
+            "Créer des groupes de clients utiles et choisir où concentrer vos premiers efforts.",
           paragraphs: [
             "La segmentation regroupe des clients selon des différences qui changent réellement leur besoin ou leur achat : situation d’usage, fréquence, contrainte de temps, lieu, budget observé ou circuit de décision. L’âge ou le genre ne sont pertinents que s’ils expliquent une différence constatée. Évitez les portraits fondés sur des stéréotypes.",
             "Pour chaque segment, notez le problème, la solution actuelle, le moment d’achat, la personne qui décide et celle qui paie. Comparez ensuite les segments selon leur accessibilité, l’intensité du problème constatée, votre capacité à servir et les apprentissages possibles. Ne transformez pas une préférence personnelle en potentiel commercial démontré.",
@@ -64,7 +66,8 @@ export const courseThree = {
         {
           id: "demande-preuves",
           title: "Comprendre la demande avec des preuves",
-          objective: "Observer les comportements, les freins et les conditions d’achat sans fabriquer de statistiques.",
+          objective:
+            "Observer les comportements, les freins et les conditions d’achat sans fabriquer de statistiques.",
           paragraphs: [
             "Étudier la demande consiste à comprendre qui rencontre le problème, à quelle fréquence, comment il le résout aujourd’hui et dans quelles conditions il envisage un autre choix. Les achats passés, les devis demandés, les essais et les abandons sont généralement plus instructifs que les déclarations enthousiastes. Une intention exprimée n’est pas une commande.",
             "Construisez un tableau de preuves : fait ou citation anonymisée, date, contexte, source et interprétation. Notez aussi les contradictions et les personnes qui n’ont pas le problème. Ne généralisez pas les réponses d’un petit groupe à tout Dakar ou à tout le Sénégal ; indiquez toujours qui a été interrogé et ce que votre échantillon ne permet pas de conclure.",
@@ -77,7 +80,8 @@ export const courseThree = {
         {
           id: "questionnaire-terrain",
           title: "Préparer un questionnaire et organiser le terrain",
-          objective: "Recueillir des réponses comparables avec des questions neutres et une organisation simple.",
+          objective:
+            "Recueillir des réponses comparables avec des questions neutres et une organisation simple.",
           paragraphs: [
             "Commencez par la décision que l’enquête doit éclairer : choisir une cible, comprendre un frein ou comparer deux canaux. Préparez des questions courtes, une idée à la fois. Demandez d’abord les faits : « Parlez-moi de la dernière fois… », « Qu’avez-vous fait ? », « Qu’est-ce qui a été difficile ? ». N’annoncez pas votre solution comme excellente et évitez « Vous achèteriez, n’est-ce pas ? ».",
             "Testez le questionnaire avec une personne volontaire avant le terrain. Vérifiez sa durée, la compréhension des mots et l’ordre des questions. Pour un questionnaire quantitatif, utilisez des réponses exclusives et prévoyez « autre » ou « ne sait pas » lorsque nécessaire. Pour un entretien qualitatif, laissez la personne raconter puis relancez sur un exemple précis.",
@@ -142,7 +146,8 @@ export const courseThree = {
         {
           id: "proposition-valeur",
           title: "Construire une proposition de valeur vérifiable",
-          objective: "Relier un problème prioritaire, un bénéfice attendu et une solution réalisable.",
+          objective:
+            "Relier un problème prioritaire, un bénéfice attendu et une solution réalisable.",
           paragraphs: [
             "La proposition de valeur explique pourquoi une cible choisirait votre offre. Elle relie une situation et un problème précis à un bénéfice utile, puis aux éléments concrets qui rendent ce bénéfice possible. Une caractéristique comme « application mobile » ou « livraison » n’est pas suffisante : il faut préciser ce qu’elle change pour le client.",
             "Utilisez la trame : « Pour [cible et situation], qui rencontre [problème constaté], notre offre apporte [bénéfice] grâce à [fonctionnement], contrairement à [alternative]. » Retirez les superlatifs et les promesses impossibles à prouver. Ajoutez sous la phrase les preuves déjà obtenues et les hypothèses encore à tester.",
@@ -155,7 +160,8 @@ export const courseThree = {
         {
           id: "positionnement",
           title: "Choisir et tester son positionnement",
-          objective: "Clarifier la place de votre offre dans l’esprit du client et dans vos choix commerciaux.",
+          objective:
+            "Clarifier la place de votre offre dans l’esprit du client et dans vos choix commerciaux.",
           paragraphs: [
             "Le positionnement résume la place que vous souhaitez occuper par rapport aux alternatives : pour qui, dans quelle situation, avec quelle différence et quelle preuve. Il guide le contenu de l’offre, le discours, les canaux et parfois le prix. Un slogan seul ne crée pas un positionnement ; l’expérience doit confirmer la promesse.",
             "Choisissez une différence pertinente pour la cible et défendable avec vos moyens. « Haut de gamme », « pas cher » ou « meilleur » restent vagues sans critère observable. Testez deux formulations auprès de personnes de la cible : demandez ce qu’elles comprennent, ce qu’elles attendent ensuite et à quelle alternative elles comparent l’offre.",
@@ -220,7 +226,8 @@ export const courseThree = {
         {
           id: "canaux-distribution",
           title: "Sélectionner les canaux de distribution et de communication",
-          objective: "Choisir des canaux adaptés au client, à l’offre et aux ressources disponibles.",
+          objective:
+            "Choisir des canaux adaptés au client, à l’offre et aux ressources disponibles.",
           paragraphs: [
             "Un canal de distribution permet au client de commander, payer ou recevoir l’offre ; un canal de communication la fait connaître. Ils peuvent se rejoindre mais ne sont pas interchangeables. Vente directe, point de vente, livraison, partenaire, téléphone ou messagerie impliquent des coûts, des preuves et des contraintes différents.",
             "Comparez chaque canal selon sa présence réelle dans les habitudes de la cible, son coût complet, votre capacité de suivi, la confiance nécessaire et la qualité de l’expérience. Commencez par un petit nombre de canaux que vous pouvez tester correctement. Un partenaire envisagé n’est pas un partenaire confirmé ; formalisez ses responsabilités avant d’annoncer son rôle.",
@@ -233,7 +240,8 @@ export const courseThree = {
         {
           id: "plan-commercial",
           title: "Assembler un plan d’action commercial sur 30 jours",
-          objective: "Prioriser les actions, responsables, preuves et décisions de votre prochaine étape.",
+          objective:
+            "Prioriser les actions, responsables, preuves et décisions de votre prochaine étape.",
           paragraphs: [
             "Rassemblez vos résultats : périmètre, cible, preuves de demande, alternatives, proposition de valeur, offre test, parcours et canaux. Repérez d’abord les incertitudes qui peuvent faire échouer le projet. Votre plan doit réduire ces incertitudes avant de chercher davantage de visibilité ou d’investissement.",
             "Pour chaque action, indiquez le responsable, la date choisie, le moyen nécessaire, la preuve attendue et le critère de décision. Exemple : tester un canal pendant une période définie, puis décider de le conserver, de le modifier ou de l’arrêter selon les résultats réellement enregistrés. Ne fixez pas un objectif de ventes sans capacité ni historique pour le justifier.",

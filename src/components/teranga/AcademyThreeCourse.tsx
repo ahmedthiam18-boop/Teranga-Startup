@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { useCourseProgress } from "@/hooks/use-course-progress";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Check,
-  ExternalLink,
-  Printer,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { AcademyQuiz } from "./AcademyQuiz";
@@ -106,7 +99,9 @@ export function AcademyThreeCourse() {
                       aria-current={
                         view === "lesson" && lesson.id === entry.id ? "step" : undefined
                       }
-                      onClick={() => go(lessons.findIndex((candidate) => candidate.id === entry.id))}
+                      onClick={() =>
+                        go(lessons.findIndex((candidate) => candidate.id === entry.id))
+                      }
                     >
                       {completed.includes(entry.id) ? (
                         <Check className="shrink-0" />

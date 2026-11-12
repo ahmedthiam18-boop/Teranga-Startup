@@ -41,12 +41,17 @@ vi.mock("@tanstack/react-start", () => ({
 }));
 
 import {
-  listAdminOpportunities, saveOpportunity, setOpportunityStatus,
+  listAdminOpportunities,
+  saveOpportunity,
+  setOpportunityStatus,
 } from "@/lib/opportunities-admin/functions";
 import { getAdminApplications, decideApplication } from "@/lib/applications.functions";
 import { listAdminOrgs, listOrgEvents, saveOrg, transitionOrg } from "@/lib/ecosystem.functions";
 import {
-  listProposals, proposalEvents, reviewProposal, saveProposalNotes,
+  listProposals,
+  proposalEvents,
+  reviewProposal,
+  saveProposalNotes,
 } from "@/lib/ecosystem-proposals.functions";
 import { getGrowth, growthAction } from "@/lib/growth/functions";
 import { generateGrowth } from "@/lib/growth/ai.functions";
@@ -54,15 +59,29 @@ import { generateGrowth } from "@/lib/growth/ai.functions";
 const id = "00000000-0000-4000-8000-000000000001";
 const authenticatedId = "00000000-0000-4000-8000-000000000002";
 const proposal = {
-  title: "Test unitaire", task_type: "Contenu", objective: "Navigation",
-  audience: "Entrepreneurs", channel: "LinkedIn", tone: "Simple", body: "",
+  title: "Test unitaire",
+  task_type: "Contenu",
+  objective: "Navigation",
+  audience: "Entrepreneurs",
+  channel: "LinkedIn",
+  tone: "Simple",
+  body: "",
 };
 const cases: [string, unknown, unknown][] = [
   ["listAdminOpportunities", listAdminOpportunities, {}],
-  ["saveOpportunity", saveOpportunity, { form: {
-    ...emptyOpportunityForm, title: "Test unitaire", organization: "Test",
-    summary: "Validation uniquement en mémoire, sans insertion.", source: "Test",
-  } }],
+  [
+    "saveOpportunity",
+    saveOpportunity,
+    {
+      form: {
+        ...emptyOpportunityForm,
+        title: "Test unitaire",
+        organization: "Test",
+        summary: "Validation uniquement en mémoire, sans insertion.",
+        source: "Test",
+      },
+    },
+  ],
   ["setOpportunityStatus", setOpportunityStatus, { id, status: "published" }],
   ["getAdminApplications", getAdminApplications, {}],
   ["decideApplication", decideApplication, { id, decision: "accepted", note: "" }],
@@ -79,13 +98,29 @@ const cases: [string, unknown, unknown][] = [
   ["growthAction/submit", growthAction, { action: "submit", id }],
   ["growthAction/decide", growthAction, { action: "decide", id, decision: "approved" }],
   ["growthAction/schedule", growthAction, { action: "schedule", id, date: "2026-11-12T06:00:00Z" }],
-  ["growthAction/metric", growthAction, {
-    action: "metric", name: "Test", value: 0, classification: "goal",
-    source: "Test", channel: "LinkedIn", date: "2026-11-12",
-  }],
-  ["growthAction/settings", growthAction, {
-    action: "settings", tone: "Simple", audiences: "Test", objectives: "Test",
-  }],
+  [
+    "growthAction/metric",
+    growthAction,
+    {
+      action: "metric",
+      name: "Test",
+      value: 0,
+      classification: "goal",
+      source: "Test",
+      channel: "LinkedIn",
+      date: "2026-11-12",
+    },
+  ],
+  [
+    "growthAction/settings",
+    growthAction,
+    {
+      action: "settings",
+      tone: "Simple",
+      audiences: "Test",
+      objectives: "Test",
+    },
+  ],
   ["generateGrowth", generateGrowth, proposal],
 ];
 const invoke = (fn: unknown, data: unknown) =>
@@ -103,17 +138,28 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv("SUPABASE_URL", "https://unit-test.invalid");
   vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "unit-test-publishable");
-  mocks.request.mockReturnValue(new Request("https://unit-test.invalid", {
-    headers: { authorization: "Bearer simulated.unit.token" },
-  }));
+  mocks.request.mockReturnValue(
+    new Request("https://unit-test.invalid", {
+      headers: { authorization: "Bearer simulated.unit.token" },
+    }),
+  );
   rpc = vi.fn().mockResolvedValue({ data: false, error: null });
-  from = vi.fn(() => { throw new Error("Forbidden database access reached"); });
-  getClaims = vi.fn().mockResolvedValue({ data: { claims: { sub: authenticatedId } }, error: null });
+  from = vi.fn(() => {
+    throw new Error("Forbidden database access reached");
+  });
+  getClaims = vi
+    .fn()
+    .mockResolvedValue({ data: { claims: { sub: authenticatedId } }, error: null });
   mocks.client.mockReturnValue({ rpc, from, auth: { getClaims } });
-  externalFetch = vi.fn(() => { throw new Error("Forbidden external call reached"); });
+  externalFetch = vi.fn(() => {
+    throw new Error("Forbidden external call reached");
+  });
   vi.stubGlobal("fetch", externalFetch);
 });
-afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 describe.each(cases)("%s — simulated server authorization", (_name, fn, data) => {
   it("rejects an authenticated non-admin before any private read, write or external call", async () => {

@@ -11,6 +11,7 @@ import { courseSix } from "@/lib/academy-six";
 import { courseSeven } from "@/lib/academy-seven";
 import { courseEight } from "@/lib/academy-eight";
 import { courseNine } from "@/lib/academy-nine";
+import { courseTen } from "@/lib/academy-ten";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
@@ -20,6 +21,7 @@ import digitalMarketing from "@/assets/digital-marketing-social-senegal.jpg";
 import salesNegotiation from "@/assets/sales-negotiation-customer-senegal.jpg";
 import dailyOperations from "@/assets/daily-operations-management-senegal.jpg";
 import teamManagement from "@/assets/team-recruitment-management-senegal.jpg";
+import businessGrowth from "@/assets/business-growth-partnerships-senegal.jpg";
 
 export const Route = createFileRoute("/formations")({
   head: () => ({
@@ -257,6 +259,29 @@ function FormationsPage() {
             <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
               <Link to="/formations/recruter-manager-developper-equipe">
                 Découvrir la formation 9<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </article>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={businessGrowth}
+            alt="Illustration pédagogique d’une entrepreneure sénégalaise et d’un partenaire vérifiant un colis de produits artisanaux pour un nouveau canal de distribution"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 10 · INTERMÉDIAIRE/AVANCÉ · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseTen.title}</h3>
+            <p className="text-muted-foreground">{courseTen.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · 6 exercices corrigés · Quiz final</p>
+            <p className="text-sm text-muted-foreground">
+              Parcours 1–9 recommandé · Checklist de croissance et plan d’action sur 30 jours
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/developper-entreprise-croissance-partenariats-marches">
+                Découvrir la formation 10
+                <ArrowRight />
               </Link>
             </Button>
           </div>

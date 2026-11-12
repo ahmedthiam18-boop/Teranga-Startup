@@ -8,6 +8,7 @@ const text = (min: number, max: number) =>
     .trim()
     .min(min, `Au moins ${min} caractères requis.`)
     .max(max)
+    // eslint-disable-next-line no-control-regex -- control characters are intentionally rejected
     .refine((v) => !/[<>\u0000-\u001f\u007f]/.test(v), "Texte brut requis, sans balises HTML.");
 const url = z
   .string()

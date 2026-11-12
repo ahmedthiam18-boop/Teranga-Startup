@@ -40,6 +40,7 @@ import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from 
 import { Route as FormationsGererEntrepriseQuotidienOrganisationPilotageRouteImport } from './routes/formations_.gerer-entreprise-quotidien-organisation-pilotage'
 import { Route as FormationsMarketingDigitalReseauxSociauxRouteImport } from './routes/formations_.marketing-digital-reseaux-sociaux'
 import { Route as FormationsRechercherFinancementPreparerDossierRouteImport } from './routes/formations_.rechercher-financement-preparer-dossier'
+import { Route as FormationsRecruterManagerDevelopperEquipeRouteImport } from './routes/formations_.recruter-manager-developper-equipe'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -213,6 +214,12 @@ const FormationsRechercherFinancementPreparerDossierRoute =
     path: '/formations/rechercher-financement-preparer-dossier',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FormationsRecruterManagerDevelopperEquipeRoute =
+  FormationsRecruterManagerDevelopperEquipeRouteImport.update({
+    id: '/formations_/recruter-manager-developper-equipe',
+    path: '/formations/recruter-manager-developper-equipe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
   path: '/opportunites/',
@@ -276,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/formations/gerer-entreprise-quotidien-organisation-pilotage': typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
+  '/formations/recruter-manager-developper-equipe': typeof FormationsRecruterManagerDevelopperEquipeRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -314,6 +322,7 @@ export interface FileRoutesByTo {
   '/formations/gerer-entreprise-quotidien-organisation-pilotage': typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
+  '/formations/recruter-manager-developper-equipe': typeof FormationsRecruterManagerDevelopperEquipeRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme': typeof EcosystemeIndexRoute
@@ -354,6 +363,7 @@ export interface FileRoutesById {
   '/formations_/gerer-entreprise-quotidien-organisation-pilotage': typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   '/formations_/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations_/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
+  '/formations_/recruter-manager-developper-equipe': typeof FormationsRecruterManagerDevelopperEquipeRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -394,6 +404,7 @@ export interface FileRouteTypes {
     | '/formations/gerer-entreprise-quotidien-organisation-pilotage'
     | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
+    | '/formations/recruter-manager-developper-equipe'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -432,6 +443,7 @@ export interface FileRouteTypes {
     | '/formations/gerer-entreprise-quotidien-organisation-pilotage'
     | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
+    | '/formations/recruter-manager-developper-equipe'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme'
@@ -471,6 +483,7 @@ export interface FileRouteTypes {
     | '/formations_/gerer-entreprise-quotidien-organisation-pilotage'
     | '/formations_/marketing-digital-reseaux-sociaux'
     | '/formations_/rechercher-financement-preparer-dossier'
+    | '/formations_/recruter-manager-developper-equipe'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -502,6 +515,7 @@ export interface RootRouteChildren {
   FormationsGererEntrepriseQuotidienOrganisationPilotageRoute: typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   FormationsMarketingDigitalReseauxSociauxRoute: typeof FormationsMarketingDigitalReseauxSociauxRoute
   FormationsRechercherFinancementPreparerDossierRoute: typeof FormationsRechercherFinancementPreparerDossierRoute
+  FormationsRecruterManagerDevelopperEquipeRoute: typeof FormationsRecruterManagerDevelopperEquipeRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
   EcosystemeIndexRoute: typeof EcosystemeIndexRoute
@@ -728,6 +742,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationsRechercherFinancementPreparerDossierRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/recruter-manager-developper-equipe': {
+      id: '/formations_/recruter-manager-developper-equipe'
+      path: '/formations/recruter-manager-developper-equipe'
+      fullPath: '/formations/recruter-manager-developper-equipe'
+      preLoaderRoute: typeof FormationsRecruterManagerDevelopperEquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -835,6 +856,8 @@ const rootRouteChildren: RootRouteChildren = {
     FormationsMarketingDigitalReseauxSociauxRoute,
   FormationsRechercherFinancementPreparerDossierRoute:
     FormationsRechercherFinancementPreparerDossierRoute,
+  FormationsRecruterManagerDevelopperEquipeRoute:
+    FormationsRecruterManagerDevelopperEquipeRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
   EcosystemeIndexRoute: EcosystemeIndexRoute,

@@ -3,6 +3,7 @@ import { z } from "zod";
 export const COURSE_SLUGS = [
   "de-lidee-au-projet-entrepreneurial",
   "creer-formaliser-entreprise-senegal",
+  "etude-de-marche-strategie-commerciale",
 ] as const;
 export const progressInput = z
   .object({

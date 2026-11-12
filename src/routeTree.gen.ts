@@ -34,6 +34,7 @@ import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
 import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
 import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from './routes/formations_.creer-formaliser-entreprise-senegal'
 import { Route as FormationsDeLideeAuProjetEntrepreneurialRouteImport } from './routes/formations_.de-lidee-au-projet-entrepreneurial'
+import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from './routes/formations_.etude-de-marche-strategie-commerciale'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
 import { Route as OpportunitesIdRouteImport } from './routes/opportunites.$id'
 import { Route as StartupsIndexRouteImport } from './routes/startups.index'
@@ -171,6 +172,12 @@ const FormationsDeLideeAuProjetEntrepreneurialRoute =
     path: '/formations/de-lidee-au-projet-entrepreneurial',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FormationsEtudeDeMarcheStrategieCommercialeRoute =
+  FormationsEtudeDeMarcheStrategieCommercialeRouteImport.update({
+    id: '/formations_/etude-de-marche-strategie-commerciale',
+    path: '/formations/etude-de-marche-strategie-commerciale',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpportunitesIndexRoute = OpportunitesIndexRouteImport.update({
   id: '/opportunites/',
   path: '/opportunites/',
@@ -228,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -260,6 +268,7 @@ export interface FileRoutesByTo {
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme': typeof EcosystemeIndexRoute
@@ -294,6 +303,7 @@ export interface FileRoutesById {
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations_/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  '/formations_/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
   '/startups/$id': typeof StartupsIdRoute
   '/ecosysteme/': typeof EcosystemeIndexRoute
@@ -328,6 +338,7 @@ export interface FileRouteTypes {
     | '/ecosysteme/$slug'
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
+    | '/formations/etude-de-marche-strategie-commerciale'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -360,6 +371,7 @@ export interface FileRouteTypes {
     | '/ecosysteme/$slug'
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
+    | '/formations/etude-de-marche-strategie-commerciale'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme'
@@ -393,6 +405,7 @@ export interface FileRouteTypes {
     | '/ecosysteme/$slug'
     | '/formations_/creer-formaliser-entreprise-senegal'
     | '/formations_/de-lidee-au-projet-entrepreneurial'
+    | '/formations_/etude-de-marche-strategie-commerciale'
     | '/opportunites/$id'
     | '/startups/$id'
     | '/ecosysteme/'
@@ -418,6 +431,7 @@ export interface RootRouteChildren {
   EcosystemeSlugRoute: typeof EcosystemeSlugRoute
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   FormationsDeLideeAuProjetEntrepreneurialRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  FormationsEtudeDeMarcheStrategieCommercialeRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
   StartupsIdRoute: typeof StartupsIdRoute
   EcosystemeIndexRoute: typeof EcosystemeIndexRoute
@@ -602,6 +616,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/etude-de-marche-strategie-commerciale': {
+      id: '/formations_/etude-de-marche-strategie-commerciale'
+      path: '/formations/etude-de-marche-strategie-commerciale'
+      fullPath: '/formations/etude-de-marche-strategie-commerciale'
+      preLoaderRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/opportunites/': {
       id: '/opportunites/'
       path: '/opportunites'
@@ -697,6 +718,8 @@ const rootRouteChildren: RootRouteChildren = {
     FormationsCreerFormaliserEntrepriseSenegalRoute,
   FormationsDeLideeAuProjetEntrepreneurialRoute:
     FormationsDeLideeAuProjetEntrepreneurialRoute,
+  FormationsEtudeDeMarcheStrategieCommercialeRoute:
+    FormationsEtudeDeMarcheStrategieCommercialeRoute,
   OpportunitesIdRoute: OpportunitesIdRoute,
   StartupsIdRoute: StartupsIdRoute,
   EcosystemeIndexRoute: EcosystemeIndexRoute,

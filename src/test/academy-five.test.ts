@@ -34,14 +34,16 @@ describe("Formation 5 — évaluation et progression", () => {
   });
 
   it("ignore les identifiants inconnus et les doublons dans la progression", () => {
-    expect(courseFiveProgress([lessonIds[0], lessonIds[0], "unknown"])).toEqual({
+    const first = "besoin-usage";
+    const second = "ressources-ecart";
+    expect(courseFiveProgress([first, first, "unknown"])).toEqual({
       done: 1,
       total: 12,
       percent: 8,
       modulesDone: 0,
     });
     expect(
-      mergeProgress(lessonIds, [lessonIds[0]], [lessonIds[0], lessonIds[1], "unknown"]),
+      mergeProgress(lessonIds, [first], [first, second, "unknown"]),
     ).toEqual(lessonIds.slice(0, 2));
   });
 

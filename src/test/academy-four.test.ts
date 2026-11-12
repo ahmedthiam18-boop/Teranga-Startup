@@ -16,9 +16,7 @@ import { courseTwo } from "@/lib/academy";
 import { courseThree } from "@/lib/academy-three";
 import { mergeProgress, progressInput } from "@/lib/learning-progress";
 
-const lessonIds = courseFour.modules.flatMap((module) =>
-  module.lessons.map((lesson) => lesson.id),
-);
+const lessonIds = courseFour.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id));
 
 describe("Formation 4 — contenu, calculs et progression", () => {
   it("contient six modules, douze leçons et six exercices avec corrigés", () => {
@@ -120,9 +118,9 @@ describe("Formation 4 — contenu, calculs et progression", () => {
         lessonId: "utilite-structure",
       }).success,
     ).toBe(true);
-    expect(mergeProgress(lessonIds, ["utilite-structure", "utilite-structure", "inconnue"])).toEqual([
-      "utilite-structure",
-    ]);
+    expect(
+      mergeProgress(lessonIds, ["utilite-structure", "utilite-structure", "inconnue"]),
+    ).toEqual(["utilite-structure"]);
     expect(courseFourProgress(lessonIds)).toEqual({
       done: 12,
       total: 12,

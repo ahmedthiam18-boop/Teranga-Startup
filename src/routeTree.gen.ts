@@ -32,6 +32,7 @@ import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authen
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
 import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
+import { Route as FormationsBusinessPlanPrevisionnelFinancierRouteImport } from './routes/formations_.business-plan-previsionnel-financier'
 import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from './routes/formations_.creer-formaliser-entreprise-senegal'
 import { Route as FormationsDeLideeAuProjetEntrepreneurialRouteImport } from './routes/formations_.de-lidee-au-projet-entrepreneurial'
 import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from './routes/formations_.etude-de-marche-strategie-commerciale'
@@ -160,6 +161,12 @@ const EcosystemeSlugRoute = EcosystemeSlugRouteImport.update({
   path: '/ecosysteme/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FormationsBusinessPlanPrevisionnelFinancierRoute =
+  FormationsBusinessPlanPrevisionnelFinancierRouteImport.update({
+    id: '/formations_/business-plan-previsionnel-financier',
+    path: '/formations/business-plan-previsionnel-financier',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FormationsCreerFormaliserEntrepriseSenegalRoute =
   FormationsCreerFormaliserEntrepriseSenegalRouteImport.update({
     id: '/formations_/creer-formaliser-entreprise-senegal',
@@ -233,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
+  '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
@@ -266,6 +274,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
+  '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
@@ -301,6 +310,7 @@ export interface FileRoutesById {
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
+  '/formations_/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations_/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations_/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profil'
     | '/ecosysteme/$slug'
+    | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/etude-de-marche-strategie-commerciale'
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profil'
     | '/ecosysteme/$slug'
+    | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/etude-de-marche-strategie-commerciale'
@@ -403,6 +415,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notifications'
     | '/_authenticated/profil'
     | '/ecosysteme/$slug'
+    | '/formations_/business-plan-previsionnel-financier'
     | '/formations_/creer-formaliser-entreprise-senegal'
     | '/formations_/de-lidee-au-projet-entrepreneurial'
     | '/formations_/etude-de-marche-strategie-commerciale'
@@ -429,6 +442,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
   EcosystemeSlugRoute: typeof EcosystemeSlugRoute
+  FormationsBusinessPlanPrevisionnelFinancierRoute: typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   FormationsDeLideeAuProjetEntrepreneurialRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   FormationsEtudeDeMarcheStrategieCommercialeRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
@@ -602,6 +616,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcosystemeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/business-plan-previsionnel-financier': {
+      id: '/formations_/business-plan-previsionnel-financier'
+      path: '/formations/business-plan-previsionnel-financier'
+      fullPath: '/formations/business-plan-previsionnel-financier'
+      preLoaderRoute: typeof FormationsBusinessPlanPrevisionnelFinancierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/formations_/creer-formaliser-entreprise-senegal': {
       id: '/formations_/creer-formaliser-entreprise-senegal'
       path: '/formations/creer-formaliser-entreprise-senegal'
@@ -714,6 +735,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
   EcosystemeSlugRoute: EcosystemeSlugRoute,
+  FormationsBusinessPlanPrevisionnelFinancierRoute:
+    FormationsBusinessPlanPrevisionnelFinancierRoute,
   FormationsCreerFormaliserEntrepriseSenegalRoute:
     FormationsCreerFormaliserEntrepriseSenegalRoute,
   FormationsDeLideeAuProjetEntrepreneurialRoute:

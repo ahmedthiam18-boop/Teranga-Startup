@@ -321,7 +321,8 @@ export const courseFourQuiz: QuizQuestion[] = [
     question: "Avec 300 ventes à 2 500 UM, quel est le chiffre d’affaires fictif ?",
     choices: ["750 000 UM", "250 000 UM", "2 800 UM"],
     correct: 0,
-    explanation: "Le chiffre d’affaires est égal au volume multiplié par le prix : 300 × 2 500 = 750 000 UM.",
+    explanation:
+      "Le chiffre d’affaires est égal au volume multiplié par le prix : 300 × 2 500 = 750 000 UM.",
   },
   {
     id: "four-q6",
@@ -438,7 +439,12 @@ export function courseFourProgress(completed: string[]) {
   const modulesDone = courseFour.modules.filter((module) =>
     module.lessons.every((lesson) => completed.includes(lesson.id)),
   ).length;
-  return { done, total: lessons.length, percent: Math.round((done * 100) / lessons.length), modulesDone };
+  return {
+    done,
+    total: lessons.length,
+    percent: Math.round((done * 100) / lessons.length),
+    modulesDone,
+  };
 }
 
 export function courseFourResult(answers: Record<string, number>) {

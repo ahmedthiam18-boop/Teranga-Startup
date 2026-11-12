@@ -12,7 +12,14 @@ export function useCourseProgress(
 ) {
   const { session, loading } = useAuth();
   const userId = session?.user.id;
-  const [local, setLocal] = useState<string[]>([]);
+  const identity = userId ?? null;
+  const [local, setLocal] = useState<{ identity: string | null; items: string[] }>({
+    identity,
+    items: [],
+  });
+  // Reset synchronously on identity changes: no previous account's optimistic
+  // completion may appear in the next account or anonymous session.
+  if (local.identity !== identity) setLocal({ identity, items: [] });
   const qc = useQueryClient();
   const fetchFn = useServerFn(getMyCourseProgress);
   const markFn = useServerFn(markMyLessonDone);
@@ -26,14 +33,21 @@ export function useCourseProgress(
     mutationFn: (lessonId: string) => markFn({ data: { courseSlug, lessonId } }),
     onSuccess: () => qc.invalidateQueries({ queryKey: key }),
   });
-  const completed = mergeProgress(order, local, userId ? (saved.data ?? []) : []);
+  const completed = mergeProgress(
+    order,
+    local.identity === identity ? local.items : [],
+    userId ? (saved.data ?? []) : [],
+  );
   return {
     completed,
     synced: !!userId,
     loading: loading || (!!userId && saved.isLoading),
     error: saved.isError || mark.isError,
     markDone(lessonId: string) {
-      setLocal((items) => [...items, lessonId]);
+      setLocal((state) => ({
+        identity,
+        items: [...(state.identity === identity ? state.items : []), lessonId],
+      }));
       if (userId) mark.mutate(lessonId);
     },
   };

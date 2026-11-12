@@ -17,7 +17,7 @@ export const askAssist = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => schema.parse(input))
   .handler(async ({ data }): Promise<AssistReply> => {
     const last = data.messages[data.messages.length - 1];
-    if (last.role !== "user" || last.content.length > ASSIST_LIMITS.maxChars)
+    if (!last || last.role !== "user" || last.content.length > ASSIST_LIMITS.maxChars)
       return { ok: false, error: `Message trop long (${ASSIST_LIMITS.maxChars} caractères maximum).` };
     const apiKey = process.env["LOVABLE_API_KEY"];
     if (!apiKey) return { ok: false, error: "L’assistant IA n’est pas configuré. Utilisez les questions fréquentes." };

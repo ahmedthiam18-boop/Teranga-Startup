@@ -4,8 +4,8 @@ import { readdirSync } from "node:fs";
 
 describe("TERANGA ASSIST knowledge", () => {
   it("matches questions to real topics", () => {
-    expect(matchTopics("J'ai oublié mon mot de passe")[0].id).toBe("compte");
-    expect(matchTopics("suivre ma candidature")[0].id).toBe("candidatures");
+    expect(matchTopics("J'ai oublié mon mot de passe")[0]?.id).toBe("compte");
+    expect(matchTopics("suivre ma candidature")[0]?.id).toBe("candidatures");
     expect(matchTopics("quelle météo demain")).toEqual([]);
   });
   it("only links to existing route files", () => {

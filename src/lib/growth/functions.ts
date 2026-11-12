@@ -110,28 +110,24 @@ export const growthAction = createServerFn({ method: "POST" })
         .upsert({ task_id: data.id, planned_at: data.date }, { onConflict: "task_id" });
       if (result.error) throw new Error(result.error.message);
     } else if (data.action === "metric") {
-      const result = await db
-        .from("growth_metrics")
-        .insert({
-          name: data.name,
-          value: data.value,
-          classification: data.classification,
-          source: data.source,
-          channel: data.channel,
-          measured_at: data.date,
-        });
+      const result = await db.from("growth_metrics").insert({
+        name: data.name,
+        value: data.value,
+        classification: data.classification,
+        source: data.source,
+        channel: data.channel,
+        measured_at: data.date,
+      });
       if (result.error) throw new Error(result.error.message);
     } else {
-      const result = await db
-        .from("growth_settings")
-        .upsert({
-          id: "brand",
-          tone: data.tone,
-          audiences: data.audiences,
-          objectives: data.objectives,
-          updated_by: context.userId,
-          updated_at: new Date().toISOString(),
-        });
+      const result = await db.from("growth_settings").upsert({
+        id: "brand",
+        tone: data.tone,
+        audiences: data.audiences,
+        objectives: data.objectives,
+        updated_by: context.userId,
+        updated_at: new Date().toISOString(),
+      });
       if (result.error) throw new Error(result.error.message);
     }
     return null;

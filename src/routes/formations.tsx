@@ -8,12 +8,14 @@ import { courseThree } from "@/lib/academy-three";
 import { courseFour } from "@/lib/academy-four";
 import { courseFive } from "@/lib/academy-five";
 import { courseSix } from "@/lib/academy-six";
+import { courseSeven } from "@/lib/academy-seven";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
 import businessPlan from "@/assets/business-plan-financial-forecast.jpg";
 import funding from "@/assets/funding-application-senegal.jpg";
 import digitalMarketing from "@/assets/digital-marketing-social-senegal.jpg";
+import salesNegotiation from "@/assets/sales-negotiation-customer-senegal.jpg";
 
 export const Route = createFileRoute("/formations")({
   head: () => ({
@@ -185,6 +187,28 @@ function FormationsPage() {
             <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
               <Link to="/formations/marketing-digital-reseaux-sociaux">
                 Découvrir la formation 6<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </article>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={salesNegotiation}
+            alt="Illustration pédagogique d’une artisane sénégalaise présentant ses paniers à un commerçant lors d’un échange de vente"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 07 · INTERMÉDIAIRE · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseSeven.title}</h3>
+            <p className="text-muted-foreground">{courseSeven.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · 6 exercices corrigés · Quiz final</p>
+            <p className="text-sm text-muted-foreground">
+              Formations 3–6 recommandées · Checklist commerciale et plan d’action sur 30 jours
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/developper-ventes-negocier-fideliser-clients">
+                Découvrir la formation 7<ArrowRight />
               </Link>
             </Button>
           </div>

@@ -101,7 +101,13 @@ export function AcademyCourse() {
             Synthèse et quiz final
           </Button>
           <p className="text-xs text-muted-foreground">
-            Progression et réponses temporaires, perdues si vous quittez ou rechargez la formation.
+            {saved.synced
+              ? saved.error
+                ? "Progression non synchronisée pour le moment. Réessayez plus tard."
+                : saved.loading
+                  ? "Chargement de votre progression…"
+                  : "Leçons terminées enregistrées sur votre compte. Réponses temporaires."
+              : "Progression et réponses temporaires : connectez-vous pour enregistrer les leçons terminées."}{" "}
             Aucun document administratif à saisir.
           </p>
         </aside>

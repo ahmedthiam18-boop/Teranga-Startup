@@ -6,7 +6,10 @@ import { getMyCourseProgress, markMyLessonDone } from "@/lib/learning-progress.f
 import { mergeProgress, type COURSE_SLUGS } from "@/lib/learning-progress";
 
 /** Completed lessons: saved per account when signed in, page-only otherwise. */
-export function useCourseProgress(courseSlug: (typeof COURSE_SLUGS)[number], order: readonly string[]) {
+export function useCourseProgress(
+  courseSlug: (typeof COURSE_SLUGS)[number],
+  order: readonly string[],
+) {
   const { session, loading } = useAuth();
   const userId = session?.user.id;
   const [local, setLocal] = useState<string[]>([]);

@@ -5,7 +5,12 @@ import { COURSE_SLUGS, progressInput } from "./learning-progress";
 
 export const getMyCourseProgress = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ courseSlug: z.enum(COURSE_SLUGS) }).strict().parse(input))
+  .inputValidator((input: unknown) =>
+    z
+      .object({ courseSlug: z.enum(COURSE_SLUGS) })
+      .strict()
+      .parse(input),
+  )
   .handler(async ({ context, data }) => {
     const r = await context.supabase
       .from("learning_progress")
@@ -20,10 +25,12 @@ export const markMyLessonDone = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => progressInput.parse(input))
   .handler(async ({ context, data }) => {
-    const r = await context.supabase.from("learning_progress").upsert(
-      { user_id: context.userId, course_slug: data.courseSlug, lesson_id: data.lessonId },
-      { onConflict: "user_id,course_slug,lesson_id", ignoreDuplicates: true },
-    );
+    const r = await context.supabase
+      .from("learning_progress")
+      .upsert(
+        { user_id: context.userId, course_slug: data.courseSlug, lesson_id: data.lessonId },
+        { onConflict: "user_id,course_slug,lesson_id", ignoreDuplicates: true },
+      );
     if (r.error) throw new Error("Progression non enregistrée.");
     return { ok: true };
   });

@@ -125,8 +125,13 @@ export function AcademyOneCourse() {
             Quiz final
           </Button>
           <p className="text-xs text-muted-foreground">
-            Progression, exercices et réponses temporaires : ils sont perdus à la fermeture ou au
-            rechargement. Aucune sauvegarde sur votre compte.
+            {saved.synced
+              ? saved.error
+                ? "Progression non synchronisée pour le moment. Réessayez plus tard."
+                : saved.loading
+                  ? "Chargement de votre progression…"
+                  : "Leçons terminées enregistrées sur votre compte. Exercices et réponses restent temporaires."
+              : "Progression, exercices et réponses temporaires : connectez-vous pour enregistrer les leçons terminées."}
           </p>
         </aside>
         <article

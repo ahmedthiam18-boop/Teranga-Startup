@@ -8,6 +8,7 @@ export const COURSE_SLUGS = [
   "rechercher-financement-preparer-dossier",
   "marketing-digital-reseaux-sociaux",
   "developper-ventes-negocier-fideliser-clients",
+  "gerer-entreprise-quotidien-organisation-pilotage",
 ] as const;
 export const progressInput = z
   .object({

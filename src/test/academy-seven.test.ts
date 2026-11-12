@@ -50,8 +50,17 @@ describe("Formation 7 — règles pédagogiques et progression", () => {
     ]);
     const old = earlier.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.id)));
     expect(ids.filter((id) => old.includes(id))).toEqual([]);
-    expect(COURSE_SLUGS).toHaveLength(7);
-    expect(new Set(COURSE_SLUGS).size).toBe(7);
+    const previousSlugs = COURSE_SLUGS.slice(0, 7);
+    expect(previousSlugs).toEqual([
+      "de-lidee-au-projet-entrepreneurial",
+      "creer-formaliser-entreprise-senegal",
+      "etude-de-marche-strategie-commerciale",
+      "business-plan-previsionnel-financier",
+      "rechercher-financement-preparer-dossier",
+      "marketing-digital-reseaux-sociaux",
+      "developper-ventes-negocier-fideliser-clients",
+    ]);
+    expect(new Set(previousSlugs).size).toBe(7);
   });
   it("accepte le nouveau slug dans le mécanisme existant", () => {
     expect(

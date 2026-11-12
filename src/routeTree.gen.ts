@@ -37,6 +37,7 @@ import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from '
 import { Route as FormationsDeLideeAuProjetEntrepreneurialRouteImport } from './routes/formations_.de-lidee-au-projet-entrepreneurial'
 import { Route as FormationsDevelopperVentesNegocierFideliserClientsRouteImport } from './routes/formations_.developper-ventes-negocier-fideliser-clients'
 import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from './routes/formations_.etude-de-marche-strategie-commerciale'
+import { Route as FormationsGererEntrepriseQuotidienOrganisationPilotageRouteImport } from './routes/formations_.gerer-entreprise-quotidien-organisation-pilotage'
 import { Route as FormationsMarketingDigitalReseauxSociauxRouteImport } from './routes/formations_.marketing-digital-reseaux-sociaux'
 import { Route as FormationsRechercherFinancementPreparerDossierRouteImport } from './routes/formations_.rechercher-financement-preparer-dossier'
 import { Route as OpportunitesIndexRouteImport } from './routes/opportunites.index'
@@ -194,6 +195,12 @@ const FormationsEtudeDeMarcheStrategieCommercialeRoute =
     path: '/formations/etude-de-marche-strategie-commerciale',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FormationsGererEntrepriseQuotidienOrganisationPilotageRoute =
+  FormationsGererEntrepriseQuotidienOrganisationPilotageRouteImport.update({
+    id: '/formations_/gerer-entreprise-quotidien-organisation-pilotage',
+    path: '/formations/gerer-entreprise-quotidien-organisation-pilotage',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FormationsMarketingDigitalReseauxSociauxRoute =
   FormationsMarketingDigitalReseauxSociauxRouteImport.update({
     id: '/formations_/marketing-digital-reseaux-sociaux',
@@ -266,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/developper-ventes-negocier-fideliser-clients': typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations/gerer-entreprise-quotidien-organisation-pilotage': typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
@@ -303,6 +311,7 @@ export interface FileRoutesByTo {
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations/developper-ventes-negocier-fideliser-clients': typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations/gerer-entreprise-quotidien-organisation-pilotage': typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
@@ -342,6 +351,7 @@ export interface FileRoutesById {
   '/formations_/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   '/formations_/developper-ventes-negocier-fideliser-clients': typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   '/formations_/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  '/formations_/gerer-entreprise-quotidien-organisation-pilotage': typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   '/formations_/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations_/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
   '/opportunites/$id': typeof OpportunitesIdRoute
@@ -381,6 +391,7 @@ export interface FileRouteTypes {
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/developper-ventes-negocier-fideliser-clients'
     | '/formations/etude-de-marche-strategie-commerciale'
+    | '/formations/gerer-entreprise-quotidien-organisation-pilotage'
     | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/formations/de-lidee-au-projet-entrepreneurial'
     | '/formations/developper-ventes-negocier-fideliser-clients'
     | '/formations/etude-de-marche-strategie-commerciale'
+    | '/formations/gerer-entreprise-quotidien-organisation-pilotage'
     | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
@@ -456,6 +468,7 @@ export interface FileRouteTypes {
     | '/formations_/de-lidee-au-projet-entrepreneurial'
     | '/formations_/developper-ventes-negocier-fideliser-clients'
     | '/formations_/etude-de-marche-strategie-commerciale'
+    | '/formations_/gerer-entreprise-quotidien-organisation-pilotage'
     | '/formations_/marketing-digital-reseaux-sociaux'
     | '/formations_/rechercher-financement-preparer-dossier'
     | '/opportunites/$id'
@@ -486,6 +499,7 @@ export interface RootRouteChildren {
   FormationsDeLideeAuProjetEntrepreneurialRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRoute
   FormationsDevelopperVentesNegocierFideliserClientsRoute: typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   FormationsEtudeDeMarcheStrategieCommercialeRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
+  FormationsGererEntrepriseQuotidienOrganisationPilotageRoute: typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRoute
   FormationsMarketingDigitalReseauxSociauxRoute: typeof FormationsMarketingDigitalReseauxSociauxRoute
   FormationsRechercherFinancementPreparerDossierRoute: typeof FormationsRechercherFinancementPreparerDossierRoute
   OpportunitesIdRoute: typeof OpportunitesIdRoute
@@ -693,6 +707,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/gerer-entreprise-quotidien-organisation-pilotage': {
+      id: '/formations_/gerer-entreprise-quotidien-organisation-pilotage'
+      path: '/formations/gerer-entreprise-quotidien-organisation-pilotage'
+      fullPath: '/formations/gerer-entreprise-quotidien-organisation-pilotage'
+      preLoaderRoute: typeof FormationsGererEntrepriseQuotidienOrganisationPilotageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/formations_/marketing-digital-reseaux-sociaux': {
       id: '/formations_/marketing-digital-reseaux-sociaux'
       path: '/formations/marketing-digital-reseaux-sociaux'
@@ -808,6 +829,8 @@ const rootRouteChildren: RootRouteChildren = {
     FormationsDevelopperVentesNegocierFideliserClientsRoute,
   FormationsEtudeDeMarcheStrategieCommercialeRoute:
     FormationsEtudeDeMarcheStrategieCommercialeRoute,
+  FormationsGererEntrepriseQuotidienOrganisationPilotageRoute:
+    FormationsGererEntrepriseQuotidienOrganisationPilotageRoute,
   FormationsMarketingDigitalReseauxSociauxRoute:
     FormationsMarketingDigitalReseauxSociauxRoute,
   FormationsRechercherFinancementPreparerDossierRoute:

@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/teranga/Header";
 import { Footer } from "@/components/teranga/Footer";
 import { Toaster } from "@/components/ui/sonner";
+import { AssistWidget } from "@/components/teranga/AssistWidget";
 import { AuthProvider } from "@/lib/auth";
 
 function NotFoundComponent() {
@@ -125,6 +126,7 @@ function RootComponent() {
         </main>
         <Footer />
         <Toaster />
+        <AssistWidget />
       </AuthProvider>
     </QueryClientProvider>
   );

@@ -51,8 +51,17 @@ describe("Formation 8 — règles pédagogiques et progression", () => {
     ]);
     const oldIds = old.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.id)));
     expect(ids.filter((id) => oldIds.includes(id))).toEqual([]);
-    expect(COURSE_SLUGS).toHaveLength(8);
-    expect(new Set(COURSE_SLUGS).size).toBe(8);
+    expect(COURSE_SLUGS.slice(0, 8)).toEqual([
+      "de-lidee-au-projet-entrepreneurial",
+      "creer-formaliser-entreprise-senegal",
+      "etude-de-marche-strategie-commerciale",
+      "business-plan-previsionnel-financier",
+      "rechercher-financement-preparer-dossier",
+      "marketing-digital-reseaux-sociaux",
+      "developper-ventes-negocier-fideliser-clients",
+      "gerer-entreprise-quotidien-organisation-pilotage",
+    ]);
+    expect(new Set(COURSE_SLUGS).size).toBe(COURSE_SLUGS.length);
   });
   it("accepte le huitième slug dans la progression existante", () => {
     expect(

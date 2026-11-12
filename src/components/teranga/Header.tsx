@@ -73,23 +73,23 @@ export function Header() {
             <RotateCw className="h-4 w-4" />
           </Button>
         )}
-        {showAdmin && !mobile && (
-          actionTooltip(false, "Administration", <Button
-            asChild
-            variant="ghost"
-            size="icon"
-          >
-            <Link
-              to="/growth"
-              search={{ view: "overview" }}
-              onClick={() => setOpen(false)}
-              aria-label="Administration"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              <span className="sr-only">Administration</span>
-            </Link>
-          </Button>)
-        )}
+        {showAdmin &&
+          !mobile &&
+          actionTooltip(
+            false,
+            "Administration",
+            <Button asChild variant="ghost" size="icon">
+              <Link
+                to="/growth"
+                search={{ view: "overview" }}
+                onClick={() => setOpen(false)}
+                aria-label="Administration"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                <span className="sr-only">Administration</span>
+              </Link>
+            </Button>,
+          )}
         <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
           <Link
             to="/notifications"
@@ -107,25 +107,29 @@ export function Header() {
             )}
           </Link>
         </Button>
-        {actionTooltip(mobile, "Mon espace", <Button
-          asChild
-          variant={mobile ? "outline" : "ghost"}
-          size={mobile ? "default" : "icon"}
-        >
-          <Link to="/dashboard" aria-label="Mon espace" onClick={() => setOpen(false)}>
-            <User className="h-4 w-4" />
-            {mobile && "Mon espace"}
-          </Link>
-        </Button>)}
-        {actionTooltip(mobile, "Déconnexion", <Button
-          variant="outline"
-          size={mobile ? "default" : "icon"}
-          aria-label="Déconnexion"
-          onClick={signOut}
-        >
-          <LogOut className="h-4 w-4" />
-          {mobile && "Déconnexion"}
-        </Button>)}
+        {actionTooltip(
+          mobile,
+          "Mon espace",
+          <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
+            <Link to="/dashboard" aria-label="Mon espace" onClick={() => setOpen(false)}>
+              <User className="h-4 w-4" />
+              {mobile && "Mon espace"}
+            </Link>
+          </Button>,
+        )}
+        {actionTooltip(
+          mobile,
+          "Déconnexion",
+          <Button
+            variant="outline"
+            size={mobile ? "default" : "icon"}
+            aria-label="Déconnexion"
+            onClick={signOut}
+          >
+            <LogOut className="h-4 w-4" />
+            {mobile && "Déconnexion"}
+          </Button>,
+        )}
       </>
     ) : (
       <>

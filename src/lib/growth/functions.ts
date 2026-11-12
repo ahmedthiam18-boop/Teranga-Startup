@@ -100,13 +100,11 @@ export const growthAction = createServerFn({ method: "POST" })
         throw new Error(
           "Pause fournisseur : accès ou crédits à rétablir avant reprise. Aucune nouvelle tentative automatique.",
         );
-      const result = await db
-        .from("growth_settings")
-        .upsert({
-          id: "brand",
-          ai_pause_reason: data.paused ? "Pause manuelle du CEO" : null,
-          updated_by: context.userId,
-        });
+      const result = await db.from("growth_settings").upsert({
+        id: "brand",
+        ai_pause_reason: data.paused ? "Pause manuelle du CEO" : null,
+        updated_by: context.userId,
+      });
       if (result.error) throw new Error(result.error.message);
     } else if (data.action === "decide" || data.action === "review") {
       const d = decisionSchema.parse(data);

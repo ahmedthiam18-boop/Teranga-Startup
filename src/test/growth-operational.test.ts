@@ -12,7 +12,7 @@ vi.mock("@tanstack/react-start", () => ({
         validate = fn;
         return builder;
       },
-      handler: (fn: (args: unknown) => Promise<unknown>) => (args: { data: unknown }) =>
+      handler: (fn: (args: unknown) => Promise<unknown>) => async (args: { data: unknown }) =>
         fn({
           data: validate(args.data),
           context: { userId: "owner", supabase: { rpc: state.rpc, from: state.from } },

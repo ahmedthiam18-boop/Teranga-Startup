@@ -1,47 +1,52 @@
-# Audit TERANGA STARTUP et plan de finition (budget 100 crédits)
+# Audit TERANGA STARTUP et plan de finition (100 crédits)
 
-Audit en lecture seule, 12 nov. 2026. Exécuté : 188/188 tests réussis (24 fichiers), TypeScript 0 erreur, lint 0 erreur bloquante mais 1 451 erreurs de mise en forme automatique et des avertissements « fast refresh ». Base de données : 3 comptes, 0 opportunité, 0 candidature, 7 organisations (toutes en brouillon, 0 publiée), 0 proposition, aucun espace de stockage de fichiers.
+Audit en lecture seule, 12 nov. 2026. Ce qui a été lancé : 188/188 tests réussis (24 fichiers) et TypeScript sans erreur. Le lint ne signale aucune erreur de fond, mais 1 451 erreurs de mise en forme corrigeables automatiquement et des avertissements « fast refresh ». Base de données : 3 comptes, 0 opportunité, 0 candidature, 7 organisations (toutes en brouillon, aucune publiée), 0 proposition, aucun stockage de fichiers. Aucun domaine ni email configuré ; rien n'est publié.
 
 ## État par domaine
 
-| # | Domaine | Statut | Détail |
-|---|---|---|---|
-| 1 | En-tête et navigation | Terminé et vérifié | Header.tsx : icônes seules dès 1024 px, menu mobile ; captures 1024 à 1920 et 390 px, 7 tests. |
-| 2 | Visiteur, inscription/connexion, profil, tableau de bord | Présent, à vérifier | connexion, inscription, mot-de-passe-oublie, reset-password, profil, dashboard. Pas encore d'inscription réelle de bout en bout, ni d'enregistrement de profil relu, ni de test entre deux comptes. |
-| 3 | Opportunités, favoris, candidatures | Présent, bloqué par l'absence de données | opportunites.index/$id, favoris, mes-candidatures, admin, admin-candidatures. Aucune opportunité réelle publiée, donc parcours complet non testé. Pièces jointes : **absentes** (aucun stockage privé). |
-| 4 | Alertes et échéances | Présent, à vérifier | notifications, synchronisation quotidienne à 06:00 (Dakar) active ; aucune alerte réelle générée. Pas d'email/push (aucun domaine email). |
-| 5 | Annuaire et modération | Incomplet | ecosysteme, admin-annuaire, proposer-structure. La migration des propositions publiques est appliquée, mais les tests et la vérification navigateur de la modération restent ouverts (roadmap). Les 7 fiches sont en brouillon : la source de chacune reste à confirmer par vous. |
-| 6 | Formations | Formations 1 et 2 : terminées et vérifiées. Catalogue 3 à 10 : **absent**. Progression : **incomplète** | La progression ne survit pas au rechargement (aucune sauvegarde par compte). Quiz de la formation 2 non soumis en navigateur. |
-| 7 | Ressources, guides, modèles | Absent | ressources.tsx affiche « Bientôt disponible ». |
-| 8 | À propos et contact | Absent | a-propos.tsx affiche « Bientôt disponible » ; aucune coordonnée réelle fournie. Actualités : également « Bientôt disponible ». |
-| 9 | TERANGA GROWTH AI | Présent, à vérifier | growth.tsx : génération IA réelle côté serveur, validation humaine, journal. Réseaux sociaux non connectés (volontairement) ; bouton IA et cycle d'approbation non testés dans l'interface. |
-| 10 | TERANGA ASSIST (chatbot) | Absent | Aucun code. Il manque l'interface de conversation, la fonction serveur IA, des réponses fondées uniquement sur les contenus réels du site, des limites d'usage et une mention claire de ses limites. |
-| 11 | Admin, rôles, sécurité | Présent, à vérifier | Rôle admin via has_role ; protections et accès restreints aux propriétaires sur toutes les tables. Refus d'un non-admin et cloisonnement entre deux comptes jamais testés en session réelle. Startups et Investisseur : pages de démonstration étiquetées. Analyse de sécurité non relancée. |
-
-## Ce qui nécessite une action de votre part
-- **Données réelles** : au moins une opportunité officielle (source, lien, date) à publier vous-même, et la confirmation des sources des 7 fiches de l'annuaire.
-- **Contenus institutionnels** : texte de présentation, email ou téléphone de contact, mentions légales. Je n'en inventerai aucun.
-- **Compte de test** : autoriser la création d'un second compte non-admin pour les tests de cloisonnement.
-- **Pièces jointes** : accord pour créer un stockage privé de fichiers (types de fichiers, taille maximale).
-- **Formations 3 à 10** : les titres voulus. Sinon, le catalogue n'affichera que celles qui existent.
-
-## Lots proposés (estimations indicatives)
-
-| Lot | Contenu | Crédits |
+| Domaine | Statut | Détail |
 |---|---|---|
-| 1 | Clôturer la modération de l'annuaire (tests, navigateur admin/visiteur), corriger la mise en forme automatique | 8 |
-| 2 | Sauvegarde de la progression des formations par compte (base + protections), reprise de lecture, test du quiz de la formation 2 | 12 |
-| 3 | Pages Ressources (guides et modèles issus du contenu existant, liens officiels déjà vérifiés) et À propos, avec emplacements de contact signalés « à compléter » | 10 |
-| 4 | TERANGA ASSIST : chatbot côté serveur, réponses limitées aux pages et formations du site, accessible et responsive | 18 |
-| 5 | Pièces jointes privées aux candidatures (stockage, règles d'accès, validation des fichiers), après votre accord | 14 |
-| 6 | Vérification de bout en bout avec un second compte : inscription, profil, favoris, candidature, décision admin, alerte, cloisonnement ; analyse de sécurité | 12 |
-| 7 | Catalogue 3 à 10, selon les titres que vous fournirez | 8 |
-| Marge | Corrections et imprévus | 18 |
+| En-tête et navigation | Terminé et vérifié | Header.tsx : captures de 1024 à 1920 px et à 390 px, 7 tests. |
+| Visiteur, inscription, connexion, profil | Présent, non testé de bout en bout | connexion, inscription, mot-de-passe-oublie, reset-password, profil. Aucun enregistrement réel relu, aucun test entre deux comptes. |
+| Diagnostic | Présent, non testé en réel | /diagnostic : la sauvegarde et la reprise n'ont jamais été vérifiées avec des données. |
+| Tableau de bord | Présent, à vérifier | /dashboard : seul l'état vide a été vérifié. |
+| Opportunités, favoris, candidatures | Présents, bloqués faute de données | opportunites, favoris, mes-candidatures, admin, admin-candidatures : aucune opportunité réelle publiée. |
+| Pièces jointes | Absentes | Aucun stockage privé de fichiers. |
+| Alertes et échéances | Présentes, non testées en réel | /notifications et synchronisation quotidienne à 06:00 (heure de Dakar) active. Pas d'email ni de notification push. |
+| Annuaire, modération, formulaire public | Incomplet | ecosysteme, admin-annuaire, proposer-structure. Le formulaire public et la modération (tests, navigateur) ne sont pas vérifiés. Les sources des 7 brouillons restent à confirmer par vous. |
+| TERANGA GROWTH AI | Présent, à vérifier | Génération IA réelle et validation humaine en place. Le bouton IA et le circuit d'approbation n'ont pas été testés dans l'interface. Aucun réseau social connecté (volontaire). |
+| Formations 1 et 2 | Terminées et vérifiées | Quiz de la formation 2 non soumis dans le navigateur. La progression est perdue au rechargement. |
+| Formations 3 à 10 | Absentes | |
+| Ressources, À propos, Actualités | Absents | Pages « Bientôt disponible ». Aucune coordonnée réelle fournie. |
+| TERANGA ASSIST | Absent | Il manque tout : la fenêtre de discussion, la fonction IA côté serveur, des réponses limitées aux contenus du site et la mention de ses limites. |
+| Données de démonstration | Encore présentes, étiquetées | Pages Startups et Investisseur, aperçus de l'accueil. |
+| Rôles et sécurité | Présents, à vérifier | Rôle admin vérifié côté serveur, règles d'accès en place sur toutes les tables. Refus d'un non-admin et cloisonnement entre comptes jamais testés en session réelle ; analyse de sécurité non relancée. |
 
-Total : 100. Ordre recommandé : 1 → 2 → 3 → 4 → 6 → 5 → 7. Les lots 5 et 7 attendent vos réponses. Actualités reste hors budget tant qu'aucune source réelle n'existe.
+## Ce qui dépend de vous
+- **Opportunités :** au moins une opportunité officielle à publier (source, lien, date).
+- **Annuaire :** la confirmation des sources des 7 brouillons.
+- **À propos :** le texte de présentation et les coordonnées réelles.
+- **Tests :** l'accord pour créer un second compte de test, non administrateur.
+- **Pièces jointes :** l'accord pour un stockage privé (types de fichiers, taille maximale).
+- **Formations 3 à 10 :** les titres voulus.
+- **Lancement :** votre feu vert pour publier.
+
+## Lots (total 86 crédits + 14 de réserve)
+
+| Lot | Zones | Résultat attendu | Dépendance | Tests | Crédits |
+|---|---|---|---|---|---|
+| 1. Clôture annuaire et nettoyage | ProposalModeration, admin-annuaire, proposer-structure, mise en forme automatique | Formulaire public et modération vérifiés ; lint propre | aucune | test des propositions, navigateur visiteur et admin | 8 |
+| 2. Progression des formations | nouvelle table de progression, composants des formations | Progression sauvegardée par compte et reprise de lecture | aucune | test des règles, navigateur 1280/390, quiz formation 2 | 12 |
+| 3. Ressources et À propos | ressources.tsx, a-propos.tsx | Guides et modèles tirés des formations, liens officiels déjà vérifiés, contacts marqués « à compléter » | vos textes et contacts | navigateur | 9 |
+| 4. TERANGA ASSIST | fonction IA côté serveur, fenêtre de discussion | Oriente vers les pages et formations existantes, sans données privées | Lovable AI déjà disponible | tests refus et erreurs, navigateur | 16 |
+| 5. Parcours complet et sécurité | corrections seulement si besoin | Tout le parcours testé avec deux comptes ; analyse de sécurité | second compte, une opportunité réelle | navigateur, lectures en base | 12 |
+| 6. Pièces jointes privées | stockage, mes-candidatures, admin-candidatures | Fichiers visibles seulement par le candidat et l'admin | votre accord | tests de validation et d'accès | 14 |
+| 7. Catalogue 3 à 10 | formations.tsx, academy.ts | Cartes « en préparation », sans contenu inventé | vos titres | 1 test | 5 |
+| 8. Préparation du lancement | titres et descriptions des pages, contrôle final | Prêt à publier, sur votre accord uniquement | votre feu vert | build, navigateur | 10 |
+
+Ordre : 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8. Pour économiser, on peut traiter 1 et 2 dans une même demande, puis 3 et 7 ensemble. Actualités reste hors budget tant qu'il n'y a pas de source réelle. Aucun lot ne publie ni ne déploie.
 
 ## Détails techniques
-- Progression des formations : table propriétaire `learning_progress (user_id, course_slug, lesson_id, completed_at)`, protections propriétaire, fonction serveur authentifiée ; le visiteur garde l'état temporaire de la page.
-- Assist : createServerFn appelant le Lovable AI Gateway, contexte construit à partir de `academy*.ts` et des textes des pages, sans données privées, limite de longueur et gestion des erreurs 429/402.
-- Pièces jointes : bucket privé, chemins `user_id/application_id/`, règles d'accès stockage propriétaire + admin, liens signés.
-- Rien n'est publié ni déployé dans aucun lot.
+- Progression : table `learning_progress (user_id, course_slug, lesson_id, completed_at)`, règles d'accès propriétaire, fonction serveur authentifiée.
+- Assist : createServerFn + Lovable AI Gateway, contexte issu de `academy*.ts` et des textes des pages, gestion des erreurs 429/402.
+- Pièces jointes : bucket privé, chemins `user_id/application_id/`, règles propriétaire + admin, liens signés.

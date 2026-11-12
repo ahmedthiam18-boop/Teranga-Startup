@@ -84,34 +84,44 @@ export function Header() {
                 search={{ view: "overview" }}
                 onClick={() => setOpen(false)}
                 aria-label="Administration"
+                title="Administration"
               >
                 <ShieldCheck className="h-4 w-4" />
                 <span className="sr-only">Administration</span>
               </Link>
             </Button>,
           )}
-        <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
-          <Link
-            to="/notifications"
-            onClick={() => setOpen(false)}
-            aria-label={unread ? `Mes alertes, ${unread} non lue(s)` : "Mes alertes"}
-            title="Mes alertes"
-            className="relative"
-          >
-            <Bell className="h-4 w-4" />
-            {mobile && "Mes alertes"}
-            {unread > 0 && (
-              <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sunset px-1 text-center text-[10px] font-bold leading-5 text-primary-foreground">
-                {unread > 99 ? "99+" : unread}
-              </span>
-            )}
-          </Link>
-        </Button>
+        {actionTooltip(
+          mobile,
+          "Notifications",
+          <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
+            <Link
+              to="/notifications"
+              onClick={() => setOpen(false)}
+              aria-label={unread ? `Notifications, ${unread} non lue(s)` : "Notifications"}
+              title="Notifications"
+              className="relative"
+            >
+              <Bell className="h-4 w-4" />
+              {mobile && "Mes alertes"}
+              {unread > 0 && (
+                <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sunset px-1 text-center text-[10px] font-bold leading-5 text-primary-foreground">
+                  {unread > 99 ? "99+" : unread}
+                </span>
+              )}
+            </Link>
+          </Button>,
+        )}
         {actionTooltip(
           mobile,
           "Mon espace",
           <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
-            <Link to="/dashboard" aria-label="Mon espace" onClick={() => setOpen(false)}>
+            <Link
+              to="/dashboard"
+              aria-label="Mon espace"
+              title="Mon espace"
+              onClick={() => setOpen(false)}
+            >
               <User className="h-4 w-4" />
               {mobile && "Mon espace"}
             </Link>
@@ -124,6 +134,7 @@ export function Header() {
             variant="outline"
             size={mobile ? "default" : "icon"}
             aria-label="Déconnexion"
+            title="Déconnexion"
             onClick={signOut}
           >
             <LogOut className="h-4 w-4" />
@@ -148,30 +159,30 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 xl:flex xl:flex-nowrap xl:max-w-[96rem] xl:px-4 2xl:px-8">
-        <div className="min-w-0 xl:shrink-0 xl:[&>a]:gap-2 xl:[&>a>span:first-child]:h-8 xl:[&>a>span:first-child]:w-8 xl:[&>a>span:last-child]:text-base 2xl:[&>a]:gap-2.5 2xl:[&>a>span:first-child]:h-9 2xl:[&>a>span:first-child]:w-9 2xl:[&>a>span:last-child]:text-lg">
+      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 lg:flex lg:flex-nowrap lg:gap-2 lg:px-4 xl:gap-4 xl:max-w-[96rem] 2xl:px-8">
+        <div className="min-w-0 lg:shrink-0 lg:[&>a>span:last-child]:sr-only xl:[&>a>span:last-child]:not-sr-only xl:[&>a]:gap-2 xl:[&>a>span:first-child]:h-8 xl:[&>a>span:first-child]:w-8 xl:[&>a>span:last-child]:text-base 2xl:[&>a]:gap-2.5 2xl:[&>a>span:first-child]:h-9 2xl:[&>a>span:first-child]:w-9 2xl:[&>a>span:last-child]:text-lg">
           <Logo />
         </div>
-        <nav className="hidden shrink-0 flex-nowrap items-center gap-1 xl:flex">
+        <nav className="hidden shrink-0 flex-nowrap items-center gap-0.5 lg:flex xl:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition hover:text-primary"
+              className="whitespace-nowrap rounded-full px-2 py-2 text-sm xl:px-3 font-medium text-muted-foreground transition hover:text-primary"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden shrink-0 flex-nowrap items-center gap-2 whitespace-nowrap xl:flex">
+        <div className="hidden shrink-0 flex-nowrap items-center gap-1 whitespace-nowrap lg:flex xl:gap-2">
           <TooltipProvider delayDuration={200}>{actions(false)}</TooltipProvider>
         </div>
         <Button
           variant="ghost"
           size="icon"
-          className="shrink-0 xl:hidden"
+          className="shrink-0 lg:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
           aria-expanded={open}
@@ -180,7 +191,7 @@ export function Header() {
         </Button>
       </div>
       {showAdmin && (
-        <div className="container-page border-t py-2 xl:hidden">
+        <div className="container-page border-t py-2 lg:hidden">
           <Button asChild variant="ghost" className="w-full justify-start">
             <Link
               to="/growth"
@@ -195,7 +206,7 @@ export function Header() {
         </div>
       )}
       {open && (
-        <div className="border-t bg-background xl:hidden">
+        <div className="border-t bg-background lg:hidden">
           <nav className="container-page flex flex-col gap-1 py-4">
             {NAV.map((n) => (
               <Link

@@ -5,6 +5,7 @@ export const COURSE_SLUGS = [
   "creer-formaliser-entreprise-senegal",
   "etude-de-marche-strategie-commerciale",
   "business-plan-previsionnel-financier",
+  "rechercher-financement-preparer-dossier",
 ] as const;
 export const progressInput = z
   .object({

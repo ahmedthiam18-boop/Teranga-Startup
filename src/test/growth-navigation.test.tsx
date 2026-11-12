@@ -8,7 +8,10 @@ vi.mock("@tanstack/react-start", () => ({ useServerFn: () => vi.fn() }));
 vi.mock("@/lib/growth/functions", () => ({ getGrowth: vi.fn(), growthAction: vi.fn() }));
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({}),
-  useQuery: () => ({ data: { tasks: [], calendar: [], approvals: [], audit: [], counts: null }, isPending: false }),
+  useQuery: () => ({
+    data: { tasks: [], calendar: [], approvals: [], audit: [], counts: null },
+    isPending: false,
+  }),
 }));
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(),
@@ -25,13 +28,19 @@ afterEach(() => {
 describe("Administration directory navigation permissions", () => {
   it("offers the existing directory route to a confirmed admin", () => {
     render(<GrowthWorkspace />);
-    expect(screen.getByRole("link", { name: "Gestion de l’annuaire" })).toHaveAttribute("href", "/admin-annuaire");
+    expect(screen.getByRole("link", { name: "Gestion de l’annuaire" })).toHaveAttribute(
+      "href",
+      "/admin-annuaire",
+    );
   });
-  it.each([false, undefined])("does not expose directory management without admin confirmation: %s", (data) => {
-    role.data = data;
-    render(<GrowthWorkspace />);
-    expect(screen.queryByRole("link", { name: "Gestion de l’annuaire" })).toBeNull();
-  });
+  it.each([false, undefined])(
+    "does not expose directory management without admin confirmation: %s",
+    (data) => {
+      role.data = data;
+      render(<GrowthWorkspace />);
+      expect(screen.queryByRole("link", { name: "Gestion de l’annuaire" })).toBeNull();
+    },
+  );
   it("does not expose directory management while checking permissions", () => {
     role.isPending = true;
     render(<GrowthWorkspace />);

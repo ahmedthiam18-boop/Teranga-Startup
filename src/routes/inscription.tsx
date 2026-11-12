@@ -14,7 +14,11 @@ export const Route = createFileRoute("/inscription")({
   head: () => ({
     meta: [
       { title: "Créer un compte — TERANGA STARTUP" },
-      { name: "description", content: "Créez votre compte entrepreneur, startup, investisseur ou partenaire sur TERANGA STARTUP." },
+      {
+        name: "description",
+        content:
+          "Créez votre compte entrepreneur, startup, investisseur ou partenaire sur TERANGA STARTUP.",
+      },
       { property: "og:title", content: "Créer un compte — TERANGA STARTUP" },
       { property: "og:description", content: "Rejoignez l'écosystème entrepreneurial sénégalais." },
     ],
@@ -27,49 +31,118 @@ function InscriptionPage() {
   const { session } = useAuth();
   const [err, setErr] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<SignUpInput>({ resolver: zodResolver(signUpSchema), defaultValues: { role: "entrepreneur", phone: "" } });
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignUpInput>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: { role: "entrepreneur", phone: "" },
+  });
 
-  useEffect(() => { if (session) navigate({ to: "/dashboard", replace: true }); }, [session, navigate]);
+  useEffect(() => {
+    if (session) navigate({ to: "/dashboard", replace: true });
+  }, [session, navigate]);
 
   const onSubmit = handleSubmit(async (d) => {
     setErr(null);
     const { data, error } = await supabase.auth.signUp({
       email: d.email,
       password: d.password,
-      options: { emailRedirectTo: `${window.location.origin}/dashboard`, data: { full_name: d.fullName, phone: d.phone, role: d.role } },
+      options: {
+        emailRedirectTo: `${window.location.origin}/dashboard`,
+        data: { full_name: d.fullName, phone: d.phone, role: d.role },
+      },
     });
     if (error) return setErr(authErrorFr(error.message));
-    if (data.user && data.user.identities?.length === 0) return setErr("Un compte existe déjà avec cet email.");
+    if (data.user && data.user.identities?.length === 0)
+      return setErr("Un compte existe déjà avec cet email.");
     if (!data.session) setSentTo(d.email);
   });
 
   return (
     <>
-      <PageHeader eyebrow="Compte" title="Créer un compte" description="Informer. Former. Orienter. Connecter." />
+      <PageHeader
+        eyebrow="Compte"
+        title="Créer un compte"
+        description="Informer. Former. Orienter. Connecter."
+      />
       <section className="container-page py-12">
         <AuthCard>
           {sentTo ? (
             <div className="text-center" role="status">
               <MailCheck className="mx-auto h-12 w-12 text-primary" />
               <h2 className="mt-4 text-2xl font-semibold">Vérifiez votre email</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Un lien de confirmation a été envoyé à <strong>{sentTo}</strong>. Cliquez dessus pour activer votre compte, puis connectez-vous.</p>
-              <Button asChild className="mt-6"><Link to="/connexion">Aller à la connexion</Link></Button>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Un lien de confirmation a été envoyé à <strong>{sentTo}</strong>. Cliquez dessus
+                pour activer votre compte, puis connectez-vous.
+              </p>
+              <Button asChild className="mt-6">
+                <Link to="/connexion">Aller à la connexion</Link>
+              </Button>
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit} className="grid gap-4">
               <FormError message={err} />
               <Field label="Je suis" error={errors.role?.message}>
-                <select className={inputCls} {...register("role")}>{ROLES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}</select>
+                <select className={inputCls} {...register("role")}>
+                  {ROLES.map((r) => (
+                    <option key={r.value} value={r.value}>
+                      {r.label}
+                    </option>
+                  ))}
+                </select>
               </Field>
-              <Field label="Nom complet" error={errors.fullName?.message}><input autoComplete="name" className={inputCls} {...register("fullName")} /></Field>
-              <Field label="Email" error={errors.email?.message}><input type="email" autoComplete="email" className={inputCls} {...register("email")} /></Field>
-              <Field label="Téléphone (facultatif)" error={errors.phone?.message}><input autoComplete="tel" placeholder="+221 77 123 45 67" className={inputCls} {...register("phone")} /></Field>
+              <Field label="Nom complet" error={errors.fullName?.message}>
+                <input autoComplete="name" className={inputCls} {...register("fullName")} />
+              </Field>
+              <Field label="Email" error={errors.email?.message}>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  className={inputCls}
+                  {...register("email")}
+                />
+              </Field>
+              <Field label="Téléphone (facultatif)" error={errors.phone?.message}>
+                <input
+                  autoComplete="tel"
+                  placeholder="+221 77 123 45 67"
+                  className={inputCls}
+                  {...register("phone")}
+                />
+              </Field>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Mot de passe" hint="8 caractères minimum" error={errors.password?.message}><input type="password" autoComplete="new-password" className={inputCls} {...register("password")} /></Field>
-                <Field label="Confirmer" error={errors.confirm?.message}><input type="password" autoComplete="new-password" className={inputCls} {...register("confirm")} /></Field>
+                <Field
+                  label="Mot de passe"
+                  hint="8 caractères minimum"
+                  error={errors.password?.message}
+                >
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    className={inputCls}
+                    {...register("password")}
+                  />
+                </Field>
+                <Field label="Confirmer" error={errors.confirm?.message}>
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    className={inputCls}
+                    {...register("confirm")}
+                  />
+                </Field>
               </div>
-              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>{isSubmitting ? "Création…" : "Créer mon compte"}</Button>
-              <p className="text-center text-sm text-muted-foreground">Déjà inscrit ? <Link to="/connexion" className="font-semibold text-primary hover:underline">Se connecter</Link></p>
+              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? "Création…" : "Créer mon compte"}
+              </Button>
+              <p className="text-center text-sm text-muted-foreground">
+                Déjà inscrit ?{" "}
+                <Link to="/connexion" className="font-semibold text-primary hover:underline">
+                  Se connecter
+                </Link>
+              </p>
             </form>
           )}
         </AuthCard>

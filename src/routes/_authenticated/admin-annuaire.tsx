@@ -102,7 +102,9 @@ function AdminDirectory() {
         description="Brouillon → À vérifier → Vérifiée → Publiée. Chaque étape est contrôlée par la base et journalisée."
       />
       <section className="container-page space-y-6 py-10">
-        <Button asChild variant="outline"><a href="#propositions">Propositions reçues</a></Button>
+        <Button asChild variant="outline">
+          <a href="#propositions">Propositions reçues</a>
+        </Button>
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Statuts">
           {(["all", ...ORG_STATUSES] as const).map((s) => (
             <button
@@ -212,7 +214,9 @@ function AdminDirectory() {
             })}
           </ul>
         )}
-        <div id="propositions"><ProposalModeration /></div>
+        <div id="propositions">
+          <ProposalModeration />
+        </div>
       </section>
     </>
   );

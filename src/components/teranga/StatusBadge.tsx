@@ -7,5 +7,11 @@ const styles: Record<OpportunityStatus, string> = {
 };
 
 export function StatusBadge({ status }: { status: OpportunityStatus }) {
-  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${styles[status]}`}>{status}</span>;
+  return (
+    <span
+      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${styles[status]}`}
+    >
+      {status}
+    </span>
+  );
 }

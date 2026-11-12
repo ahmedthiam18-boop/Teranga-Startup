@@ -45,8 +45,8 @@ export function summarizeMetrics(metrics: MetricRow[], channel = "all"): MetricS
         real && goal && goal.value > 0 ? Math.round((real.value / goal.value) * 100) : null;
       return {
         key,
-        name: rows[0]!.name,
-        channel: rows[0]!.channel,
+        name: rows[0]?.name ?? "",
+        channel: rows[0]?.channel ?? "",
         real,
         estimate,
         goal,

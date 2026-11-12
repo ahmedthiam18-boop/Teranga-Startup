@@ -35,6 +35,7 @@ import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
 import { Route as FormationsBusinessPlanPrevisionnelFinancierRouteImport } from './routes/formations_.business-plan-previsionnel-financier'
 import { Route as FormationsCreerFormaliserEntrepriseSenegalRouteImport } from './routes/formations_.creer-formaliser-entreprise-senegal'
 import { Route as FormationsDeLideeAuProjetEntrepreneurialRouteImport } from './routes/formations_.de-lidee-au-projet-entrepreneurial'
+import { Route as FormationsDevelopperVentesNegocierFideliserClientsRouteImport } from './routes/formations_.developper-ventes-negocier-fideliser-clients'
 import { Route as FormationsEtudeDeMarcheStrategieCommercialeRouteImport } from './routes/formations_.etude-de-marche-strategie-commerciale'
 import { Route as FormationsMarketingDigitalReseauxSociauxRouteImport } from './routes/formations_.marketing-digital-reseaux-sociaux'
 import { Route as FormationsRechercherFinancementPreparerDossierRouteImport } from './routes/formations_.rechercher-financement-preparer-dossier'
@@ -181,6 +182,12 @@ const FormationsDeLideeAuProjetEntrepreneurialRoute =
     path: '/formations/de-lidee-au-projet-entrepreneurial',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FormationsDevelopperVentesNegocierFideliserClientsRoute =
+  FormationsDevelopperVentesNegocierFideliserClientsRouteImport.update({
+    id: '/formations_/developper-ventes-negocier-fideliser-clients',
+    path: '/formations/developper-ventes-negocier-fideliser-clients',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FormationsEtudeDeMarcheStrategieCommercialeRoute =
   FormationsEtudeDeMarcheStrategieCommercialeRouteImport.update({
     id: '/formations_/etude-de-marche-strategie-commerciale',
@@ -257,6 +264,7 @@ export interface FileRoutesByFullPath {
   '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  '/formations/developper-ventes-negocier-fideliser-clients': typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
@@ -293,6 +301,7 @@ export interface FileRoutesByTo {
   '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  '/formations/developper-ventes-negocier-fideliser-clients': typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   '/formations/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   '/formations/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
@@ -331,6 +340,7 @@ export interface FileRoutesById {
   '/formations_/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   '/formations_/de-lidee-au-projet-entrepreneurial': typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  '/formations_/developper-ventes-negocier-fideliser-clients': typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   '/formations_/etude-de-marche-strategie-commerciale': typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   '/formations_/marketing-digital-reseaux-sociaux': typeof FormationsMarketingDigitalReseauxSociauxRoute
   '/formations_/rechercher-financement-preparer-dossier': typeof FormationsRechercherFinancementPreparerDossierRoute
@@ -369,6 +379,7 @@ export interface FileRouteTypes {
     | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
+    | '/formations/developper-ventes-negocier-fideliser-clients'
     | '/formations/etude-de-marche-strategie-commerciale'
     | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
@@ -405,6 +416,7 @@ export interface FileRouteTypes {
     | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
     | '/formations/de-lidee-au-projet-entrepreneurial'
+    | '/formations/developper-ventes-negocier-fideliser-clients'
     | '/formations/etude-de-marche-strategie-commerciale'
     | '/formations/marketing-digital-reseaux-sociaux'
     | '/formations/rechercher-financement-preparer-dossier'
@@ -442,6 +454,7 @@ export interface FileRouteTypes {
     | '/formations_/business-plan-previsionnel-financier'
     | '/formations_/creer-formaliser-entreprise-senegal'
     | '/formations_/de-lidee-au-projet-entrepreneurial'
+    | '/formations_/developper-ventes-negocier-fideliser-clients'
     | '/formations_/etude-de-marche-strategie-commerciale'
     | '/formations_/marketing-digital-reseaux-sociaux'
     | '/formations_/rechercher-financement-preparer-dossier'
@@ -471,6 +484,7 @@ export interface RootRouteChildren {
   FormationsBusinessPlanPrevisionnelFinancierRoute: typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
   FormationsDeLideeAuProjetEntrepreneurialRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRoute
+  FormationsDevelopperVentesNegocierFideliserClientsRoute: typeof FormationsDevelopperVentesNegocierFideliserClientsRoute
   FormationsEtudeDeMarcheStrategieCommercialeRoute: typeof FormationsEtudeDeMarcheStrategieCommercialeRoute
   FormationsMarketingDigitalReseauxSociauxRoute: typeof FormationsMarketingDigitalReseauxSociauxRoute
   FormationsRechercherFinancementPreparerDossierRoute: typeof FormationsRechercherFinancementPreparerDossierRoute
@@ -665,6 +679,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationsDeLideeAuProjetEntrepreneurialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/formations_/developper-ventes-negocier-fideliser-clients': {
+      id: '/formations_/developper-ventes-negocier-fideliser-clients'
+      path: '/formations/developper-ventes-negocier-fideliser-clients'
+      fullPath: '/formations/developper-ventes-negocier-fideliser-clients'
+      preLoaderRoute: typeof FormationsDevelopperVentesNegocierFideliserClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/formations_/etude-de-marche-strategie-commerciale': {
       id: '/formations_/etude-de-marche-strategie-commerciale'
       path: '/formations/etude-de-marche-strategie-commerciale'
@@ -783,6 +804,8 @@ const rootRouteChildren: RootRouteChildren = {
     FormationsCreerFormaliserEntrepriseSenegalRoute,
   FormationsDeLideeAuProjetEntrepreneurialRoute:
     FormationsDeLideeAuProjetEntrepreneurialRoute,
+  FormationsDevelopperVentesNegocierFideliserClientsRoute:
+    FormationsDevelopperVentesNegocierFideliserClientsRoute,
   FormationsEtudeDeMarcheStrategieCommercialeRoute:
     FormationsEtudeDeMarcheStrategieCommercialeRoute,
   FormationsMarketingDigitalReseauxSociauxRoute:

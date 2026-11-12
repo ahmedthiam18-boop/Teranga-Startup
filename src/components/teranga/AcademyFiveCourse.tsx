@@ -152,7 +152,10 @@ export function AcademyFiveCourse() {
           }
         >
           <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm text-gold-foreground print:hidden">
-            Cas fil rouge : NDEYE ATELIER et ses situations sont entièrement fictifs ; ses montants sont en unités monétaires fictives (UM). Aucun financement n’est présenté comme ouvert ou garanti. Conditions, frais et calendriers : à vérifier auprès de l’organisme. Aucun conseil juridique, fiscal ou financier personnalisé.
+            Cas fil rouge : NDEYE ATELIER et ses situations sont entièrement fictifs ; ses montants
+            sont en unités monétaires fictives (UM). Aucun financement n’est présenté comme ouvert
+            ou garanti. Conditions, frais et calendriers : à vérifier auprès de l’organisme. Aucun
+            conseil juridique, fiscal ou financier personnalisé.
           </p>
           {view === "lesson" ? (
             <>
@@ -248,7 +251,10 @@ export function AcademyFiveCourse() {
                 </Button>
               </div>
               <p className="text-sm text-muted-foreground">
-                Checklist pédagogique adaptable : la liste officielle du financeur prime. Notez seulement l’état des pièces et les actions à effectuer ; ne copiez aucune donnée sensible. Aucun document n’est envoyé ni stocké ici. Les notes restent temporaires ; imprimez-les avant de quitter la page.
+                Checklist pédagogique adaptable : la liste officielle du financeur prime. Notez
+                seulement l’état des pièces et les actions à effectuer ; ne copiez aucune donnée
+                sensible. Aucun document n’est envoyé ni stocké ici. Les notes restent temporaires ;
+                imprimez-les avant de quitter la page.
               </p>
               <div className="grid gap-5 sm:grid-cols-2">
                 {fundingChecklistFields.map((field) => (
@@ -273,7 +279,8 @@ export function AcademyFiveCourse() {
                 Mon plan d’action sur 30 jours
               </h3>
               <p className="text-sm text-muted-foreground">
-                Calendrier pédagogique adaptable, pas un calendrier d’appel ni une promesse de financement. Reporter le dépôt si les vérifications restent incomplètes.
+                Calendrier pédagogique adaptable, pas un calendrier d’appel ni une promesse de
+                financement. Reporter le dépôt si les vérifications restent incomplètes.
               </p>
               <div className="space-y-5">
                 {fundingThirtyDayPlan.map((step) => (
@@ -314,12 +321,25 @@ export function AcademyFiveCourse() {
               accompagnement comptable, ni une vérification fiscale ou juridique, ni une garantie de
               financement.
             </p>
-            <p className="text-sm text-muted-foreground">Sources consultées le 12 novembre 2026 ; cette date n’atteste pas l’ouverture d’un financement. Les règles actuelles sont à vérifier auprès de l’organisme.</p>
+            <p className="text-sm text-muted-foreground">
+              Sources consultées le 12 novembre 2026 ; cette date n’atteste pas l’ouverture d’un
+              financement. Les règles actuelles sont à vérifier auprès de l’organisme.
+            </p>
             <ul className="space-y-3">
               {fundingResources.map((source) => (
                 <li key={source.url}>
-                  <a className="font-medium text-primary underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<ExternalLink className="ml-2 inline size-4" /></a>
-                  <p className="mt-1 text-sm text-muted-foreground">{source.note} Consultée le {source.consultedAt}.</p>
+                  <a
+                    className="font-medium text-primary underline underline-offset-4"
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {source.name}
+                    <ExternalLink className="ml-2 inline size-4" />
+                  </a>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {source.note} Consultée le {source.consultedAt}.
+                  </p>
                 </li>
               ))}
             </ul>

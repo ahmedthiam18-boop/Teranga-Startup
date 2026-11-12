@@ -1,1175 +1,1158 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[]
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
-  }
+    PostgrestVersion: "14.18";
+  };
   public: {
     Tables: {
       application_events: {
         Row: {
-          actor_id: string | null
-          application_id: string
-          created_at: string
-          from_status: Database["public"]["Enums"]["application_status"] | null
-          id: string
-          note: string
-          to_status: Database["public"]["Enums"]["application_status"]
-        }
+          actor_id: string | null;
+          application_id: string;
+          created_at: string;
+          from_status: Database["public"]["Enums"]["application_status"] | null;
+          id: string;
+          note: string;
+          to_status: Database["public"]["Enums"]["application_status"];
+        };
         Insert: {
-          actor_id?: string | null
-          application_id: string
-          created_at?: string
-          from_status?: Database["public"]["Enums"]["application_status"] | null
-          id?: string
-          note?: string
-          to_status: Database["public"]["Enums"]["application_status"]
-        }
+          actor_id?: string | null;
+          application_id: string;
+          created_at?: string;
+          from_status?: Database["public"]["Enums"]["application_status"] | null;
+          id?: string;
+          note?: string;
+          to_status: Database["public"]["Enums"]["application_status"];
+        };
         Update: {
-          actor_id?: string | null
-          application_id?: string
-          created_at?: string
-          from_status?: Database["public"]["Enums"]["application_status"] | null
-          id?: string
-          note?: string
-          to_status?: Database["public"]["Enums"]["application_status"]
-        }
+          actor_id?: string | null;
+          application_id?: string;
+          created_at?: string;
+          from_status?: Database["public"]["Enums"]["application_status"] | null;
+          id?: string;
+          note?: string;
+          to_status?: Database["public"]["Enums"]["application_status"];
+        };
         Relationships: [
           {
-            foreignKeyName: "application_events_application_id_fkey"
-            columns: ["application_id"]
-            isOneToOne: false
-            referencedRelation: "applications"
-            referencedColumns: ["id"]
+            foreignKeyName: "application_events_application_id_fkey";
+            columns: ["application_id"];
+            isOneToOne: false;
+            referencedRelation: "applications";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       applications: {
         Row: {
-          created_at: string
-          criteria_answers: Json
-          id: string
-          opportunity_id: string
-          pitch: string
-          review_note: string
-          reviewed_by: string | null
-          status: Database["public"]["Enums"]["application_status"]
-          submitted_at: string | null
-          updated_at: string
-          user_id: string
-        }
+          created_at: string;
+          criteria_answers: Json;
+          id: string;
+          opportunity_id: string;
+          pitch: string;
+          review_note: string;
+          reviewed_by: string | null;
+          status: Database["public"]["Enums"]["application_status"];
+          submitted_at: string | null;
+          updated_at: string;
+          user_id: string;
+        };
         Insert: {
-          created_at?: string
-          criteria_answers?: Json
-          id?: string
-          opportunity_id: string
-          pitch?: string
-          review_note?: string
-          reviewed_by?: string | null
-          status?: Database["public"]["Enums"]["application_status"]
-          submitted_at?: string | null
-          updated_at?: string
-          user_id?: string
-        }
+          created_at?: string;
+          criteria_answers?: Json;
+          id?: string;
+          opportunity_id: string;
+          pitch?: string;
+          review_note?: string;
+          reviewed_by?: string | null;
+          status?: Database["public"]["Enums"]["application_status"];
+          submitted_at?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
         Update: {
-          created_at?: string
-          criteria_answers?: Json
-          id?: string
-          opportunity_id?: string
-          pitch?: string
-          review_note?: string
-          reviewed_by?: string | null
-          status?: Database["public"]["Enums"]["application_status"]
-          submitted_at?: string | null
-          updated_at?: string
-          user_id?: string
-        }
+          created_at?: string;
+          criteria_answers?: Json;
+          id?: string;
+          opportunity_id?: string;
+          pitch?: string;
+          review_note?: string;
+          reviewed_by?: string | null;
+          status?: Database["public"]["Enums"]["application_status"];
+          submitted_at?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "applications_opportunity_id_fkey"
-            columns: ["opportunity_id"]
-            isOneToOne: false
-            referencedRelation: "opportunities"
-            referencedColumns: ["id"]
+            foreignKeyName: "applications_opportunity_id_fkey";
+            columns: ["opportunity_id"];
+            isOneToOne: false;
+            referencedRelation: "opportunities";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       ecosystem_org_events: {
         Row: {
-          actor_id: string
-          created_at: string
-          from_status: string | null
-          id: string
-          note: string
-          org_id: string
-          to_status: string
-        }
+          actor_id: string;
+          created_at: string;
+          from_status: string | null;
+          id: string;
+          note: string;
+          org_id: string;
+          to_status: string;
+        };
         Insert: {
-          actor_id: string
-          created_at?: string
-          from_status?: string | null
-          id?: string
-          note?: string
-          org_id: string
-          to_status: string
-        }
+          actor_id: string;
+          created_at?: string;
+          from_status?: string | null;
+          id?: string;
+          note?: string;
+          org_id: string;
+          to_status: string;
+        };
         Update: {
-          actor_id?: string
-          created_at?: string
-          from_status?: string | null
-          id?: string
-          note?: string
-          org_id?: string
-          to_status?: string
-        }
+          actor_id?: string;
+          created_at?: string;
+          from_status?: string | null;
+          id?: string;
+          note?: string;
+          org_id?: string;
+          to_status?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "ecosystem_org_events_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "ecosystem_organizations"
-            referencedColumns: ["id"]
+            foreignKeyName: "ecosystem_org_events_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "ecosystem_organizations";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       ecosystem_org_reviews: {
         Row: {
-          checklist: Json
-          internal_notes: string
-          org_id: string
-          review_reason: string
-          updated_at: string
-          validated_at: string | null
-          validated_by: string | null
-        }
+          checklist: Json;
+          internal_notes: string;
+          org_id: string;
+          review_reason: string;
+          updated_at: string;
+          validated_at: string | null;
+          validated_by: string | null;
+        };
         Insert: {
-          checklist?: Json
-          internal_notes?: string
-          org_id: string
-          review_reason?: string
-          updated_at?: string
-          validated_at?: string | null
-          validated_by?: string | null
-        }
+          checklist?: Json;
+          internal_notes?: string;
+          org_id: string;
+          review_reason?: string;
+          updated_at?: string;
+          validated_at?: string | null;
+          validated_by?: string | null;
+        };
         Update: {
-          checklist?: Json
-          internal_notes?: string
-          org_id?: string
-          review_reason?: string
-          updated_at?: string
-          validated_at?: string | null
-          validated_by?: string | null
-        }
+          checklist?: Json;
+          internal_notes?: string;
+          org_id?: string;
+          review_reason?: string;
+          updated_at?: string;
+          validated_at?: string | null;
+          validated_by?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "ecosystem_org_reviews_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: true
-            referencedRelation: "ecosystem_organizations"
-            referencedColumns: ["id"]
+            foreignKeyName: "ecosystem_org_reviews_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: true;
+            referencedRelation: "ecosystem_organizations";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       ecosystem_organizations: {
         Row: {
-          category: string
-          city: string
-          created_at: string
-          created_by: string
-          description: string
-          id: string
-          logo_url: string | null
-          name: string
-          region: string
-          slug: string
-          source_url: string | null
-          status: string
-          updated_at: string
-          verification_source: string
-          verified_at: string | null
-          website: string | null
-        }
+          category: string;
+          city: string;
+          created_at: string;
+          created_by: string;
+          description: string;
+          id: string;
+          logo_url: string | null;
+          name: string;
+          region: string;
+          slug: string;
+          source_url: string | null;
+          status: string;
+          updated_at: string;
+          verification_source: string;
+          verified_at: string | null;
+          website: string | null;
+        };
         Insert: {
-          category: string
-          city?: string
-          created_at?: string
-          created_by?: string
-          description?: string
-          id?: string
-          logo_url?: string | null
-          name: string
-          region?: string
-          slug: string
-          source_url?: string | null
-          status?: string
-          updated_at?: string
-          verification_source?: string
-          verified_at?: string | null
-          website?: string | null
-        }
+          category: string;
+          city?: string;
+          created_at?: string;
+          created_by?: string;
+          description?: string;
+          id?: string;
+          logo_url?: string | null;
+          name: string;
+          region?: string;
+          slug: string;
+          source_url?: string | null;
+          status?: string;
+          updated_at?: string;
+          verification_source?: string;
+          verified_at?: string | null;
+          website?: string | null;
+        };
         Update: {
-          category?: string
-          city?: string
-          created_at?: string
-          created_by?: string
-          description?: string
-          id?: string
-          logo_url?: string | null
-          name?: string
-          region?: string
-          slug?: string
-          source_url?: string | null
-          status?: string
-          updated_at?: string
-          verification_source?: string
-          verified_at?: string | null
-          website?: string | null
-        }
-        Relationships: []
-      }
+          category?: string;
+          city?: string;
+          created_at?: string;
+          created_by?: string;
+          description?: string;
+          id?: string;
+          logo_url?: string | null;
+          name?: string;
+          region?: string;
+          slug?: string;
+          source_url?: string | null;
+          status?: string;
+          updated_at?: string;
+          verification_source?: string;
+          verified_at?: string | null;
+          website?: string | null;
+        };
+        Relationships: [];
+      };
       ecosystem_proposal_events: {
         Row: {
-          action: string
-          actor_id: string | null
-          created_at: string
-          id: string
-          note: string
-          proposal_id: string
-        }
+          action: string;
+          actor_id: string | null;
+          created_at: string;
+          id: string;
+          note: string;
+          proposal_id: string;
+        };
         Insert: {
-          action: string
-          actor_id?: string | null
-          created_at?: string
-          id?: string
-          note?: string
-          proposal_id: string
-        }
+          action: string;
+          actor_id?: string | null;
+          created_at?: string;
+          id?: string;
+          note?: string;
+          proposal_id: string;
+        };
         Update: {
-          action?: string
-          actor_id?: string | null
-          created_at?: string
-          id?: string
-          note?: string
-          proposal_id?: string
-        }
+          action?: string;
+          actor_id?: string | null;
+          created_at?: string;
+          id?: string;
+          note?: string;
+          proposal_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "ecosystem_proposal_events_proposal_id_fkey"
-            columns: ["proposal_id"]
-            isOneToOne: false
-            referencedRelation: "ecosystem_proposals"
-            referencedColumns: ["id"]
+            foreignKeyName: "ecosystem_proposal_events_proposal_id_fkey";
+            columns: ["proposal_id"];
+            isOneToOne: false;
+            referencedRelation: "ecosystem_proposals";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       ecosystem_proposals: {
         Row: {
-          category: string
-          city: string
-          created_at: string
-          description: string
-          fingerprint: string
-          id: string
-          internal_notes: string
-          name: string
-          organization_id: string | null
-          region: string
-          rejection_reason: string
-          reviewed_at: string | null
-          reviewed_by: string | null
-          source_url: string
-          status: string
-          updated_at: string
-          website: string
-        }
+          category: string;
+          city: string;
+          created_at: string;
+          description: string;
+          fingerprint: string;
+          id: string;
+          internal_notes: string;
+          name: string;
+          organization_id: string | null;
+          region: string;
+          rejection_reason: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          source_url: string;
+          status: string;
+          updated_at: string;
+          website: string;
+        };
         Insert: {
-          category: string
-          city: string
-          created_at?: string
-          description: string
-          fingerprint: string
-          id?: string
-          internal_notes?: string
-          name: string
-          organization_id?: string | null
-          region: string
-          rejection_reason?: string
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          source_url: string
-          status?: string
-          updated_at?: string
-          website: string
-        }
+          category: string;
+          city: string;
+          created_at?: string;
+          description: string;
+          fingerprint: string;
+          id?: string;
+          internal_notes?: string;
+          name: string;
+          organization_id?: string | null;
+          region: string;
+          rejection_reason?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          source_url: string;
+          status?: string;
+          updated_at?: string;
+          website: string;
+        };
         Update: {
-          category?: string
-          city?: string
-          created_at?: string
-          description?: string
-          fingerprint?: string
-          id?: string
-          internal_notes?: string
-          name?: string
-          organization_id?: string | null
-          region?: string
-          rejection_reason?: string
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          source_url?: string
-          status?: string
-          updated_at?: string
-          website?: string
-        }
+          category?: string;
+          city?: string;
+          created_at?: string;
+          description?: string;
+          fingerprint?: string;
+          id?: string;
+          internal_notes?: string;
+          name?: string;
+          organization_id?: string | null;
+          region?: string;
+          rejection_reason?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          source_url?: string;
+          status?: string;
+          updated_at?: string;
+          website?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "ecosystem_proposals_organization_id_fkey"
-            columns: ["organization_id"]
-            isOneToOne: false
-            referencedRelation: "ecosystem_organizations"
-            referencedColumns: ["id"]
+            foreignKeyName: "ecosystem_proposals_organization_id_fkey";
+            columns: ["organization_id"];
+            isOneToOne: false;
+            referencedRelation: "ecosystem_organizations";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       entrepreneur_diagnostics: {
         Row: {
-          answers: Json
-          completed_at: string | null
-          created_at: string
-          status: string
-          step: number
-          updated_at: string
-          user_id: string
-        }
+          answers: Json;
+          completed_at: string | null;
+          created_at: string;
+          status: string;
+          step: number;
+          updated_at: string;
+          user_id: string;
+        };
         Insert: {
-          answers?: Json
-          completed_at?: string | null
-          created_at?: string
-          status?: string
-          step?: number
-          updated_at?: string
-          user_id?: string
-        }
+          answers?: Json;
+          completed_at?: string | null;
+          created_at?: string;
+          status?: string;
+          step?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
         Update: {
-          answers?: Json
-          completed_at?: string | null
-          created_at?: string
-          status?: string
-          step?: number
-          updated_at?: string
-          user_id?: string
-        }
+          answers?: Json;
+          completed_at?: string | null;
+          created_at?: string;
+          status?: string;
+          step?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "entrepreneur_diagnostics_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
+            foreignKeyName: "entrepreneur_diagnostics_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       entrepreneur_profiles: {
         Row: {
-          created_at: string
-          description: string
-          is_public: boolean
-          region: string
-          sector: string
-          stage: string
-          updated_at: string
-          user_id: string
-          website: string | null
-        }
+          created_at: string;
+          description: string;
+          is_public: boolean;
+          region: string;
+          sector: string;
+          stage: string;
+          updated_at: string;
+          user_id: string;
+          website: string | null;
+        };
         Insert: {
-          created_at?: string
-          description?: string
-          is_public?: boolean
-          region?: string
-          sector?: string
-          stage?: string
-          updated_at?: string
-          user_id?: string
-          website?: string | null
-        }
+          created_at?: string;
+          description?: string;
+          is_public?: boolean;
+          region?: string;
+          sector?: string;
+          stage?: string;
+          updated_at?: string;
+          user_id?: string;
+          website?: string | null;
+        };
         Update: {
-          created_at?: string
-          description?: string
-          is_public?: boolean
-          region?: string
-          sector?: string
-          stage?: string
-          updated_at?: string
-          user_id?: string
-          website?: string | null
-        }
+          created_at?: string;
+          description?: string;
+          is_public?: boolean;
+          region?: string;
+          sector?: string;
+          stage?: string;
+          updated_at?: string;
+          user_id?: string;
+          website?: string | null;
+        };
         Relationships: [
           {
-            foreignKeyName: "entrepreneur_profiles_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
+            foreignKeyName: "entrepreneur_profiles_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       favorites: {
         Row: {
-          created_at: string
-          opportunity_id: string
-          user_id: string
-        }
+          created_at: string;
+          opportunity_id: string;
+          user_id: string;
+        };
         Insert: {
-          created_at?: string
-          opportunity_id: string
-          user_id?: string
-        }
+          created_at?: string;
+          opportunity_id: string;
+          user_id?: string;
+        };
         Update: {
-          created_at?: string
-          opportunity_id?: string
-          user_id?: string
-        }
+          created_at?: string;
+          opportunity_id?: string;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "favorites_opportunity_id_fkey"
-            columns: ["opportunity_id"]
-            isOneToOne: false
-            referencedRelation: "opportunities"
-            referencedColumns: ["id"]
+            foreignKeyName: "favorites_opportunity_id_fkey";
+            columns: ["opportunity_id"];
+            isOneToOne: false;
+            referencedRelation: "opportunities";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       growth_approvals: {
         Row: {
-          actor_id: string
-          comment: string
-          created_at: string
-          decision: string
-          id: string
-          revision: number
-          task_id: string
-        }
+          actor_id: string;
+          comment: string;
+          created_at: string;
+          decision: string;
+          id: string;
+          revision: number;
+          task_id: string;
+        };
         Insert: {
-          actor_id: string
-          comment?: string
-          created_at?: string
-          decision: string
-          id?: string
-          revision: number
-          task_id: string
-        }
+          actor_id: string;
+          comment?: string;
+          created_at?: string;
+          decision: string;
+          id?: string;
+          revision: number;
+          task_id: string;
+        };
         Update: {
-          actor_id?: string
-          comment?: string
-          created_at?: string
-          decision?: string
-          id?: string
-          revision?: number
-          task_id?: string
-        }
+          actor_id?: string;
+          comment?: string;
+          created_at?: string;
+          decision?: string;
+          id?: string;
+          revision?: number;
+          task_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "growth_approvals_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "growth_tasks"
-            referencedColumns: ["id"]
+            foreignKeyName: "growth_approvals_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: false;
+            referencedRelation: "growth_tasks";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       growth_audit_logs: {
         Row: {
-          action: string
-          actor_id: string | null
-          after_data: Json | null
-          before_data: Json | null
-          created_at: string
-          entity_id: string
-          entity_type: string
-          id: string
-        }
+          action: string;
+          actor_id: string | null;
+          after_data: Json | null;
+          before_data: Json | null;
+          created_at: string;
+          entity_id: string;
+          entity_type: string;
+          id: string;
+        };
         Insert: {
-          action: string
-          actor_id?: string | null
-          after_data?: Json | null
-          before_data?: Json | null
-          created_at?: string
-          entity_id: string
-          entity_type: string
-          id?: string
-        }
+          action: string;
+          actor_id?: string | null;
+          after_data?: Json | null;
+          before_data?: Json | null;
+          created_at?: string;
+          entity_id: string;
+          entity_type: string;
+          id?: string;
+        };
         Update: {
-          action?: string
-          actor_id?: string | null
-          after_data?: Json | null
-          before_data?: Json | null
-          created_at?: string
-          entity_id?: string
-          entity_type?: string
-          id?: string
-        }
-        Relationships: []
-      }
+          action?: string;
+          actor_id?: string | null;
+          after_data?: Json | null;
+          before_data?: Json | null;
+          created_at?: string;
+          entity_id?: string;
+          entity_type?: string;
+          id?: string;
+        };
+        Relationships: [];
+      };
       growth_calendar_items: {
         Row: {
-          author_id: string
-          created_at: string
-          id: string
-          planned_at: string
-          status: string
-          task_id: string
-        }
+          author_id: string;
+          created_at: string;
+          id: string;
+          planned_at: string;
+          status: string;
+          task_id: string;
+        };
         Insert: {
-          author_id?: string
-          created_at?: string
-          id?: string
-          planned_at: string
-          status?: string
-          task_id: string
-        }
+          author_id?: string;
+          created_at?: string;
+          id?: string;
+          planned_at: string;
+          status?: string;
+          task_id: string;
+        };
         Update: {
-          author_id?: string
-          created_at?: string
-          id?: string
-          planned_at?: string
-          status?: string
-          task_id?: string
-        }
+          author_id?: string;
+          created_at?: string;
+          id?: string;
+          planned_at?: string;
+          status?: string;
+          task_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "growth_calendar_items_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: true
-            referencedRelation: "growth_tasks"
-            referencedColumns: ["id"]
+            foreignKeyName: "growth_calendar_items_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: true;
+            referencedRelation: "growth_tasks";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       growth_campaigns: {
         Row: {
-          budget_fcfa: number
-          campaign_type: string
-          created_at: string
-          id: string
-          task_id: string
-        }
+          budget_fcfa: number;
+          campaign_type: string;
+          created_at: string;
+          id: string;
+          task_id: string;
+        };
         Insert: {
-          budget_fcfa?: number
-          campaign_type?: string
-          created_at?: string
-          id?: string
-          task_id: string
-        }
+          budget_fcfa?: number;
+          campaign_type?: string;
+          created_at?: string;
+          id?: string;
+          task_id: string;
+        };
         Update: {
-          budget_fcfa?: number
-          campaign_type?: string
-          created_at?: string
-          id?: string
-          task_id?: string
-        }
+          budget_fcfa?: number;
+          campaign_type?: string;
+          created_at?: string;
+          id?: string;
+          task_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "growth_campaigns_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: true
-            referencedRelation: "growth_tasks"
-            referencedColumns: ["id"]
+            foreignKeyName: "growth_campaigns_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: true;
+            referencedRelation: "growth_tasks";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       growth_content: {
         Row: {
-          cta: string
-          hashtags: string
-          id: string
-          task_id: string
-          updated_at: string
-          visual_brief: string
-        }
+          cta: string;
+          hashtags: string;
+          id: string;
+          task_id: string;
+          updated_at: string;
+          visual_brief: string;
+        };
         Insert: {
-          cta?: string
-          hashtags?: string
-          id?: string
-          task_id: string
-          updated_at?: string
-          visual_brief?: string
-        }
+          cta?: string;
+          hashtags?: string;
+          id?: string;
+          task_id: string;
+          updated_at?: string;
+          visual_brief?: string;
+        };
         Update: {
-          cta?: string
-          hashtags?: string
-          id?: string
-          task_id?: string
-          updated_at?: string
-          visual_brief?: string
-        }
+          cta?: string;
+          hashtags?: string;
+          id?: string;
+          task_id?: string;
+          updated_at?: string;
+          visual_brief?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "growth_content_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: true
-            referencedRelation: "growth_tasks"
-            referencedColumns: ["id"]
+            foreignKeyName: "growth_content_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: true;
+            referencedRelation: "growth_tasks";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       growth_integrations: {
         Row: {
-          id: string
-          status: string
-          updated_at: string
-        }
+          id: string;
+          status: string;
+          updated_at: string;
+        };
         Insert: {
-          id: string
-          status?: string
-          updated_at?: string
-        }
+          id: string;
+          status?: string;
+          updated_at?: string;
+        };
         Update: {
-          id?: string
-          status?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          id?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       growth_metrics: {
         Row: {
-          author_id: string
-          channel: string
-          classification: string
-          created_at: string
-          id: string
-          measured_at: string
-          name: string
-          source: string
-          value: number
-        }
+          author_id: string;
+          channel: string;
+          classification: string;
+          created_at: string;
+          id: string;
+          measured_at: string;
+          name: string;
+          source: string;
+          value: number;
+        };
         Insert: {
-          author_id?: string
-          channel?: string
-          classification: string
-          created_at?: string
-          id?: string
-          measured_at?: string
-          name: string
-          source: string
-          value: number
-        }
+          author_id?: string;
+          channel?: string;
+          classification: string;
+          created_at?: string;
+          id?: string;
+          measured_at?: string;
+          name: string;
+          source: string;
+          value: number;
+        };
         Update: {
-          author_id?: string
-          channel?: string
-          classification?: string
-          created_at?: string
-          id?: string
-          measured_at?: string
-          name?: string
-          source?: string
-          value?: number
-        }
-        Relationships: []
-      }
+          author_id?: string;
+          channel?: string;
+          classification?: string;
+          created_at?: string;
+          id?: string;
+          measured_at?: string;
+          name?: string;
+          source?: string;
+          value?: number;
+        };
+        Relationships: [];
+      };
       growth_settings: {
         Row: {
-          ai_pause_reason: string | null
-          audiences: string
-          brand_name: string
-          budget_fcfa: number
-          id: string
-          networks: string[]
-          objectives: string
-          tone: string
-          updated_at: string
-          updated_by: string | null
-          validation_mode: string
-        }
+          ai_pause_reason: string | null;
+          audiences: string;
+          brand_name: string;
+          budget_fcfa: number;
+          id: string;
+          networks: string[];
+          objectives: string;
+          tone: string;
+          updated_at: string;
+          updated_by: string | null;
+          validation_mode: string;
+        };
         Insert: {
-          ai_pause_reason?: string | null
-          audiences?: string
-          brand_name?: string
-          budget_fcfa?: number
-          id?: string
-          networks?: string[]
-          objectives?: string
-          tone?: string
-          updated_at?: string
-          updated_by?: string | null
-          validation_mode?: string
-        }
+          ai_pause_reason?: string | null;
+          audiences?: string;
+          brand_name?: string;
+          budget_fcfa?: number;
+          id?: string;
+          networks?: string[];
+          objectives?: string;
+          tone?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          validation_mode?: string;
+        };
         Update: {
-          ai_pause_reason?: string | null
-          audiences?: string
-          brand_name?: string
-          budget_fcfa?: number
-          id?: string
-          networks?: string[]
-          objectives?: string
-          tone?: string
-          updated_at?: string
-          updated_by?: string | null
-          validation_mode?: string
-        }
-        Relationships: []
-      }
+          ai_pause_reason?: string | null;
+          audiences?: string;
+          brand_name?: string;
+          budget_fcfa?: number;
+          id?: string;
+          networks?: string[];
+          objectives?: string;
+          tone?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          validation_mode?: string;
+        };
+        Relationships: [];
+      };
       growth_tasks: {
         Row: {
-          approved_at: string | null
-          approved_by: string | null
-          audience: string
-          author_id: string
-          body: string
-          channel: string
-          created_at: string
-          executed_at: string | null
-          id: string
-          objective: string
-          revision: number
-          status: string
-          task_type: string
-          title: string
-          tone: string
-          updated_at: string
-        }
+          approved_at: string | null;
+          approved_by: string | null;
+          audience: string;
+          author_id: string;
+          body: string;
+          channel: string;
+          created_at: string;
+          executed_at: string | null;
+          id: string;
+          objective: string;
+          revision: number;
+          status: string;
+          task_type: string;
+          title: string;
+          tone: string;
+          updated_at: string;
+        };
         Insert: {
-          approved_at?: string | null
-          approved_by?: string | null
-          audience?: string
-          author_id?: string
-          body?: string
-          channel?: string
-          created_at?: string
-          executed_at?: string | null
-          id?: string
-          objective?: string
-          revision?: number
-          status?: string
-          task_type: string
-          title: string
-          tone?: string
-          updated_at?: string
-        }
+          approved_at?: string | null;
+          approved_by?: string | null;
+          audience?: string;
+          author_id?: string;
+          body?: string;
+          channel?: string;
+          created_at?: string;
+          executed_at?: string | null;
+          id?: string;
+          objective?: string;
+          revision?: number;
+          status?: string;
+          task_type: string;
+          title: string;
+          tone?: string;
+          updated_at?: string;
+        };
         Update: {
-          approved_at?: string | null
-          approved_by?: string | null
-          audience?: string
-          author_id?: string
-          body?: string
-          channel?: string
-          created_at?: string
-          executed_at?: string | null
-          id?: string
-          objective?: string
-          revision?: number
-          status?: string
-          task_type?: string
-          title?: string
-          tone?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          approved_at?: string | null;
+          approved_by?: string | null;
+          audience?: string;
+          author_id?: string;
+          body?: string;
+          channel?: string;
+          created_at?: string;
+          executed_at?: string | null;
+          id?: string;
+          objective?: string;
+          revision?: number;
+          status?: string;
+          task_type?: string;
+          title?: string;
+          tone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       notifications: {
         Row: {
-          category: string
-          created_at: string
-          dedupe_key: string
-          id: string
-          link: string
-          message: string
-          read_at: string | null
-          title: string
-          user_id: string
-        }
+          category: string;
+          created_at: string;
+          dedupe_key: string;
+          id: string;
+          link: string;
+          message: string;
+          read_at: string | null;
+          title: string;
+          user_id: string;
+        };
         Insert: {
-          category: string
-          created_at?: string
-          dedupe_key: string
-          id?: string
-          link: string
-          message: string
-          read_at?: string | null
-          title: string
-          user_id: string
-        }
+          category: string;
+          created_at?: string;
+          dedupe_key: string;
+          id?: string;
+          link: string;
+          message: string;
+          read_at?: string | null;
+          title: string;
+          user_id: string;
+        };
         Update: {
-          category?: string
-          created_at?: string
-          dedupe_key?: string
-          id?: string
-          link?: string
-          message?: string
-          read_at?: string | null
-          title?: string
-          user_id?: string
-        }
+          category?: string;
+          created_at?: string;
+          dedupe_key?: string;
+          id?: string;
+          link?: string;
+          message?: string;
+          read_at?: string | null;
+          title?: string;
+          user_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "notifications_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
+            foreignKeyName: "notifications_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       opportunities: {
         Row: {
-          amount_text: string | null
-          created_at: string
-          created_by: string
-          deadline: string | null
-          id: string
-          official_url: string | null
-          organization: string
-          region: string
-          sector: string
-          source: string
-          status: Database["public"]["Enums"]["opportunity_status"]
-          summary: string
-          title: string
-          type: Database["public"]["Enums"]["opportunity_type"]
-          updated_at: string
-          verified_at: string | null
-        }
+          amount_text: string | null;
+          created_at: string;
+          created_by: string;
+          deadline: string | null;
+          id: string;
+          official_url: string | null;
+          organization: string;
+          region: string;
+          sector: string;
+          source: string;
+          status: Database["public"]["Enums"]["opportunity_status"];
+          summary: string;
+          title: string;
+          type: Database["public"]["Enums"]["opportunity_type"];
+          updated_at: string;
+          verified_at: string | null;
+        };
         Insert: {
-          amount_text?: string | null
-          created_at?: string
-          created_by?: string
-          deadline?: string | null
-          id?: string
-          official_url?: string | null
-          organization: string
-          region?: string
-          sector?: string
-          source?: string
-          status?: Database["public"]["Enums"]["opportunity_status"]
-          summary?: string
-          title: string
-          type: Database["public"]["Enums"]["opportunity_type"]
-          updated_at?: string
-          verified_at?: string | null
-        }
+          amount_text?: string | null;
+          created_at?: string;
+          created_by?: string;
+          deadline?: string | null;
+          id?: string;
+          official_url?: string | null;
+          organization: string;
+          region?: string;
+          sector?: string;
+          source?: string;
+          status?: Database["public"]["Enums"]["opportunity_status"];
+          summary?: string;
+          title: string;
+          type: Database["public"]["Enums"]["opportunity_type"];
+          updated_at?: string;
+          verified_at?: string | null;
+        };
         Update: {
-          amount_text?: string | null
-          created_at?: string
-          created_by?: string
-          deadline?: string | null
-          id?: string
-          official_url?: string | null
-          organization?: string
-          region?: string
-          sector?: string
-          source?: string
-          status?: Database["public"]["Enums"]["opportunity_status"]
-          summary?: string
-          title?: string
-          type?: Database["public"]["Enums"]["opportunity_type"]
-          updated_at?: string
-          verified_at?: string | null
-        }
-        Relationships: []
-      }
+          amount_text?: string | null;
+          created_at?: string;
+          created_by?: string;
+          deadline?: string | null;
+          id?: string;
+          official_url?: string | null;
+          organization?: string;
+          region?: string;
+          sector?: string;
+          source?: string;
+          status?: Database["public"]["Enums"]["opportunity_status"];
+          summary?: string;
+          title?: string;
+          type?: Database["public"]["Enums"]["opportunity_type"];
+          updated_at?: string;
+          verified_at?: string | null;
+        };
+        Relationships: [];
+      };
       opportunity_criteria: {
         Row: {
-          id: string
-          label: string
-          opportunity_id: string
-          position: number
-        }
+          id: string;
+          label: string;
+          opportunity_id: string;
+          position: number;
+        };
         Insert: {
-          id?: string
-          label: string
-          opportunity_id: string
-          position?: number
-        }
+          id?: string;
+          label: string;
+          opportunity_id: string;
+          position?: number;
+        };
         Update: {
-          id?: string
-          label?: string
-          opportunity_id?: string
-          position?: number
-        }
+          id?: string;
+          label?: string;
+          opportunity_id?: string;
+          position?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "opportunity_criteria_opportunity_id_fkey"
-            columns: ["opportunity_id"]
-            isOneToOne: false
-            referencedRelation: "opportunities"
-            referencedColumns: ["id"]
+            foreignKeyName: "opportunity_criteria_opportunity_id_fkey";
+            columns: ["opportunity_id"];
+            isOneToOne: false;
+            referencedRelation: "opportunities";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       profiles: {
         Row: {
-          created_at: string
-          email: string
-          full_name: string
-          id: string
-          phone: string | null
-          role: Database["public"]["Enums"]["product_role"]
-          updated_at: string
-        }
+          created_at: string;
+          email: string;
+          full_name: string;
+          id: string;
+          phone: string | null;
+          role: Database["public"]["Enums"]["product_role"];
+          updated_at: string;
+        };
         Insert: {
-          created_at?: string
-          email: string
-          full_name?: string
-          id: string
-          phone?: string | null
-          role?: Database["public"]["Enums"]["product_role"]
-          updated_at?: string
-        }
+          created_at?: string;
+          email: string;
+          full_name?: string;
+          id: string;
+          phone?: string | null;
+          role?: Database["public"]["Enums"]["product_role"];
+          updated_at?: string;
+        };
         Update: {
-          created_at?: string
-          email?: string
-          full_name?: string
-          id?: string
-          phone?: string | null
-          role?: Database["public"]["Enums"]["product_role"]
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          created_at?: string;
+          email?: string;
+          full_name?: string;
+          id?: string;
+          phone?: string | null;
+          role?: Database["public"]["Enums"]["product_role"];
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       user_roles: {
         Row: {
-          id: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
+          id: string;
+          role: Database["public"]["Enums"]["app_role"];
+          user_id: string;
+        };
         Insert: {
-          id?: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
+          id?: string;
+          role: Database["public"]["Enums"]["app_role"];
+          user_id: string;
+        };
         Update: {
-          id?: string
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
-        }
-        Relationships: []
-      }
-    }
+          id?: string;
+          role?: Database["public"]["Enums"]["app_role"];
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+    };
     Views: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Functions: {
       ecosystem_proposal_url_valid: {
-        Args: { p_url: string }
-        Returns: boolean
-      }
+        Args: { p_url: string };
+        Returns: boolean;
+      };
       ecosystem_transition: {
-        Args: { p_id: string; p_note?: string; p_to: string }
-        Returns: undefined
-      }
+        Args: { p_id: string; p_note?: string; p_to: string };
+        Returns: undefined;
+      };
       growth_decide: {
-        Args: { p_comment?: string; p_decision: string; p_task_id: string }
-        Returns: undefined
-      }
-      growth_platform_counts: { Args: never; Returns: Json }
+        Args: { p_comment?: string; p_decision: string; p_task_id: string };
+        Returns: undefined;
+      };
+      growth_platform_counts: { Args: never; Returns: Json };
       has_role: {
         Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
-      is_open_opportunity: { Args: { _id: string }; Returns: boolean }
-      is_published_opportunity: { Args: { _id: string }; Returns: boolean }
+          _role: Database["public"]["Enums"]["app_role"];
+          _user_id: string;
+        };
+        Returns: boolean;
+      };
+      is_open_opportunity: { Args: { _id: string }; Returns: boolean };
+      is_published_opportunity: { Args: { _id: string }; Returns: boolean };
       review_application: {
         Args: {
-          p_application_id: string
-          p_decision: Database["public"]["Enums"]["application_status"]
-          p_note?: string
-        }
-        Returns: undefined
-      }
+          p_application_id: string;
+          p_decision: Database["public"]["Enums"]["application_status"];
+          p_note?: string;
+        };
+        Returns: undefined;
+      };
       review_ecosystem_proposal: {
-        Args: { p_decision: string; p_id: string; p_note?: string }
-        Returns: string
-      }
+        Args: { p_decision: string; p_id: string; p_note?: string };
+        Returns: string;
+      };
       save_admin_opportunity: {
-        Args: { p_form: Json; p_id: string }
-        Returns: string
-      }
+        Args: { p_form: Json; p_id: string };
+        Returns: string;
+      };
       save_candidate_application: {
         Args: {
-          p_answers: Json
-          p_id: string
-          p_pitch: string
-          p_submit?: boolean
-        }
-        Returns: string
-      }
+          p_answers: Json;
+          p_id: string;
+          p_pitch: string;
+          p_submit?: boolean;
+        };
+        Returns: string;
+      };
       save_ecosystem_proposal_notes: {
-        Args: { p_id: string; p_notes: string }
-        Returns: undefined
-      }
+        Args: { p_id: string; p_notes: string };
+        Returns: undefined;
+      };
       set_opportunity_status: {
         Args: {
-          p_id: string
-          p_to: Database["public"]["Enums"]["opportunity_status"]
-        }
-        Returns: undefined
-      }
+          p_id: string;
+          p_to: Database["public"]["Enums"]["opportunity_status"];
+        };
+        Returns: undefined;
+      };
       submit_ecosystem_proposal: {
         Args: {
-          p_category: string
-          p_city: string
-          p_description: string
-          p_name: string
-          p_region: string
-          p_source_url: string
-          p_website: string
-        }
-        Returns: undefined
-      }
-      sync_all_notifications: { Args: never; Returns: number }
-      sync_my_notifications: { Args: never; Returns: number }
-      sync_notifications_for: { Args: { p_uid: string }; Returns: number }
-    }
+          p_category: string;
+          p_city: string;
+          p_description: string;
+          p_name: string;
+          p_region: string;
+          p_source_url: string;
+          p_website: string;
+        };
+        Returns: undefined;
+      };
+      sync_all_notifications: { Args: never; Returns: number };
+      sync_my_notifications: { Args: never; Returns: number };
+      sync_notifications_for: { Args: { p_uid: string }; Returns: number };
+    };
     Enums: {
-      app_role: "admin"
+      app_role: "admin";
       application_status:
-        | "draft"
-        | "submitted"
-        | "under_review"
-        | "accepted"
-        | "rejected"
-        | "withdrawn"
-      opportunity_status: "draft" | "published" | "archived"
+        "draft" | "submitted" | "under_review" | "accepted" | "rejected" | "withdrawn";
+      opportunity_status: "draft" | "published" | "archived";
       opportunity_type:
         | "Financement"
         | "Appel à projets"
         | "Formation"
         | "Concours"
         | "Incubation"
-        | "Accompagnement"
-      product_role: "entrepreneur" | "startup" | "investor" | "partner"
-    }
+        | "Accompagnement";
+      product_role: "entrepreneur" | "startup" | "investor" | "partner";
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
+      [_ in never]: never;
+    };
+  };
+};
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
+      Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
       }
       ? R
       : never
-    : never
+    : never;
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
+      Insert: infer I;
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I
+        Insert: infer I;
       }
       ? I
       : never
-    : never
+    : never;
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
+      Update: infer U;
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U
+        Update: infer U;
       }
       ? U
       : never
-    : never
+    : never;
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema["Enums"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
   EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never
+    : never;
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never
+    : never;
 
 export const Constants = {
   public: {
@@ -1195,4 +1178,4 @@ export const Constants = {
       product_role: ["entrepreneur", "startup", "investor", "partner"],
     },
   },
-} as const
+} as const;

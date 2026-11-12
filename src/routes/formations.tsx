@@ -9,6 +9,7 @@ import { courseFour } from "@/lib/academy-four";
 import { courseFive } from "@/lib/academy-five";
 import { courseSix } from "@/lib/academy-six";
 import { courseSeven } from "@/lib/academy-seven";
+import { courseEight } from "@/lib/academy-eight";
 import entrepreneurs from "@/assets/hero-entrepreneurs.jpg";
 import formalization from "@/assets/business-formalization-senegal.jpg";
 import marketStudy from "@/assets/market-study-entrepreneur.jpg";
@@ -16,6 +17,7 @@ import businessPlan from "@/assets/business-plan-financial-forecast.jpg";
 import funding from "@/assets/funding-application-senegal.jpg";
 import digitalMarketing from "@/assets/digital-marketing-social-senegal.jpg";
 import salesNegotiation from "@/assets/sales-negotiation-customer-senegal.jpg";
+import dailyOperations from "@/assets/daily-operations-management-senegal.jpg";
 
 export const Route = createFileRoute("/formations")({
   head: () => ({
@@ -209,6 +211,28 @@ function FormationsPage() {
             <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
               <Link to="/formations/developper-ventes-negocier-fideliser-clients">
                 Découvrir la formation 7<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </article>
+        <article className="mt-8 grid gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <AcademyCover
+            src={dailyOperations}
+            alt="Illustration pédagogique d’une équipe sénégalaise organisant les tissus et le travail quotidien dans un atelier de couture"
+          />
+          <div className="space-y-4">
+            <p className="text-sm font-semibold text-primary">
+              FORMATION 08 · INTERMÉDIAIRE · DISPONIBLE
+            </p>
+            <h3 className="text-3xl font-semibold">{courseEight.title}</h3>
+            <p className="text-muted-foreground">{courseEight.description}</p>
+            <p className="text-sm">6 modules · 12 leçons · 6 exercices corrigés · Quiz final</p>
+            <p className="text-sm text-muted-foreground">
+              Parcours 1–7 recommandé · Checklist de gestion et plan d’action sur 30 jours
+            </p>
+            <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal">
+              <Link to="/formations/gerer-entreprise-quotidien-organisation-pilotage">
+                Découvrir la formation 8<ArrowRight />
               </Link>
             </Button>
           </div>

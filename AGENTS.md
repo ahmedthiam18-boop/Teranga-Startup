@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Growth administration uses one protected workspace with search-param views and authenticated server functions; database guards remain the authority for approval and external execution.
+- Growth saves use an invoker transactional RPC and revision-bound review RPC; why: child records stay atomic and stale approvals cannot approve edited content. External transport stays unavailable until a linked official connector and permissions are verified; no speculative OAuth/token implementation.
 - Use the project-owned auth attacher in src/lib/auth-attacher.ts while the generated integration has none; never modify generated integration files.
 - Header permissions use an authenticated server function calling has_role for context.userId, with an identity-scoped retryable cache; why: match Growth's authority without depending on browser table reads or product profiles.
 - Opportunity applications change status only through the database guard (candidate: submit/withdraw) and the admin `review_application` function; never update review statuses directly. Why: candidates must not self-approve.

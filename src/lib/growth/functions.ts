@@ -42,9 +42,12 @@ const actionSchema = z.discriminatedUnion("action", [
     action: z.literal("save"),
     id: z.string().uuid().optional(),
     proposal: proposalSchema,
+    revision: z.number().int().positive().optional(),
   }),
   z.object({ action: z.literal("submit"), id: z.string().uuid() }),
   z.object({ action: z.literal("decide"), ...decisionSchema.innerType().shape }),
+  z.object({ action: z.literal("review"), ...decisionSchema.innerType().shape, revision: z.number().int().positive() }),
+  z.object({ action: z.literal("pause"), paused: z.boolean(), confirmation: z.literal(true) }),
   z.object({ action: z.literal("schedule"), id: z.string().uuid(), date: z.string().datetime() }),
   z.object({
     action: z.literal("metric"),
@@ -71,27 +74,30 @@ export const growthAction = createServerFn({ method: "POST" })
       _user_id: context.userId,
       _role: "admin",
     });
-    if (error || !admin) throw new Error("Accès réservé aux administrateurs.");
+    if (error || admin !== true) throw new Error("Accès réservé aux administrateurs.");
     const db = context.supabase;
     if (data.action === "save") {
-      const result = data.id
-        ? await db.from("growth_tasks").update(data.proposal).eq("id", data.id).select().single()
-        : await db.from("growth_tasks").insert(data.proposal).select().single();
+      const result = await db.rpc("save_growth_proposal", {
+        p_id: data.id ?? null,
+        p_form: data.proposal,
+        p_revision: data.revision ?? null,
+      });
       if (result.error) throw new Error(result.error.message);
-      if (!data.id && result.data.task_type === "Campagne") {
-        const campaign = await db.from("growth_campaigns").insert({ task_id: result.data.id });
-        if (campaign.error) throw new Error(campaign.error.message);
-      }
-      if (!data.id && result.data.task_type === "Contenu") {
-        const content = await db.from("growth_content").insert({ task_id: result.data.id });
-        if (content.error) throw new Error(content.error.message);
-      }
-      return result.data.id;
+      return result.data;
     }
-    if (data.action === "decide") {
+    if (data.action === "pause") {
+      const current = await db.from("growth_settings").select("ai_pause_reason").maybeSingle();
+      if (current.error) throw new Error(current.error.message);
+      if (!data.paused && current.data?.ai_pause_reason && current.data.ai_pause_reason !== "Pause manuelle du CEO")
+        throw new Error("Pause fournisseur : accès ou crédits à rétablir avant reprise. Aucune nouvelle tentative automatique.");
+      const result = await db.from("growth_settings").upsert({ id: "brand", ai_pause_reason: data.paused ? "Pause manuelle du CEO" : null, updated_by: context.userId });
+      if (result.error) throw new Error(result.error.message);
+    } else if (data.action === "decide" || data.action === "review") {
       const d = decisionSchema.parse(data);
-      const result = await db.rpc("growth_decide", {
+      if (data.action !== "review") throw new Error("Rechargez la proposition : une révision explicite est requise.");
+      const result = await db.rpc("review_growth_revision", {
         p_task_id: d.id,
+        p_revision: data.revision,
         p_decision: d.decision,
         p_comment: d.comment,
       });

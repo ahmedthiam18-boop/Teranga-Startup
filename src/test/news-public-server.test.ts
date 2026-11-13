@@ -25,14 +25,25 @@ function mockDb(response: unknown) {
     then: (resolve: (value: unknown) => unknown) => Promise.resolve(response).then(resolve),
   };
   for (const method of ["select", "eq", "or", "order", "range", "returns", "maybeSingle"])
-    builder[method] = (...args: unknown[]) => { calls.push([method, ...args]); return builder; };
+    builder[method] = (...args: unknown[]) => {
+      calls.push([method, ...args]);
+      return builder;
+    };
   return { db: { from: () => builder } as unknown as SupabaseClient<Database>, calls };
 }
 
 describe("Actualités — lecteurs publics simulés", () => {
   it("impose publié, recherche assainie, catégorie et pagination de 9", async () => {
-    const { db, calls } = mockDb({ data: [row, { ...row, status: "draft" }], count: 10, error: null });
-    const result = await readPublicNews(db, { q: "Sénégal%,test", category: "Institutionnel", page: 2 });
+    const { db, calls } = mockDb({
+      data: [row, { ...row, status: "draft" }],
+      count: 10,
+      error: null,
+    });
+    const result = await readPublicNews(db, {
+      q: "Sénégal%,test",
+      category: "Institutionnel",
+      page: 2,
+    });
     expect(calls).toContainEqual(["eq", "status", "published"]);
     expect(calls).toContainEqual(["eq", "category", "Institutionnel"]);
     expect(calls).toContainEqual(["range", 9, 17]);
@@ -62,6 +73,8 @@ describe("Actualités — lecteurs publics simulés", () => {
   it("ne révèle pas les diagnostics de la base", async () => {
     const { db } = mockDb({ data: null, error: { message: "diagnostic privé" } });
     await expect(readPublicNews(db, {})).rejects.toThrow("Impossible de charger les actualités");
-    await expect(readPublicNewsArticle(db, row.slug)).rejects.toThrow("Impossible de charger cette actualité");
+    await expect(readPublicNewsArticle(db, row.slug)).rejects.toThrow(
+      "Impossible de charger cette actualité",
+    );
   });
 });

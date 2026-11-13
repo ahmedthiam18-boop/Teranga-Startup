@@ -8,17 +8,26 @@ vi.mock("@tanstack/react-start", () => ({
     let validate = (value: unknown) => value;
     const builder = {
       middleware: () => builder,
-      inputValidator: (fn: typeof validate) => { validate = fn; return builder; },
-      handler: (fn: (args: unknown) => Promise<unknown>) => async (args: { data: unknown }) => fn({
-        data: validate(args.data),
-        context: { userId: "admin-test", supabase: { rpc: state.rpc, from: state.from } },
-      }),
+      inputValidator: (fn: typeof validate) => {
+        validate = fn;
+        return builder;
+      },
+      handler: (fn: (args: unknown) => Promise<unknown>) => async (args: { data: unknown }) =>
+        fn({
+          data: validate(args.data),
+          context: { userId: "admin-test", supabase: { rpc: state.rpc, from: state.from } },
+        }),
     };
     return builder;
   },
 }));
 
-import { archiveNewsArticle, listAdminNews, publishNewsArticle, saveNewsArticle } from "@/lib/news-admin.functions";
+import {
+  archiveNewsArticle,
+  listAdminNews,
+  publishNewsArticle,
+  saveNewsArticle,
+} from "@/lib/news-admin.functions";
 const id = "00000000-0000-4000-8000-000000000001";
 const form = {
   ...emptyNewsArticleForm,
@@ -28,12 +37,35 @@ const form = {
   content: "Contenu simulé sans valeur éditoriale.",
   author_name: "Test admin",
 };
-const invoke = (fn: unknown, data: unknown) => (fn as (args: { data: unknown }) => Promise<unknown>)({ data });
+const invoke = (fn: unknown, data: unknown) =>
+  (fn as (args: { data: unknown }) => Promise<unknown>)({ data });
 
 beforeEach(() => {
   vi.clearAllMocks();
-  state.rpc.mockImplementation(async (name: string) => ({ data: name === "has_role" ? true : name === "save_news_article" ? id : null, error: null }));
-  state.from.mockReturnValue({ select: () => ({ order: async () => ({ data: [{ ...form, id, created_at: "", updated_at: "", created_by: "admin-test", updated_by: "admin-test", published_at: null, published_by: null, scheduled_for: null }], error: null }) }) });
+  state.rpc.mockImplementation(async (name: string) => ({
+    data: name === "has_role" ? true : name === "save_news_article" ? id : null,
+    error: null,
+  }));
+  state.from.mockReturnValue({
+    select: () => ({
+      order: async () => ({
+        data: [
+          {
+            ...form,
+            id,
+            created_at: "",
+            updated_at: "",
+            created_by: "admin-test",
+            updated_by: "admin-test",
+            published_at: null,
+            published_by: null,
+            scheduled_for: null,
+          },
+        ],
+        error: null,
+      }),
+    }),
+  });
 });
 
 describe("Actualités — commandes admin avec base simulée", () => {
@@ -54,7 +86,11 @@ describe("Actualités — commandes admin avec base simulée", () => {
   });
 
   it("transforme le refus de slug dupliqué en message utile sans réessayer", async () => {
-    state.rpc.mockImplementation(async (name: string) => name === "has_role" ? { data: true, error: null } : { data: null, error: { code: "23505", message: "duplicate key" } });
+    state.rpc.mockImplementation(async (name: string) =>
+      name === "has_role"
+        ? { data: true, error: null }
+        : { data: null, error: { code: "23505", message: "duplicate key" } },
+    );
     await expect(invoke(saveNewsArticle, { form })).rejects.toThrow("Ce slug est déjà utilisé.");
     expect(state.rpc).toHaveBeenCalledTimes(2);
   });

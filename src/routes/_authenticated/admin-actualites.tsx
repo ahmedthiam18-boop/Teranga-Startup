@@ -180,8 +180,11 @@ function AdminNewsPage() {
         ) : (
           <ul className="divide-y rounded-xl border bg-card">
             {rows.map((row) => (
-              <li key={row.id} className="flex flex-wrap items-center gap-3 p-4">
-                <div className="min-w-0 flex-1">
+              <li
+                key={row.id}
+                className="flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center"
+              >
+                <div className="w-full min-w-0 sm:flex-1">
                   <p className="break-words font-semibold text-primary-deep">{row.title}</p>
                   <p className="text-sm text-muted-foreground">
                     {row.category} · {row.author_name}

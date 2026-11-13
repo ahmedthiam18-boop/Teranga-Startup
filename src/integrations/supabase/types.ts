@@ -793,6 +793,66 @@ export type Database = {
         }
         Relationships: []
       }
+      news_articles: {
+        Row: {
+          author_name: string
+          category: string
+          content: string
+          cover_image_url: string | null
+          created_at: string
+          created_by: string
+          id: string
+          published_at: string | null
+          published_by: string | null
+          scheduled_for: string | null
+          slug: string
+          sources: Json
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          author_name: string
+          category: string
+          content: string
+          cover_image_url?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          published_at?: string | null
+          published_by?: string | null
+          scheduled_for?: string | null
+          slug: string
+          sources?: Json
+          status?: string
+          summary: string
+          title: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          author_name?: string
+          category?: string
+          content?: string
+          cover_image_url?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          published_at?: string | null
+          published_by?: string | null
+          scheduled_for?: string | null
+          slug?: string
+          sources?: Json
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           category: string
@@ -976,6 +1036,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      archive_news_article: { Args: { p_id: string }; Returns: undefined }
       ecosystem_proposal_url_valid: {
         Args: { p_url: string }
         Returns: boolean
@@ -998,6 +1059,8 @@ export type Database = {
       }
       is_open_opportunity: { Args: { _id: string }; Returns: boolean }
       is_published_opportunity: { Args: { _id: string }; Returns: boolean }
+      news_sources_valid: { Args: { p_sources: Json }; Returns: boolean }
+      publish_news_article: { Args: { p_id: string }; Returns: undefined }
       review_application: {
         Args: {
           p_application_id: string
@@ -1038,6 +1101,10 @@ export type Database = {
       }
       save_growth_proposal: {
         Args: { p_form: Json; p_id: string; p_revision?: number }
+        Returns: string
+      }
+      save_news_article: {
+        Args: { p_form: Json; p_id: string }
         Returns: string
       }
       set_opportunity_status: {

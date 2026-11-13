@@ -55,6 +55,13 @@ import {
 } from "@/lib/ecosystem-proposals.functions";
 import { getGrowth, growthAction } from "@/lib/growth/functions";
 import { generateGrowth } from "@/lib/growth/ai.functions";
+import {
+  listAdminNews,
+  saveNewsArticle,
+  publishNewsArticle,
+  archiveNewsArticle,
+} from "@/lib/news-admin.functions";
+import { emptyNewsArticleForm } from "@/lib/news";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const authenticatedId = "00000000-0000-4000-8000-000000000002";
@@ -122,6 +129,23 @@ const cases: [string, unknown, unknown][] = [
     },
   ],
   ["generateGrowth", generateGrowth, proposal],
+  ["listAdminNews", listAdminNews, {}],
+  [
+    "saveNewsArticle",
+    saveNewsArticle,
+    {
+      form: {
+        ...emptyNewsArticleForm,
+        slug: "test-autorisation-editoriale",
+        title: "Test d’autorisation éditoriale",
+        summary: "Validation simulée sans aucune insertion de contenu.",
+        content: "Validation simulée sans accès à la base de données.",
+        author_name: "Test serveur",
+      },
+    },
+  ],
+  ["publishNewsArticle", publishNewsArticle, { id }],
+  ["archiveNewsArticle", archiveNewsArticle, { id }],
 ];
 const invoke = (fn: unknown, data: unknown) =>
   (fn as (args: unknown) => Promise<unknown>)({

@@ -22,6 +22,7 @@ import { Route as ProposerStructureRouteImport } from './routes/proposer-structu
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminActualitesRouteImport } from './routes/_authenticated/admin-actualites'
 import { Route as AuthenticatedAdminAnnuaireRouteImport } from './routes/_authenticated/admin-annuaire'
 import { Route as AuthenticatedAdminCandidaturesRouteImport } from './routes/_authenticated/admin-candidatures'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -30,6 +31,7 @@ import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInvestisseurRouteImport } from './routes/_authenticated/investisseur'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as ActualitesSlugRouteImport } from './routes/actualites_.$slug'
 import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
 import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
 import { Route as FormationsBusinessPlanPrevisionnelFinancierRouteImport } from './routes/formations_.business-plan-previsionnel-financier'
@@ -113,6 +115,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminActualitesRoute =
+  AuthenticatedAdminActualitesRouteImport.update({
+    id: '/admin-actualites',
+    path: '/admin-actualites',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminAnnuaireRoute =
   AuthenticatedAdminAnnuaireRouteImport.update({
     id: '/admin-annuaire',
@@ -156,6 +164,11 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ActualitesSlugRoute = ActualitesSlugRouteImport.update({
+  id: '/actualites_/$slug',
+  path: '/actualites/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EcosystemeIndexRoute = EcosystemeIndexRouteImport.update({
   id: '/ecosysteme/',
@@ -275,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -283,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -315,6 +330,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -323,6 +339,7 @@ export interface FileRoutesByTo {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -357,6 +374,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/_authenticated/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/_authenticated/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -365,6 +383,7 @@ export interface FileRoutesById {
   '/_authenticated/investisseur': typeof AuthenticatedInvestisseurRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/actualites_/$slug': typeof ActualitesSlugRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations_/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -399,6 +418,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-actualites'
     | '/admin-annuaire'
     | '/admin-candidatures'
     | '/dashboard'
@@ -407,6 +427,7 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/actualites/$slug'
     | '/ecosysteme/$slug'
     | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
@@ -439,6 +460,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/admin'
+    | '/admin-actualites'
     | '/admin-annuaire'
     | '/admin-candidatures'
     | '/dashboard'
@@ -447,6 +469,7 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/actualites/$slug'
     | '/ecosysteme/$slug'
     | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
@@ -480,6 +503,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/_authenticated/admin'
+    | '/_authenticated/admin-actualites'
     | '/_authenticated/admin-annuaire'
     | '/_authenticated/admin-candidatures'
     | '/_authenticated/dashboard'
@@ -488,6 +512,7 @@ export interface FileRouteTypes {
     | '/_authenticated/investisseur'
     | '/_authenticated/notifications'
     | '/_authenticated/profil'
+    | '/actualites_/$slug'
     | '/ecosysteme/$slug'
     | '/formations_/business-plan-previsionnel-financier'
     | '/formations_/creer-formaliser-entreprise-senegal'
@@ -521,6 +546,7 @@ export interface RootRouteChildren {
   ProposerStructureRoute: typeof ProposerStructureRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
+  ActualitesSlugRoute: typeof ActualitesSlugRoute
   EcosystemeSlugRoute: typeof EcosystemeSlugRoute
   FormationsBusinessPlanPrevisionnelFinancierRoute: typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -632,6 +658,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin-actualites': {
+      id: '/_authenticated/admin-actualites'
+      path: '/admin-actualites'
+      fullPath: '/admin-actualites'
+      preLoaderRoute: typeof AuthenticatedAdminActualitesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin-annuaire': {
       id: '/_authenticated/admin-annuaire'
       path: '/admin-annuaire'
@@ -687,6 +720,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/profil'
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/actualites_/$slug': {
+      id: '/actualites_/$slug'
+      path: '/actualites/$slug'
+      fullPath: '/actualites/$slug'
+      preLoaderRoute: typeof ActualitesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/ecosysteme/': {
       id: '/ecosysteme/'
@@ -819,6 +859,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminActualitesRoute: typeof AuthenticatedAdminActualitesRoute
   AuthenticatedAdminAnnuaireRoute: typeof AuthenticatedAdminAnnuaireRoute
   AuthenticatedAdminCandidaturesRoute: typeof AuthenticatedAdminCandidaturesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
@@ -833,6 +874,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminActualitesRoute: AuthenticatedAdminActualitesRoute,
   AuthenticatedAdminAnnuaireRoute: AuthenticatedAdminAnnuaireRoute,
   AuthenticatedAdminCandidaturesRoute: AuthenticatedAdminCandidaturesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
@@ -862,6 +904,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProposerStructureRoute: ProposerStructureRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
+  ActualitesSlugRoute: ActualitesSlugRoute,
   EcosystemeSlugRoute: EcosystemeSlugRoute,
   FormationsBusinessPlanPrevisionnelFinancierRoute:
     FormationsBusinessPlanPrevisionnelFinancierRoute,

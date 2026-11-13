@@ -10,7 +10,17 @@ export const listPublishedNews = createServerFn({ method: "GET" })
   });
 
 export const getPublishedNewsArticle = createServerFn({ method: "GET" })
-  .inputValidator((input: unknown) => z.object({ slug: z.string().min(3).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) }).parse(input))
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        slug: z
+          .string()
+          .min(3)
+          .max(180)
+          .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      })
+      .parse(input),
+  )
   .handler(async ({ data }) => {
     const { newsPublicClient, readPublicNewsArticle } = await import("./news-public.server");
     return readPublicNewsArticle(newsPublicClient(), data.slug);

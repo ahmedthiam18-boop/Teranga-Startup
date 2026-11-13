@@ -1,21 +1,37 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { NEWS_PAGE_SIZE, publicNewsOnly, type NewsSearch, type PublicNewsArticle, type PublicNewsListItem } from "./news";
+import {
+  NEWS_PAGE_SIZE,
+  publicNewsOnly,
+  type NewsSearch,
+  type PublicNewsArticle,
+  type PublicNewsListItem,
+} from "./news";
 
-const listProjection = "id,slug,title,summary,cover_image_url,category,author_name,sources,status,published_at,updated_at";
+const listProjection =
+  "id,slug,title,summary,cover_image_url,category,author_name,sources,status,published_at,updated_at";
 const detailProjection = `${listProjection},content`;
 
 export function newsPublicClient() {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("La consultation des actualités est temporairement indisponible.");
+  if (!url || !key)
+    throw new Error("La consultation des actualités est temporairement indisponible.");
   return createClient<Database>(url, key, {
-    auth: { storage: undefined, persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    auth: {
+      storage: undefined,
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
     global: {
       fetch: (input, init) => {
-        const headers = new Headers(typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined);
+        const headers = new Headers(
+          typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
+        );
         new Headers(init?.headers).forEach((value, name) => headers.set(name, value));
-        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`)
+          headers.delete("Authorization");
         headers.set("apikey", key);
         return fetch(input, { ...init, headers });
       },
@@ -24,9 +40,17 @@ export function newsPublicClient() {
 }
 
 export async function readPublicNews(db: SupabaseClient<Database>, filters: NewsSearch) {
-  let query = db.from("news_articles").select(listProjection, { count: "exact" }).eq("status", "published");
+  let query = db
+    .from("news_articles")
+    .select(listProjection, { count: "exact" })
+    .eq("status", "published");
   const term = (filters.q ?? "").replace(/[^\p{L}\p{N}\s-]/gu, " ").trim();
-  if (term) query = query.or(["title", "summary", "author_name", "category"].map((field) => `${field}.ilike.%${term}%`).join(","));
+  if (term)
+    query = query.or(
+      ["title", "summary", "author_name", "category"]
+        .map((field) => `${field}.ilike.%${term}%`)
+        .join(","),
+    );
   else if (filters.q) query = query.eq("id", "00000000-0000-4000-8000-000000000000");
   if (filters.category) query = query.eq("category", filters.category);
   const page = filters.page ?? 1;

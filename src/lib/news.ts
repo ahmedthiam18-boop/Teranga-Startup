@@ -65,11 +65,19 @@ export const newsArticleFormSchema = z
     if (form.status === "scheduled") {
       const time = new Date(form.scheduled_for).getTime();
       if (!Number.isFinite(time) || time <= Date.now()) {
-        ctx.addIssue({ code: "custom", path: ["scheduled_for"], message: "Choisissez une date future." });
+        ctx.addIssue({
+          code: "custom",
+          path: ["scheduled_for"],
+          message: "Choisissez une date future.",
+        });
       }
     }
     if (form.status === "published" && form.sources.length === 0) {
-      ctx.addIssue({ code: "custom", path: ["sources"], message: "Ajoutez au moins une source avant publication." });
+      ctx.addIssue({
+        code: "custom",
+        path: ["sources"],
+        message: "Ajoutez au moins une source avant publication.",
+      });
     }
   });
 
@@ -103,8 +111,12 @@ export const NEWS_PAGE_SIZE = 9;
 export type NewsSearch = { q?: string; category?: string; page?: number | undefined };
 export function parseNewsSearch(input: Record<string, unknown>): NewsSearch {
   const q = typeof input["q"] === "string" ? input["q"].trim().slice(0, 100) : "";
-  const category = typeof input["category"] === "string" ? input["category"].trim().slice(0, 100) : "";
-  const raw = typeof input["page"] === "string" || typeof input["page"] === "number" ? Number(input["page"]) : 1;
+  const category =
+    typeof input["category"] === "string" ? input["category"].trim().slice(0, 100) : "";
+  const raw =
+    typeof input["page"] === "string" || typeof input["page"] === "number"
+      ? Number(input["page"])
+      : 1;
   const page = Number.isFinite(raw) ? Math.min(1000, Math.max(1, Math.floor(raw))) : 1;
   return { ...(q ? { q } : {}), ...(category ? { category } : {}), ...(page > 1 ? { page } : {}) };
 }
@@ -125,7 +137,9 @@ export type PublicNewsArticle = {
 };
 export type PublicNewsListItem = Omit<PublicNewsArticle, "content">;
 
-export function publicNewsOnly<T extends { status: string; cover_image_url: string | null; sources: unknown }>(rows: T[]) {
+export function publicNewsOnly<
+  T extends { status: string; cover_image_url: string | null; sources: unknown },
+>(rows: T[]) {
   return rows
     .filter((row) => row.status === "published")
     .map((row) => ({
@@ -137,5 +151,8 @@ export function publicNewsOnly<T extends { status: string; cover_image_url: stri
 
 export function newsDateLabel(value: string | null) {
   if (!value) return "Date non renseignée";
-  return new Date(value).toLocaleDateString("fr-FR", { dateStyle: "long", timeZone: "Africa/Dakar" });
+  return new Date(value).toLocaleDateString("fr-FR", {
+    dateStyle: "long",
+    timeZone: "Africa/Dakar",
+  });
 }

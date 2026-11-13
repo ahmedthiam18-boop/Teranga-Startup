@@ -446,7 +446,8 @@ function NewsEditor({
               Sources / références à vérifier (au moins une pour publier)
             </legend>
             <p className="text-xs text-muted-foreground">
-              Vérifiez chaque source avant publication. Son enregistrement ne constitue pas une validation du contenu.
+              Vérifiez chaque source avant publication. Son enregistrement ne constitue pas une
+              validation du contenu.
             </p>
             {form.sources.map((source, index) => (
               <div

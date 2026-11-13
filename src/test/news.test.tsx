@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NewsArticleBody, parseNewsContent } from "@/components/teranga/NewsArticleBody";
+import { NewsArticleBody } from "@/components/teranga/NewsArticleBody";
+import { parseNewsContent } from "@/lib/news-content";
 import {
   emptyNewsArticleForm,
   NEWS_CATEGORIES,

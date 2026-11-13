@@ -115,7 +115,7 @@ function AdminNewsPage() {
   );
 }
 
-function NewsEditor({ row, onDone, onSaved }: { row?: Row; onDone: () => void; onSaved: (row?: Row) => Promise<void> }) {
+function NewsEditor({ row, onDone, onSaved }: { row?: Row | undefined; onDone: () => void; onSaved: (row?: Row) => Promise<void> }) {
   const save = useServerFn(saveNewsArticle);
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);

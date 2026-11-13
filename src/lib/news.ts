@@ -100,11 +100,11 @@ export function slugifyNewsTitle(value: string) {
 }
 
 export const NEWS_PAGE_SIZE = 9;
-export type NewsSearch = { q?: string; category?: string; page?: number };
+export type NewsSearch = { q?: string; category?: string; page?: number | undefined };
 export function parseNewsSearch(input: Record<string, unknown>): NewsSearch {
-  const q = typeof input.q === "string" ? input.q.trim().slice(0, 100) : "";
-  const category = typeof input.category === "string" ? input.category.trim().slice(0, 100) : "";
-  const raw = typeof input.page === "string" || typeof input.page === "number" ? Number(input.page) : 1;
+  const q = typeof input["q"] === "string" ? input["q"].trim().slice(0, 100) : "";
+  const category = typeof input["category"] === "string" ? input["category"].trim().slice(0, 100) : "";
+  const raw = typeof input["page"] === "string" || typeof input["page"] === "number" ? Number(input["page"]) : 1;
   const page = Number.isFinite(raw) ? Math.min(1000, Math.max(1, Math.floor(raw))) : 1;
   return { ...(q ? { q } : {}), ...(category ? { category } : {}), ...(page > 1 ? { page } : {}) };
 }

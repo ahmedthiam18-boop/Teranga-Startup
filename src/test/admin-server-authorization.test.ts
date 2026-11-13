@@ -124,6 +124,23 @@ const cases: [string, unknown, unknown][] = [
     },
   ],
   ["generateGrowth", generateGrowth, proposal],
+  ["listAdminNews", listAdminNews, {}],
+  [
+    "saveNewsArticle",
+    saveNewsArticle,
+    {
+      form: {
+        ...emptyNewsArticleForm,
+        slug: "test-autorisation-editoriale",
+        title: "Test d’autorisation éditoriale",
+        summary: "Validation simulée sans aucune insertion de contenu.",
+        content: "Validation simulée sans accès à la base de données.",
+        author_name: "Test serveur",
+      },
+    },
+  ],
+  ["publishNewsArticle", publishNewsArticle, { id }],
+  ["archiveNewsArticle", archiveNewsArticle, { id }],
 ];
 const invoke = (fn: unknown, data: unknown) =>
   (fn as (args: unknown) => Promise<unknown>)({

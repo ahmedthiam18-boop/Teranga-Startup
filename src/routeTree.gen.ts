@@ -30,6 +30,7 @@ import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedInvestisseurRouteImport } from './routes/_authenticated/investisseur'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as ActualitesSlugRouteImport } from './routes/actualites_.$slug'
 import { Route as EcosystemeIndexRouteImport } from './routes/ecosysteme.index'
 import { Route as EcosystemeSlugRouteImport } from './routes/ecosysteme.$slug'
 import { Route as FormationsBusinessPlanPrevisionnelFinancierRouteImport } from './routes/formations_.business-plan-previsionnel-financier'
@@ -157,6 +158,11 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ActualitesSlugRoute = ActualitesSlugRouteImport.update({
+  id: '/actualites_/$slug',
+  path: '/actualites/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EcosystemeIndexRoute = EcosystemeIndexRouteImport.update({
   id: '/ecosysteme/',
   path: '/ecosysteme/',
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/investisseur': typeof AuthenticatedInvestisseurRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -365,6 +373,7 @@ export interface FileRoutesById {
   '/_authenticated/investisseur': typeof AuthenticatedInvestisseurRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/actualites_/$slug': typeof ActualitesSlugRoute
   '/ecosysteme/$slug': typeof EcosystemeSlugRoute
   '/formations_/business-plan-previsionnel-financier': typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   '/formations_/creer-formaliser-entreprise-senegal': typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -407,6 +416,7 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/actualites/$slug'
     | '/ecosysteme/$slug'
     | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
@@ -447,6 +457,7 @@ export interface FileRouteTypes {
     | '/investisseur'
     | '/notifications'
     | '/profil'
+    | '/actualites/$slug'
     | '/ecosysteme/$slug'
     | '/formations/business-plan-previsionnel-financier'
     | '/formations/creer-formaliser-entreprise-senegal'
@@ -488,6 +499,7 @@ export interface FileRouteTypes {
     | '/_authenticated/investisseur'
     | '/_authenticated/notifications'
     | '/_authenticated/profil'
+    | '/actualites_/$slug'
     | '/ecosysteme/$slug'
     | '/formations_/business-plan-previsionnel-financier'
     | '/formations_/creer-formaliser-entreprise-senegal'
@@ -521,6 +533,7 @@ export interface RootRouteChildren {
   ProposerStructureRoute: typeof ProposerStructureRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
+  ActualitesSlugRoute: typeof ActualitesSlugRoute
   EcosystemeSlugRoute: typeof EcosystemeSlugRoute
   FormationsBusinessPlanPrevisionnelFinancierRoute: typeof FormationsBusinessPlanPrevisionnelFinancierRoute
   FormationsCreerFormaliserEntrepriseSenegalRoute: typeof FormationsCreerFormaliserEntrepriseSenegalRoute
@@ -687,6 +700,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/profil'
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/actualites_/$slug': {
+      id: '/actualites_/$slug'
+      path: '/actualites/$slug'
+      fullPath: '/actualites/$slug'
+      preLoaderRoute: typeof ActualitesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/ecosysteme/': {
       id: '/ecosysteme/'
@@ -862,6 +882,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProposerStructureRoute: ProposerStructureRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
+  ActualitesSlugRoute: ActualitesSlugRoute,
   EcosystemeSlugRoute: EcosystemeSlugRoute,
   FormationsBusinessPlanPrevisionnelFinancierRoute:
     FormationsBusinessPlanPrevisionnelFinancierRoute,

@@ -102,6 +102,164 @@ export type Database = {
           },
         ]
       }
+      commercial_audit: {
+        Row: {
+          actor_id: string | null
+          after_data: Json
+          before_data: Json | null
+          created_at: string
+          entity: string
+          entity_id: string
+          id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          after_data: Json
+          before_data?: Json | null
+          created_at?: string
+          entity: string
+          entity_id: string
+          id?: string
+        }
+        Update: {
+          actor_id?: string | null
+          after_data?: Json
+          before_data?: Json | null
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      commercial_offers: {
+        Row: {
+          active: boolean
+          audience: string
+          cta: string
+          description: string
+          features: Json
+          key: string
+          name: string
+          period: string
+          position: number
+          price: number | null
+          quote_only: boolean
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          audience: string
+          cta?: string
+          description?: string
+          features?: Json
+          key: string
+          name: string
+          period?: string
+          position?: number
+          price?: number | null
+          quote_only?: boolean
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          audience?: string
+          cta?: string
+          description?: string
+          features?: Json
+          key?: string
+          name?: string
+          period?: string
+          position?: number
+          price?: number | null
+          quote_only?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      commercial_requests: {
+        Row: {
+          contact_name: string
+          created_at: string
+          email: string
+          id: string
+          kind: string
+          message: string
+          notes: string
+          offer_key: string
+          organization: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: string
+          kind: string
+          message?: string
+          notes?: string
+          offer_key: string
+          organization: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: string
+          kind?: string
+          message?: string
+          notes?: string
+          offer_key?: string
+          organization?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      commercial_subscriptions: {
+        Row: {
+          end_date: string | null
+          id: string
+          notes: string
+          offer_key: string
+          organization: string
+          start_date: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          end_date?: string | null
+          id?: string
+          notes?: string
+          offer_key: string
+          organization: string
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          end_date?: string | null
+          id?: string
+          notes?: string
+          offer_key?: string
+          organization?: string
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commercial_subscriptions_offer_key_fkey"
+            columns: ["offer_key"]
+            isOneToOne: false
+            referencedRelation: "commercial_offers"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
       ecosystem_org_events: {
         Row: {
           actor_id: string
@@ -1095,6 +1253,10 @@ export type Database = {
         }
         Returns: string
       }
+      save_commercial: {
+        Args: { p_entity: string; p_form: Json; p_id: string }
+        Returns: string
+      }
       save_ecosystem_proposal_notes: {
         Args: { p_id: string; p_notes: string }
         Returns: undefined
@@ -1114,6 +1276,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      submit_commercial_request: { Args: { p_form: Json }; Returns: undefined }
       submit_ecosystem_proposal: {
         Args: {
           p_category: string

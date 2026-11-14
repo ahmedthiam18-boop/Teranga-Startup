@@ -1,7 +1,13 @@
 import { useState, type ReactElement } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
+import { Bell, ChevronDown, Compass, LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Logo } from "./Logo";
@@ -18,15 +24,25 @@ export function shouldShowAdminLink(
   return signedIn && isAdmin === true && !roleError;
 }
 
+/** Public primary navigation. Startups/Investisseur stay reachable by URL but are hidden while demo-only. */
 export const NAV = [
-  { to: "/", label: "Accueil" },
   { to: "/opportunites", label: "Opportunités" },
-  { to: "/startups", label: "Startups" },
-  { to: "/formations", label: "Formations" },
-  { to: "/ressources", label: "Ressources" },
   { to: "/ecosysteme", label: "Écosystème" },
   { to: "/actualites", label: "Actualités" },
   { to: "/a-propos", label: "À propos" },
+] as const;
+
+export const LEARN_NAV = [
+  { to: "/formations", label: "Formations" },
+  { to: "/ressources", label: "Ressources" },
+] as const;
+
+export const MY_SPACE_NAV = [
+  { to: "/dashboard", label: "Tableau de bord" },
+  { to: "/profil", label: "Profil" },
+  { to: "/mes-candidatures", label: "Candidatures" },
+  { to: "/favoris", label: "Favoris" },
+  { to: "/notifications", label: "Notifications" },
 ] as const;
 
 export function Header() {
@@ -112,20 +128,21 @@ export function Header() {
             </Link>
           </Button>,
         )}
-        {actionTooltip(
-          mobile,
-          "Mon espace",
-          <Button asChild variant={mobile ? "outline" : "ghost"} size={mobile ? "default" : "icon"}>
-            <Link
-              to="/dashboard"
-              aria-label="Mon espace"
-              title="Mon espace"
-              onClick={() => setOpen(false)}
-            >
-              <User className="h-4 w-4" />
-              {mobile && "Mon espace"}
-            </Link>
-          </Button>,
+        {mobile ? null : (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Mon espace" title="Mon espace">
+                <User className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {MY_SPACE_NAV.map((n) => (
+                <DropdownMenuItem key={n.to} asChild>
+                  <Link to={n.to}>{n.label}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
         {actionTooltip(
           mobile,
@@ -168,17 +185,44 @@ export function Header() {
           <Logo />
         </div>
         <nav className="hidden shrink-0 flex-nowrap items-center gap-0.5 lg:flex xl:gap-1">
-          {NAV.map((n) => (
+          {NAV.slice(0, 1).map((n: { to: string; label: string }) => (
             <Link
               key={n.to}
               to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
               className="whitespace-nowrap rounded-full px-2 py-2 text-sm xl:px-3 font-medium text-muted-foreground transition hover:text-primary"
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}
             </Link>
           ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-sm xl:px-3 font-medium text-muted-foreground transition hover:text-primary">
+              Apprendre <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {LEARN_NAV.map((n) => (
+                <DropdownMenuItem key={n.to} asChild>
+                  <Link to={n.to}>{n.label}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {NAV.slice(1).map((n: { to: string; label: string }) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="whitespace-nowrap rounded-full px-2 py-2 text-sm xl:px-3 font-medium text-muted-foreground transition hover:text-primary"
+              activeProps={{ className: "bg-secondary text-primary" }}
+            >
+              {n.label}
+            </Link>
+          ))}
+          <Button asChild size="sm" variant="outline" className="ml-1 rounded-full">
+            <Link to="/diagnostic">
+              <Compass className="h-4 w-4" />
+              Faire mon diagnostic
+            </Link>
+          </Button>
         </nav>
         <div className="hidden shrink-0 flex-nowrap items-center gap-1 whitespace-nowrap lg:flex xl:gap-2">
           <TooltipProvider delayDuration={200}>{actions(false)}</TooltipProvider>
@@ -212,18 +256,66 @@ export function Header() {
       {open && (
         <div className="border-t bg-background lg:hidden">
           <nav className="container-page flex flex-col gap-1 py-4">
-            {NAV.map((n) => (
+            <Button asChild className="mb-2 justify-start">
+              <Link to="/diagnostic" onClick={() => setOpen(false)}>
+                <Compass className="h-4 w-4" />
+                Faire mon diagnostic
+              </Link>
+            </Button>
+            {NAV.slice(0, 1).map((n: { to: string; label: string }) => (
               <Link
                 key={n.to}
                 to={n.to}
                 onClick={() => setOpen(false)}
-                activeOptions={{ exact: n.to === "/" }}
                 className="rounded-xl px-3 py-2.5 font-medium"
                 activeProps={{ className: "bg-secondary text-primary" }}
               >
                 {n.label}
               </Link>
             ))}
+            <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Apprendre
+            </p>
+            {LEARN_NAV.map((n: { to: string; label: string }) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-2.5 font-medium"
+                activeProps={{ className: "bg-secondary text-primary" }}
+              >
+                {n.label}
+              </Link>
+            ))}
+            {NAV.slice(1).map((n: { to: string; label: string }) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-2.5 font-medium"
+                activeProps={{ className: "bg-secondary text-primary" }}
+              >
+                {n.label}
+              </Link>
+            ))}
+            {session && !loading && (
+              <>
+                <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Mon espace
+                </p>
+                {MY_SPACE_NAV.map((n: { to: string; label: string }) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-2.5 font-medium"
+                activeProps={{ className: "bg-secondary text-primary" }}
+              >
+                {n.label}
+              </Link>
+            ))}
+              </>
+            )}
             <div className="mt-3 grid grid-cols-2 gap-2">{actions(true)}</div>
           </nav>
         </div>

@@ -6,7 +6,6 @@ const cols = [
     title: "Plateforme",
     links: [
       ["/opportunites", "Opportunités"],
-      ["/startups", "Startups"],
       ["/formations", "Formations"],
       ["/ressources", "Ressources"],
     ],
@@ -14,8 +13,7 @@ const cols = [
   {
     title: "Écosystème",
     links: [
-      ["/ecosysteme", "Acteurs"],
-      ["/investisseur", "Espace investisseur"],
+      ["/ecosysteme", "Écosystème"],
       ["/actualites", "Actualités"],
     ],
   },

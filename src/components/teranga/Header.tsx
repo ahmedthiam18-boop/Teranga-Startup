@@ -1,7 +1,17 @@
 import { useState, type ReactElement } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, ChevronDown, Compass, LogOut, Menu, RotateCw, ShieldCheck, User, X } from "lucide-react";
+import {
+  Bell,
+  ChevronDown,
+  Compass,
+  LogOut,
+  Menu,
+  RotateCw,
+  ShieldCheck,
+  User,
+  X,
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -142,7 +152,11 @@ export function Header() {
                   <Link to={n.to}>{n.label}</Link>
                 </DropdownMenuItem>
               ))}
-              {showAdmin && <DropdownMenuItem asChild><Link to="/admin-offres">Gestion commerciale</Link></DropdownMenuItem>}
+              {showAdmin && (
+                <DropdownMenuItem asChild>
+                  <Link to="/admin-offres">Gestion commerciale</Link>
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -253,7 +267,11 @@ export function Header() {
               Administration
             </Link>
           </Button>
-          <Button asChild variant="ghost" className="w-full justify-start"><Link to="/admin-offres" onClick={() => setOpen(false)}>Gestion commerciale</Link></Button>
+          <Button asChild variant="ghost" className="w-full justify-start">
+            <Link to="/admin-offres" onClick={() => setOpen(false)}>
+              Gestion commerciale
+            </Link>
+          </Button>
         </div>
       )}
       {open && (
@@ -307,16 +325,16 @@ export function Header() {
                   Mon espace
                 </p>
                 {MY_SPACE_NAV.map((n: { to: string; label: string }) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2.5 font-medium"
-                activeProps={{ className: "bg-secondary text-primary" }}
-              >
-                {n.label}
-              </Link>
-            ))}
+                  <Link
+                    key={n.to}
+                    to={n.to}
+                    onClick={() => setOpen(false)}
+                    className="rounded-xl px-3 py-2.5 font-medium"
+                    activeProps={{ className: "bg-secondary text-primary" }}
+                  >
+                    {n.label}
+                  </Link>
+                ))}
               </>
             )}
             <div className="mt-3 grid grid-cols-2 gap-2">{actions(true)}</div>

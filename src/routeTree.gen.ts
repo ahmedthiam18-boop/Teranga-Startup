@@ -18,6 +18,7 @@ import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as FormationsRouteImport } from './routes/formations'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
+import { Route as NosOffresRouteImport } from './routes/nos-offres'
 import { Route as ProposerStructureRouteImport } from './routes/proposer-structure'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
@@ -25,6 +26,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAdminActualitesRouteImport } from './routes/_authenticated/admin-actualites'
 import { Route as AuthenticatedAdminAnnuaireRouteImport } from './routes/_authenticated/admin-annuaire'
 import { Route as AuthenticatedAdminCandidaturesRouteImport } from './routes/_authenticated/admin-candidatures'
+import { Route as AuthenticatedAdminOffresRouteImport } from './routes/_authenticated/admin-offres'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedFavorisRouteImport } from './routes/_authenticated/favoris'
 import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated/growth'
@@ -95,6 +97,11 @@ const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
   path: '/mot-de-passe-oublie',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NosOffresRoute = NosOffresRouteImport.update({
+  id: '/nos-offres',
+  path: '/nos-offres',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProposerStructureRoute = ProposerStructureRouteImport.update({
   id: '/proposer-structure',
   path: '/proposer-structure',
@@ -131,6 +138,12 @@ const AuthenticatedAdminCandidaturesRoute =
   AuthenticatedAdminCandidaturesRouteImport.update({
     id: '/admin-candidatures',
     path: '/admin-candidatures',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminOffresRoute =
+  AuthenticatedAdminOffresRouteImport.update({
+    id: '/admin-offres',
+    path: '/admin-offres',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -284,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/nos-offres': typeof NosOffresRoute
   '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -291,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
+  '/admin-offres': typeof AuthenticatedAdminOffresRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
   '/growth': typeof AuthenticatedGrowthRoute
@@ -326,6 +341,7 @@ export interface FileRoutesByTo {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/nos-offres': typeof NosOffresRoute
   '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -333,6 +349,7 @@ export interface FileRoutesByTo {
   '/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
+  '/admin-offres': typeof AuthenticatedAdminOffresRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
   '/growth': typeof AuthenticatedGrowthRoute
@@ -370,6 +387,7 @@ export interface FileRoutesById {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/nos-offres': typeof NosOffresRoute
   '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -377,6 +395,7 @@ export interface FileRoutesById {
   '/_authenticated/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/_authenticated/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/_authenticated/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
+  '/_authenticated/admin-offres': typeof AuthenticatedAdminOffresRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/favoris': typeof AuthenticatedFavorisRoute
   '/_authenticated/growth': typeof AuthenticatedGrowthRoute
@@ -414,6 +433,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/nos-offres'
     | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
@@ -421,6 +441,7 @@ export interface FileRouteTypes {
     | '/admin-actualites'
     | '/admin-annuaire'
     | '/admin-candidatures'
+    | '/admin-offres'
     | '/dashboard'
     | '/favoris'
     | '/growth'
@@ -456,6 +477,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/nos-offres'
     | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
@@ -463,6 +485,7 @@ export interface FileRouteTypes {
     | '/admin-actualites'
     | '/admin-annuaire'
     | '/admin-candidatures'
+    | '/admin-offres'
     | '/dashboard'
     | '/favoris'
     | '/growth'
@@ -499,6 +522,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/nos-offres'
     | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
@@ -506,6 +530,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin-actualites'
     | '/_authenticated/admin-annuaire'
     | '/_authenticated/admin-candidatures'
+    | '/_authenticated/admin-offres'
     | '/_authenticated/dashboard'
     | '/_authenticated/favoris'
     | '/_authenticated/growth'
@@ -543,6 +568,7 @@ export interface RootRouteChildren {
   FormationsRoute: typeof FormationsRoute
   InscriptionRoute: typeof InscriptionRoute
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
+  NosOffresRoute: typeof NosOffresRoute
   ProposerStructureRoute: typeof ProposerStructureRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
@@ -630,6 +656,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MotDePasseOublieRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nos-offres': {
+      id: '/nos-offres'
+      path: '/nos-offres'
+      fullPath: '/nos-offres'
+      preLoaderRoute: typeof NosOffresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proposer-structure': {
       id: '/proposer-structure'
       path: '/proposer-structure'
@@ -677,6 +710,13 @@ declare module '@tanstack/react-router' {
       path: '/admin-candidatures'
       fullPath: '/admin-candidatures'
       preLoaderRoute: typeof AuthenticatedAdminCandidaturesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin-offres': {
+      id: '/_authenticated/admin-offres'
+      path: '/admin-offres'
+      fullPath: '/admin-offres'
+      preLoaderRoute: typeof AuthenticatedAdminOffresRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -862,6 +902,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminActualitesRoute: typeof AuthenticatedAdminActualitesRoute
   AuthenticatedAdminAnnuaireRoute: typeof AuthenticatedAdminAnnuaireRoute
   AuthenticatedAdminCandidaturesRoute: typeof AuthenticatedAdminCandidaturesRoute
+  AuthenticatedAdminOffresRoute: typeof AuthenticatedAdminOffresRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedFavorisRoute: typeof AuthenticatedFavorisRoute
   AuthenticatedGrowthRoute: typeof AuthenticatedGrowthRoute
@@ -877,6 +918,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminActualitesRoute: AuthenticatedAdminActualitesRoute,
   AuthenticatedAdminAnnuaireRoute: AuthenticatedAdminAnnuaireRoute,
   AuthenticatedAdminCandidaturesRoute: AuthenticatedAdminCandidaturesRoute,
+  AuthenticatedAdminOffresRoute: AuthenticatedAdminOffresRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedFavorisRoute: AuthenticatedFavorisRoute,
   AuthenticatedGrowthRoute: AuthenticatedGrowthRoute,
@@ -901,6 +943,7 @@ const rootRouteChildren: RootRouteChildren = {
   FormationsRoute: FormationsRoute,
   InscriptionRoute: InscriptionRoute,
   MotDePasseOublieRoute: MotDePasseOublieRoute,
+  NosOffresRoute: NosOffresRoute,
   ProposerStructureRoute: ProposerStructureRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,

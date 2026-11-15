@@ -8,6 +8,7 @@ const cols = [
       ["/opportunites", "Opportunités"],
       ["/formations", "Formations"],
       ["/ressources", "Ressources"],
+      ["/nos-offres", "Nos offres"],
     ],
   },
   {

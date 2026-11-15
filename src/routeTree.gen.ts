@@ -18,6 +18,7 @@ import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as FormationsRouteImport } from './routes/formations'
 import { Route as InscriptionRouteImport } from './routes/inscription'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
+import { Route as NosOffresRouteImport } from './routes/nos-offres'
 import { Route as ProposerStructureRouteImport } from './routes/proposer-structure'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
@@ -93,6 +94,11 @@ const InscriptionRoute = InscriptionRouteImport.update({
 const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
   id: '/mot-de-passe-oublie',
   path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosOffresRoute = NosOffresRouteImport.update({
+  id: '/nos-offres',
+  path: '/nos-offres',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProposerStructureRoute = ProposerStructureRouteImport.update({
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/nos-offres': typeof NosOffresRoute
   '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -326,6 +333,7 @@ export interface FileRoutesByTo {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/nos-offres': typeof NosOffresRoute
   '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/formations': typeof FormationsRoute
   '/inscription': typeof InscriptionRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/nos-offres': typeof NosOffresRoute
   '/proposer-structure': typeof ProposerStructureRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/nos-offres'
     | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/nos-offres'
     | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
@@ -499,6 +510,7 @@ export interface FileRouteTypes {
     | '/formations'
     | '/inscription'
     | '/mot-de-passe-oublie'
+    | '/nos-offres'
     | '/proposer-structure'
     | '/reset-password'
     | '/ressources'
@@ -543,6 +555,7 @@ export interface RootRouteChildren {
   FormationsRoute: typeof FormationsRoute
   InscriptionRoute: typeof InscriptionRoute
   MotDePasseOublieRoute: typeof MotDePasseOublieRoute
+  NosOffresRoute: typeof NosOffresRoute
   ProposerStructureRoute: typeof ProposerStructureRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
@@ -628,6 +641,13 @@ declare module '@tanstack/react-router' {
       path: '/mot-de-passe-oublie'
       fullPath: '/mot-de-passe-oublie'
       preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-offres': {
+      id: '/nos-offres'
+      path: '/nos-offres'
+      fullPath: '/nos-offres'
+      preLoaderRoute: typeof NosOffresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proposer-structure': {
@@ -901,6 +921,7 @@ const rootRouteChildren: RootRouteChildren = {
   FormationsRoute: FormationsRoute,
   InscriptionRoute: InscriptionRoute,
   MotDePasseOublieRoute: MotDePasseOublieRoute,
+  NosOffresRoute: NosOffresRoute,
   ProposerStructureRoute: ProposerStructureRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,

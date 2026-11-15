@@ -30,6 +30,7 @@ export const NAV = [
   { to: "/ecosysteme", label: "Écosystème" },
   { to: "/actualites", label: "Actualités" },
   { to: "/a-propos", label: "À propos" },
+  { to: "/nos-offres", label: "Nos offres" },
 ] as const;
 
 export const LEARN_NAV = [
@@ -141,6 +142,7 @@ export function Header() {
                   <Link to={n.to}>{n.label}</Link>
                 </DropdownMenuItem>
               ))}
+              {showAdmin && <DropdownMenuItem asChild><Link to="/admin-offres">Gestion commerciale</Link></DropdownMenuItem>}
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -251,6 +253,7 @@ export function Header() {
               Administration
             </Link>
           </Button>
+          <Button asChild variant="ghost" className="w-full justify-start"><Link to="/admin-offres" onClick={() => setOpen(false)}>Gestion commerciale</Link></Button>
         </div>
       )}
       {open && (

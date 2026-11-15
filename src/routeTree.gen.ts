@@ -26,6 +26,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAdminActualitesRouteImport } from './routes/_authenticated/admin-actualites'
 import { Route as AuthenticatedAdminAnnuaireRouteImport } from './routes/_authenticated/admin-annuaire'
 import { Route as AuthenticatedAdminCandidaturesRouteImport } from './routes/_authenticated/admin-candidatures'
+import { Route as AuthenticatedAdminOffresRouteImport } from './routes/_authenticated/admin-offres'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedFavorisRouteImport } from './routes/_authenticated/favoris'
 import { Route as AuthenticatedGrowthRouteImport } from './routes/_authenticated/growth'
@@ -137,6 +138,12 @@ const AuthenticatedAdminCandidaturesRoute =
   AuthenticatedAdminCandidaturesRouteImport.update({
     id: '/admin-candidatures',
     path: '/admin-candidatures',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminOffresRoute =
+  AuthenticatedAdminOffresRouteImport.update({
+    id: '/admin-offres',
+    path: '/admin-offres',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -298,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
+  '/admin-offres': typeof AuthenticatedAdminOffresRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
   '/growth': typeof AuthenticatedGrowthRoute
@@ -341,6 +349,7 @@ export interface FileRoutesByTo {
   '/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
+  '/admin-offres': typeof AuthenticatedAdminOffresRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/favoris': typeof AuthenticatedFavorisRoute
   '/growth': typeof AuthenticatedGrowthRoute
@@ -386,6 +395,7 @@ export interface FileRoutesById {
   '/_authenticated/admin-actualites': typeof AuthenticatedAdminActualitesRoute
   '/_authenticated/admin-annuaire': typeof AuthenticatedAdminAnnuaireRoute
   '/_authenticated/admin-candidatures': typeof AuthenticatedAdminCandidaturesRoute
+  '/_authenticated/admin-offres': typeof AuthenticatedAdminOffresRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/favoris': typeof AuthenticatedFavorisRoute
   '/_authenticated/growth': typeof AuthenticatedGrowthRoute
@@ -431,6 +441,7 @@ export interface FileRouteTypes {
     | '/admin-actualites'
     | '/admin-annuaire'
     | '/admin-candidatures'
+    | '/admin-offres'
     | '/dashboard'
     | '/favoris'
     | '/growth'
@@ -474,6 +485,7 @@ export interface FileRouteTypes {
     | '/admin-actualites'
     | '/admin-annuaire'
     | '/admin-candidatures'
+    | '/admin-offres'
     | '/dashboard'
     | '/favoris'
     | '/growth'
@@ -518,6 +530,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin-actualites'
     | '/_authenticated/admin-annuaire'
     | '/_authenticated/admin-candidatures'
+    | '/_authenticated/admin-offres'
     | '/_authenticated/dashboard'
     | '/_authenticated/favoris'
     | '/_authenticated/growth'
@@ -697,6 +710,13 @@ declare module '@tanstack/react-router' {
       path: '/admin-candidatures'
       fullPath: '/admin-candidatures'
       preLoaderRoute: typeof AuthenticatedAdminCandidaturesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin-offres': {
+      id: '/_authenticated/admin-offres'
+      path: '/admin-offres'
+      fullPath: '/admin-offres'
+      preLoaderRoute: typeof AuthenticatedAdminOffresRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -882,6 +902,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminActualitesRoute: typeof AuthenticatedAdminActualitesRoute
   AuthenticatedAdminAnnuaireRoute: typeof AuthenticatedAdminAnnuaireRoute
   AuthenticatedAdminCandidaturesRoute: typeof AuthenticatedAdminCandidaturesRoute
+  AuthenticatedAdminOffresRoute: typeof AuthenticatedAdminOffresRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedFavorisRoute: typeof AuthenticatedFavorisRoute
   AuthenticatedGrowthRoute: typeof AuthenticatedGrowthRoute
@@ -897,6 +918,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminActualitesRoute: AuthenticatedAdminActualitesRoute,
   AuthenticatedAdminAnnuaireRoute: AuthenticatedAdminAnnuaireRoute,
   AuthenticatedAdminCandidaturesRoute: AuthenticatedAdminCandidaturesRoute,
+  AuthenticatedAdminOffresRoute: AuthenticatedAdminOffresRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedFavorisRoute: AuthenticatedFavorisRoute,
   AuthenticatedGrowthRoute: AuthenticatedGrowthRoute,

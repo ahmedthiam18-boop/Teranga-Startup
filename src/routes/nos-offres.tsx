@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Loader2 } from "lucide-react";
@@ -20,10 +20,15 @@ export const Route = createFileRoute("/nos-offres")({
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(offersQuery),
-  errorComponent: () => <section className="container-page space-y-4 py-16"><h1 className="text-3xl">Nos offres</h1><p role="alert">Les offres sont temporairement indisponibles.</p><Button onClick={() => void Route.router.invalidate()}>Réessayer</Button></section>,
+  errorComponent: OffersError,
   notFoundComponent: () => <p className="container-page py-16">Offre introuvable.</p>,
   component: OffersPage,
 });
+
+function OffersError() {
+  const router = useRouter();
+  return <section className="container-page space-y-4 py-16"><h1 className="text-3xl">Nos offres</h1><p role="alert">Les offres sont temporairement indisponibles.</p><Button onClick={() => void router.invalidate()}>Réessayer</Button></section>;
+}
 
 function OffersPage() {
   const { data: offers } = useSuspenseQuery(offersQuery);

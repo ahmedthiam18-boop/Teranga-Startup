@@ -169,6 +169,13 @@
       "when": 1794631024534,
       "tag": "0023_commercial_visibility_defaults",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1794789676754,
+      "tag": "0024_commercial_intake_validation",
+      "breakpoints": true
     }
   ]
 }

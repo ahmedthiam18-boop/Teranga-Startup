@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -340,8 +340,10 @@ function CommercialEditor({
   const save = useServerFn(saveCommercial);
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving.current) return;
     const f = new FormData(event.currentTarget);
     const text = (key: string) => String(f.get(key) ?? "");
     let input: unknown;
@@ -400,6 +402,7 @@ function CommercialEditor({
       )
     )
       return;
+    saving.current = true;
     setBusy(true);
     setErrors([]);
     try {
@@ -408,6 +411,7 @@ function CommercialEditor({
     } catch (e) {
       setErrors([e instanceof Error ? e.message : "Enregistrement impossible."]);
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }

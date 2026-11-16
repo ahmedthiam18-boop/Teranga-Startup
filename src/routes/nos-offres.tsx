@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -191,11 +191,13 @@ function CommercialRequestForm({
   selection: { offer: Offer; kind: "devis" | "demonstration" };
 }) {
   const send = useServerFn(submitCommercialRequest);
+  const sending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current || saved) return;
     const fields = new FormData(event.currentTarget);
     const parsed = requestSchema.safeParse({
       offer_key: selection.offer.key,
@@ -211,6 +213,7 @@ function CommercialRequestForm({
       setErrors(["Vérifiez les champs obligatoires, l’adresse email et votre consentement."]);
       return;
     }
+    sending.current = true;
     setBusy(true);
     setErrors([]);
     try {
@@ -221,6 +224,7 @@ function CommercialRequestForm({
         error instanceof Error ? error.message : "La demande n’a pas pu être enregistrée.",
       ]);
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }

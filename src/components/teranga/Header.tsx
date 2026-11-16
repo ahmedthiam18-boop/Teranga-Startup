@@ -196,7 +196,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-lg">
-      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 lg:flex lg:flex-nowrap lg:gap-2 lg:px-4 xl:gap-4 xl:max-w-[96rem] 2xl:px-8">
+      <div className="container-page grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center justify-between gap-4 py-2 lg:flex lg:flex-wrap lg:gap-2 lg:px-4 xl:flex-nowrap xl:gap-4 xl:max-w-[96rem] 2xl:px-8">
         <div className="min-w-0 lg:shrink-0 lg:[&>a>span:last-child]:sr-only xl:[&>a>span:last-child]:not-sr-only xl:[&>a]:gap-2 xl:[&>a>span:first-child]:h-8 xl:[&>a>span:first-child]:w-8 xl:[&>a>span:last-child]:text-base 2xl:[&>a]:gap-2.5 2xl:[&>a>span:first-child]:h-9 2xl:[&>a>span:first-child]:w-9 2xl:[&>a>span:last-child]:text-lg">
           <Logo />
         </div>

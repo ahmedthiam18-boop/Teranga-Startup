@@ -31,7 +31,8 @@ export function mergeOffers(overrides: Offer[], publicOnly = true) {
  return [...merged.values()].filter(o=>!publicOnly || o.active).sort((a,b)=>a.position-b.position || a.key.localeCompare(b.key));
 }
 export const requestSchema = z.object({offer_key: offerSchema.shape.key, kind:z.enum(['devis','demonstration']),organization:z.string().trim().min(2).max(200),contact_name:z.string().trim().min(2).max(120),email:z.string().trim().email().max(254),message:z.string().max(2000),consent:z.literal(true),website:z.string().max(0)});
-export const subscriptionSchema = z.object({organization:z.string().trim().min(2).max(200),offer_key:offerSchema.shape.key,status:z.enum(['essai','actif','en_attente','suspendu','expire']),start_date:z.string().regex(/^$|^\d{4}-\d{2}-\d{2}$/),end_date:z.string().regex(/^$|^\d{4}-\d{2}-\d{2}$/),notes:z.string().max(3000),confirm_activation:z.boolean()}).superRefine((v,ctx)=>{
+const commercialDate = z.union([z.literal(''), z.string().date('Date invalide.')]);
+export const subscriptionSchema = z.object({organization:z.string().trim().min(2).max(200),offer_key:offerSchema.shape.key,status:z.enum(['essai','actif','en_attente','suspendu','expire']),start_date:commercialDate,end_date:commercialDate,notes:z.string().max(3000),confirm_activation:z.boolean()}).superRefine((v,ctx)=>{
  if(v.end_date && v.start_date && v.end_date<v.start_date) ctx.addIssue({code:'custom',message:'La fin doit suivre le début.'});
  if(v.status==='actif' && (!v.confirm_activation || !v.start_date || v.notes.trim().length<5)) ctx.addIssue({code:'custom',message:'Confirmez l’activation, la date de début et une note de validation.'});
 });

@@ -227,7 +227,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="whitespace-nowrap rounded-full px-2 py-2 text-sm xl:px-3 font-medium text-muted-foreground transition hover:text-primary"
+              className={`whitespace-nowrap rounded-full py-2 text-sm font-medium text-muted-foreground transition hover:text-primary ${n.to === "/nos-offres" ? "px-0.5 xl:px-0.5" : "px-2 xl:px-3"}`}
               activeProps={{ className: "bg-secondary text-primary" }}
             >
               {n.label}

@@ -14,7 +14,11 @@ export const getPublicOffers=createServerFn({method:'GET'}).handler(async()=>{
  if(error) throw new Error('Impossible de charger les offres.');
  return mergeOffers((data??[]).map(o=>offerSchema.parse(o)));
 });
-export const submitCommercialRequest=createServerFn({method:'POST'}).inputValidator((v:unknown)=>requestSchema.parse(v)).handler(async({data})=>{
+export const submitCommercialRequest=createServerFn({method:'POST'}).inputValidator((v:unknown)=>{
+ const parsed=requestSchema.safeParse(v);
+ if(!parsed.success) throw new Error('Vérifiez les champs obligatoires, l’adresse email et votre consentement.');
+ return parsed.data;
+}).handler(async({data})=>{
  const {commercialPublicClient}=await import('./public.server');
  const db=commercialPublicClient();
  const offers=await db.from('commercial_offers').select('*');

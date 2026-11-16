@@ -89,4 +89,23 @@ describe("Demandes et activations manuelles — validation", () => {
       saveSchema.safeParse({ entity: "subscription", form: { ...subscription, status: "paid" } })
         .success,
     ).toBe(false));
+  it.each(["2026-02-30", "2026-13-01", "2026-00-10", "2026-11-31"])(
+    "refuse une date impossible %s avant la commande serveur",
+    (date) => {
+      expect(subscriptionSchema.safeParse({ ...subscription, start_date: date }).success).toBe(false);
+      expect(subscriptionSchema.safeParse({ ...subscription, end_date: date }).success).toBe(false);
+    },
+  );
+  it("accepte le jour bissextile valide et refuse celui d’une année ordinaire", () => {
+    expect(subscriptionSchema.safeParse({ ...subscription, start_date: "2028-02-29" }).success).toBe(true);
+    expect(subscriptionSchema.safeParse({ ...subscription, start_date: "2027-02-29" }).success).toBe(false);
+  });
+  it.each(["nouvelle", "contactee", "en_cours", "cloturee"])("accepte uniquement les statuts de demande prévus : %s", (status) => {
+    expect(saveSchema.safeParse({ entity: "request", id: "00000000-0000-4000-8000-000000000001", form: { status, notes: "" } }).success).toBe(true);
+  });
+  it("refuse un statut de demande inconnu et les notes trop longues", () => {
+    const input = { entity: "request", id: "00000000-0000-4000-8000-000000000001", form: { status: "paid", notes: "" } };
+    expect(saveSchema.safeParse(input).success).toBe(false);
+    expect(saveSchema.safeParse({ ...input, form: { status: "nouvelle", notes: "x".repeat(3001) } }).success).toBe(false);
+  });
 });

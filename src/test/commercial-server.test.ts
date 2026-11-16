@@ -191,11 +191,19 @@ describe("Commandes commerciales — simulation sans données persistées", () =
     { contact_name: null },
     { message: "x".repeat(2001) },
   ])("refuse une demande invalide avant tout accès externe : %j", async (override) => {
-    await expect(invoke(submitCommercialRequest, {
-      offer_key: "pro-essentiel", kind: "devis", organization: "Organisation",
-      contact_name: "Contact", email: "contact@example.test", message: "", consent: true,
-      website: "", ...override,
-    })).rejects.toThrow("Vérifiez les champs");
+    await expect(
+      invoke(submitCommercialRequest, {
+        offer_key: "pro-essentiel",
+        kind: "devis",
+        organization: "Organisation",
+        contact_name: "Contact",
+        email: "contact@example.test",
+        message: "",
+        consent: true,
+        website: "",
+        ...override,
+      }),
+    ).rejects.toThrow("Vérifiez les champs");
     expect(state.publicFrom).not.toHaveBeenCalled();
     expect(state.publicRpc).not.toHaveBeenCalled();
   });
@@ -204,13 +212,23 @@ describe("Commandes commerciales — simulation sans données persistées", () =
     ["private database detail", "La demande n’a pas pu être enregistrée"],
   ])("masque les détails privés de l’erreur RPC %s", async (message, expected) => {
     state.publicRpc.mockResolvedValue({ data: null, error: { message } });
-    await expect(invoke(submitCommercialRequest, {
-      offer_key: "pro-essentiel", kind: "devis", organization: "Organisation",
-      contact_name: "Contact", email: "contact@example.test", message: "", consent: true, website: "",
-    })).rejects.toThrow(expected);
+    await expect(
+      invoke(submitCommercialRequest, {
+        offer_key: "pro-essentiel",
+        kind: "devis",
+        organization: "Organisation",
+        contact_name: "Contact",
+        email: "contact@example.test",
+        message: "",
+        consent: true,
+        website: "",
+      }),
+    ).rejects.toThrow(expected);
   });
   it("une erreur de lecture publique n’est pas déguisée en catalogue chargé", async () => {
-    state.publicFrom.mockReturnValue({ select: async () => ({ data: null, error: { message: "private" } }) });
+    state.publicFrom.mockReturnValue({
+      select: async () => ({ data: null, error: { message: "private" } }),
+    });
     await expect(invoke(getPublicOffers)).rejects.toThrow("Impossible de charger les offres");
   });
 });

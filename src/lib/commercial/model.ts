@@ -199,3 +199,49 @@ export function priceLabel(o: Offer) {
     ? "Sur devis"
     : `${o.quote_only ? "À partir de " : ""}${new Intl.NumberFormat("fr-FR").format(o.price)} FCFA / ${o.period}`;
 }
+// 30-day trial: only an explicit choice of an eligible paid offer; dates are set by the database.
+export const TRIAL_DAYS = 30;
+export const TRIAL_ALERT_DAYS = [7, 3, 1] as const;
+export const TRIAL_ELIGIBLE_KEYS = [
+  "pro-essentiel",
+  "pro-business",
+  "pro-reseau",
+  "invest",
+  "invest-pro",
+] as const;
+export const trialRequestSchema = z.object({
+  offer_key: z.enum(TRIAL_ELIGIBLE_KEYS),
+  consent: z.literal(true),
+});
+export const trialActionSchema = z.object({
+  id: z.string().uuid(),
+  action: z.enum(["activer", "convertir", "annuler"]),
+  note: z.string().trim().min(5).max(3000),
+  confirm: z.literal(true),
+});
+export function isTrialEligible(o: Pick<Offer, "key" | "active" | "price" | "quote_only">) {
+  return (
+    (TRIAL_ELIGIBLE_KEYS as readonly string[]).includes(o.key) &&
+    o.active &&
+    o.price !== null &&
+    o.price > 0 &&
+    !o.quote_only
+  );
+}
+export function trialEnd(start: Date) {
+  return new Date(start.getTime() + TRIAL_DAYS * 86_400_000);
+}
+export function trialDaysLeft(endsAt: string | Date, now = new Date()) {
+  return Math.max(0, Math.ceil((new Date(endsAt).getTime() - now.getTime()) / 86_400_000));
+}
+export function dueTrialAlerts(endsAt: string | Date, now = new Date()) {
+  const ms = new Date(endsAt).getTime() - now.getTime();
+  return ms <= 0 ? [] : TRIAL_ALERT_DAYS.filter((d) => ms <= d * 86_400_000);
+}
+export const trialStatusLabel: Record<string, string> = {
+  demande: "Demandé",
+  actif: "Actif",
+  expire: "Expiré",
+  converti: "Converti",
+  annule: "Annulé",
+};

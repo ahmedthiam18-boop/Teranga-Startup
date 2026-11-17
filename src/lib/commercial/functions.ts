@@ -2,7 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { mergeOffers, offerSchema, requestSchema, saveSchema } from "./model";
+import {
+  mergeOffers,
+  offerSchema,
+  requestSchema,
+  saveSchema,
+  trialActionSchema,
+  trialRequestSchema,
+} from "./model";
 export async function assertCommercialAdmin(context: {
   supabase: SupabaseClient<Database>;
   userId: string;
@@ -101,4 +108,60 @@ export const saveCommercial = createServerFn({ method: "POST" })
     if (result.error)
       throw new Error("Enregistrement refusé. Vérifiez les champs et vos permissions.");
     return result.data;
+  });
+
+const trialErrors: Record<string, string> = {
+  "Essai déjà utilisé": "Votre compte a déjà bénéficié d’un essai gratuit.",
+  "Offre non éligible": "Cette offre n’ouvre pas droit à un essai.",
+  "Consentement requis": "Confirmez votre choix pour demander l’essai.",
+};
+export const requestCommercialTrial = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: unknown) => {
+    const parsed = trialRequestSchema.safeParse(v);
+    if (!parsed.success) throw new Error("Offre non éligible ou confirmation manquante.");
+    return parsed.data;
+  })
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.rpc("request_commercial_trial", {
+      p_offer_key: data.offer_key,
+      p_consent: data.consent,
+    });
+    if (error) {
+      const known = Object.keys(trialErrors).find((k) => error.message.includes(k));
+      throw new Error(known ? trialErrors[known] : "La demande d’essai n’a pas pu être enregistrée.");
+    }
+    return { requested: true };
+  });
+export const getMyCommercialTrial = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.rpc("get_my_commercial_trial");
+    if (error) throw new Error("Impossible de charger votre essai.");
+    return data?.[0] ?? null;
+  });
+export const getAdminTrials = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertCommercialAdmin(context);
+    const { data, error } = await context.supabase
+      .from("commercial_trials")
+      .select("*")
+      .order("requested_at", { ascending: false });
+    if (error) throw new Error("Impossible de charger les essais.");
+    return data ?? [];
+  });
+export const adminCommercialTrial = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((v: unknown) => trialActionSchema.parse(v))
+  .handler(async ({ data, context }) => {
+    await assertCommercialAdmin(context);
+    const { error } = await context.supabase.rpc("admin_commercial_trial", {
+      p_id: data.id,
+      p_action: data.action,
+      p_note: data.note,
+      p_confirm: data.confirm,
+    });
+    if (error) throw new Error("Action refusée : transition non autorisée ou note manquante.");
+    return { saved: true };
   });

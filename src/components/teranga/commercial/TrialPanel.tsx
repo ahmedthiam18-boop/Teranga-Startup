@@ -54,8 +54,8 @@ export function TrialPanel({ offers }: { offers: Offer[] }) {
         Réservé aux comptes qui choisissent explicitement une offre PRO ou INVEST. Il démarre à
         l’activation de l’offre, après validation par l’équipe. À l’échéance, aucun prélèvement
         automatique : une souscription explicite est nécessaire pour continuer. Sans souscription,
-        seuls les avantages payants sont suspendus ; votre compte et vos données sont conservés.
-        Un seul essai par compte.
+        seuls les avantages payants sont suspendus ; votre compte et vos données sont conservés. Un
+        seul essai par compte.
       </p>
       {loading ? null : !uid ? (
         <Button asChild className="mt-4">

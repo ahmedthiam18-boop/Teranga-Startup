@@ -129,7 +129,9 @@ export const requestCommercialTrial = createServerFn({ method: "POST" })
     });
     if (error) {
       const known = Object.keys(trialErrors).find((k) => error.message.includes(k));
-      throw new Error(known ? trialErrors[known] : "La demande d’essai n’a pas pu être enregistrée.");
+      throw new Error(
+        known ? trialErrors[known] : "La demande d’essai n’a pas pu être enregistrée.",
+      );
     }
     return { requested: true };
   });

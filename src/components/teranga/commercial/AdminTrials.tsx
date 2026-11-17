@@ -11,7 +11,7 @@ const actions = {
   expire: ["convertir"],
 } as Record<string, ("activer" | "convertir" | "annuler")[]>;
 
-export function AdminTrials({ uid }: { uid?: string }) {
+export function AdminTrials({ uid }: { uid: string | undefined }) {
   const list = useServerFn(getAdminTrials);
   const act = useServerFn(adminCommercialTrial);
   const qc = useQueryClient();

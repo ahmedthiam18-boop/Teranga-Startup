@@ -260,6 +260,45 @@ export type Database = {
           },
         ]
       }
+      commercial_trials: {
+        Row: {
+          converted_at: string | null
+          ends_at: string | null
+          id: string
+          notes: string
+          offer_key: string
+          requested_at: string
+          started_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          converted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          notes?: string
+          offer_key: string
+          requested_at?: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          converted_at?: string | null
+          ends_at?: string | null
+          id?: string
+          notes?: string
+          offer_key?: string
+          requested_at?: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       ecosystem_org_events: {
         Row: {
           actor_id: string
@@ -1194,6 +1233,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_commercial_trial: {
+        Args: {
+          p_action: string
+          p_confirm: boolean
+          p_id: string
+          p_note: string
+        }
+        Returns: undefined
+      }
       archive_news_article: { Args: { p_id: string }; Returns: undefined }
       ecosystem_proposal_url_valid: {
         Args: { p_url: string }
@@ -1202,6 +1250,17 @@ export type Database = {
       ecosystem_transition: {
         Args: { p_id: string; p_note?: string; p_to: string }
         Returns: undefined
+      }
+      expire_commercial_trials: { Args: never; Returns: number }
+      get_my_commercial_trial: {
+        Args: never
+        Returns: {
+          ends_at: string
+          offer_key: string
+          requested_at: string
+          started_at: string
+          status: string
+        }[]
       }
       growth_decide: {
         Args: { p_comment?: string; p_decision: string; p_task_id: string }
@@ -1219,6 +1278,10 @@ export type Database = {
       is_published_opportunity: { Args: { _id: string }; Returns: boolean }
       news_sources_valid: { Args: { p_sources: Json }; Returns: boolean }
       publish_news_article: { Args: { p_id: string }; Returns: undefined }
+      request_commercial_trial: {
+        Args: { p_consent: boolean; p_offer_key: string }
+        Returns: string
+      }
       review_application: {
         Args: {
           p_application_id: string

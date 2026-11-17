@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { TrialPanel } from "@/components/teranga/commercial/TrialPanel";
 import { getPublicOffers, submitCommercialRequest } from "@/lib/commercial/functions";
 import {
   audiences,
@@ -149,6 +150,7 @@ function OffersPage() {
             </section>
           ) : null;
         })}
+        <TrialPanel offers={offers} />
         {offers.length === 0 && (
           <p className="py-10">Aucune offre professionnelle disponible actuellement.</p>
         )}

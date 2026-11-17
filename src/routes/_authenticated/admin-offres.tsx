@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useAuth, useIsAdmin } from "@/lib/auth";
+import { AdminTrials } from "@/components/teranga/commercial/AdminTrials";
 import { getAdminCommercial, saveCommercial } from "@/lib/commercial/functions";
 import {
   audiences,
@@ -166,6 +167,7 @@ function AdminOffersPage() {
                 <TabsTrigger value="subscriptions">
                   Abonnements ({query.data.subscriptions.length})
                 </TabsTrigger>
+                <TabsTrigger value="trials">Essais</TabsTrigger>
                 <TabsTrigger value="audit">Journal</TabsTrigger>
               </TabsList>
               <TabsContent value="offers" className="space-y-4">
@@ -278,6 +280,9 @@ function AdminOffersPage() {
                 {!query.data.subscriptions.length && (
                   <p className="py-8 text-muted-foreground">Aucun abonnement enregistré.</p>
                 )}
+              </TabsContent>
+              <TabsContent value="trials">
+                <AdminTrials uid={session?.user.id} />
               </TabsContent>
               <TabsContent value="audit">
                 <p className="my-4 text-sm text-muted-foreground">

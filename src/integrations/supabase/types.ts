@@ -1274,6 +1274,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      insights_summary: {
+        Args: {
+          p_from: string
+          p_region?: string
+          p_role?: string
+          p_sector?: string
+          p_to: string
+        }
+        Returns: Json
+      }
       is_open_opportunity: { Args: { _id: string }; Returns: boolean }
       is_published_opportunity: { Args: { _id: string }; Returns: boolean }
       news_sources_valid: { Args: { p_sources: Json }; Returns: boolean }

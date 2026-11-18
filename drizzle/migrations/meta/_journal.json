@@ -183,6 +183,13 @@
       "when": 1794880213863,
       "tag": "0025_commercial_trials",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1794961815874,
+      "tag": "0026_insights_summary",
+      "breakpoints": true
     }
   ]
 }

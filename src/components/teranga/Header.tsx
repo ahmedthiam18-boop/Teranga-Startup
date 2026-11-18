@@ -157,6 +157,11 @@ export function Header() {
                   <Link to="/admin-offres">Gestion commerciale</Link>
                 </DropdownMenuItem>
               )}
+              {showAdmin && (
+                <DropdownMenuItem asChild>
+                  <Link to="/admin-insights">TERANGA INSIGHTS</Link>
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -270,6 +275,11 @@ export function Header() {
           <Button asChild variant="ghost" className="w-full justify-start">
             <Link to="/admin-offres" onClick={() => setOpen(false)}>
               Gestion commerciale
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" className="w-full justify-start">
+            <Link to="/admin-insights" onClick={() => setOpen(false)}>
+              TERANGA INSIGHTS
             </Link>
           </Button>
         </div>

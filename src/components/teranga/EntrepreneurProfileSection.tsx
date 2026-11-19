@@ -21,6 +21,8 @@ const EMPTY: EntrepreneurProfileInput = {
   sector: "",
   stage: "idee",
   region: "",
+  department: "",
+  commune: "",
   description: "",
   website: "",
   isPublic: false,
@@ -52,6 +54,8 @@ export function EntrepreneurProfileSection() {
         sector: q.data.sector,
         stage: q.data.stage as EntrepreneurProfileInput["stage"],
         region: q.data.region,
+        department: q.data.department,
+        commune: q.data.commune,
         description: q.data.description,
         website: q.data.website ?? "",
         isPublic: q.data.is_public,
@@ -126,6 +130,12 @@ export function EntrepreneurProfileSection() {
                 placeholder="https://monprojet.sn"
                 {...register("website")}
               />
+            </Field>
+            <Field label="Département (facultatif)" error={errors.department?.message}>
+              <input className={inputCls} maxLength={80} {...register("department")} />
+            </Field>
+            <Field label="Commune (facultatif)" error={errors.commune?.message}>
+              <input className={inputCls} maxLength={80} {...register("commune")} />
             </Field>
             <div className="md:col-span-2">
               <Field label="Description (facultatif)" error={errors.description?.message}>

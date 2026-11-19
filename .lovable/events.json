@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.opportunity_viewed": {
+      "event_schema_version": 1,
+      "description": "Une fiche d’opportunité publiée est affichée ; aucun identifiant personnel ou identifiant d’opportunité transmis.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    }
+  }
+}

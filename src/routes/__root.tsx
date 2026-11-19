@@ -17,6 +17,9 @@ import { Footer } from "@/components/teranga/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { AssistWidget } from "@/components/teranga/AssistWidget";
 import { AuthProvider } from "@/lib/auth";
+import { useServerFn } from "@tanstack/react-start";
+import { recordTraffic } from "@/lib/insights/traffic.functions";
+import { useRouterState } from "@tanstack/react-router";
 
 function NotFoundComponent() {
   return (
@@ -117,6 +120,25 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const record = useServerFn(recordTraffic);
+  useEffect(() => {
+    // No path or account data is transmitted, and private pages are excluded.
+    if (
+      [
+        "/",
+        "/nos-offres",
+        "/opportunites",
+        "/formations",
+        "/ecosysteme",
+        "/actualites",
+        "/ressources",
+        "/a-propos",
+      ].includes(pathname)
+    ) {
+      void record({ data: { metric: "page_views" } }).catch(() => undefined);
+    }
+  }, [pathname, record]);
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

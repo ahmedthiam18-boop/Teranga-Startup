@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [ ] TERANGA INSIGHTS — finaliser les agrégats admin, masquage < 3, département/commune facultatifs, fréquentation sans identifiant, exports et contrôles ; aucune donnée fictive ni publication.
+
 - [ ] Offres commerciales — vérification finale du commit 21cf08a633eb6216ea477ee90df7f7c22eeaa809 : public/admin réels, validation et protections, tests commerciaux ; aucune demande ni activation de contrôle. Corriger seulement les défauts commerciaux ; refus non-admin réel selon session disponible.
 - [x] Lot 1 navigation : en-tête Opportunités/Apprendre/Écosystème/Actualités/À propos, CTA Diagnostic, menu Mon espace, libellé Écosystème unifié, Startups/Investisseur masqués (routes conservées). PASS : 17 tests menu, build, ordinateur/mobile visiteur, 7 routes HTTP 200. NON TESTÉ : menus connecté et admin dans le navigateur (aucune session).
 

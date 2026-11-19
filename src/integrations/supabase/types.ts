@@ -575,7 +575,9 @@ export type Database = {
       }
       entrepreneur_profiles: {
         Row: {
+          commune: string
           created_at: string
+          department: string
           description: string
           is_public: boolean
           region: string
@@ -586,7 +588,9 @@ export type Database = {
           website: string | null
         }
         Insert: {
+          commune?: string
           created_at?: string
+          department?: string
           description?: string
           is_public?: boolean
           region?: string
@@ -597,7 +601,9 @@ export type Database = {
           website?: string | null
         }
         Update: {
+          commune?: string
           created_at?: string
+          department?: string
           description?: string
           is_public?: boolean
           region?: string
@@ -969,6 +975,24 @@ export type Database = {
         }
         Relationships: []
       }
+      insights_daily_counters: {
+        Row: {
+          day: string
+          metric: string
+          n: number
+        }
+        Insert: {
+          day: string
+          metric: string
+          n?: number
+        }
+        Update: {
+          day?: string
+          metric?: string
+          n?: number
+        }
+        Relationships: []
+      }
       learning_progress: {
         Row: {
           completed_at: string
@@ -1274,7 +1298,18 @@ export type Database = {
         }
         Returns: boolean
       }
+      insights_mask: { Args: { p_value: Json }; Returns: Json }
       insights_summary: {
+        Args: {
+          p_from: string
+          p_region?: string
+          p_role?: string
+          p_sector?: string
+          p_to: string
+        }
+        Returns: Json
+      }
+      insights_summary_v2: {
         Args: {
           p_from: string
           p_region?: string
@@ -1288,6 +1323,10 @@ export type Database = {
       is_published_opportunity: { Args: { _id: string }; Returns: boolean }
       news_sources_valid: { Args: { p_sources: Json }; Returns: boolean }
       publish_news_article: { Args: { p_id: string }; Returns: undefined }
+      record_insights_view: {
+        Args: { p_metric: string; p_opportunity?: string }
+        Returns: undefined
+      }
       request_commercial_trial: {
         Args: { p_consent: boolean; p_offer_key: string }
         Returns: string

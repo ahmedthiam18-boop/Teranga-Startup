@@ -8,6 +8,9 @@ import { isRealOpportunityId } from "@/lib/opportunities";
 import { OpportunityReadError } from "@/components/teranga/OpportunityReadError";
 import { FavoriteButton } from "@/components/teranga/FavoriteButton";
 import { ApplicationButton } from "@/components/teranga/ApplicationButton";
+import { useEffect } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { recordTraffic } from "@/lib/insights/traffic.functions";
 
 export const Route = createFileRoute("/opportunites/$id")({
   loader: async ({ context, params }) => {
@@ -48,6 +51,14 @@ export const Route = createFileRoute("/opportunites/$id")({
 function OpportunityDetail() {
   const { id } = Route.useParams();
   const { data: o } = useSuspenseQuery(publicDetailOptions(id));
+  const record = useServerFn(recordTraffic);
+  useEffect(() => {
+    if (!o) return;
+    window.__lovableEvents?.track?.("project.opportunity_viewed", {});
+    void record({ data: { metric: "opportunity_views", opportunity: o.id } }).catch(
+      () => undefined,
+    );
+  }, [o?.id, record]);
   if (!o) return null;
   return (
     <section className="container-page py-12">

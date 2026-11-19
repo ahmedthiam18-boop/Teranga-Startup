@@ -10,7 +10,9 @@ export const insightsFilterSchema = z
     role: z.enum(["entrepreneur", "startup", "investor", "partner"]).optional(),
   })
   .strict()
-  .refine((f) => f.from <= f.to, { message: "La date de fin doit suivre le début." });
+  .refine((f) => f.from <= f.to && (Date.parse(f.to) - Date.parse(f.from)) / 86_400_000 <= 1100, {
+    message: "Période invalide (maximum 1 100 jours).",
+  });
 export type InsightsFilter = z.infer<typeof insightsFilterSchema>;
 
 export type Reliability = "A" | "B" | "C";
@@ -25,17 +27,28 @@ export const SMALL_GROUP = 3;
 export function countLabel(v: number | null | undefined) {
   return v === null || v === undefined ? "< 3" : new Intl.NumberFormat("fr-FR").format(v);
 }
-export function growthPct(current: number, previous: number) {
-  if (previous === 0) return null;
+export function growthPct(current: number | null, previous: number | null) {
+  if (current === null || previous === null || previous === 0) return null;
   return Math.round(((current - previous) / previous) * 100);
 }
 
-export type CsvRow = { section: string; indicateur: string; valeur: string; fiabilite: Reliability; source: string };
-const esc = (v: string) => (/[";\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+export type CsvRow = {
+  section: string;
+  indicateur: string;
+  valeur: string;
+  fiabilite: Reliability;
+  source: string;
+};
+const esc = (value: string) => {
+  const v = /^[\s]*[=+@-]/.test(value) ? `'${value}` : value;
+  return /[";\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+};
 /** Semicolon CSV with BOM so Excel (fr) opens accents and columns correctly. */
 export function toCsv(rows: CsvRow[], bom = true) {
   const head = ["Section", "Indicateur", "Valeur", "Fiabilité", "Source"];
-  const body = rows.map((r) => [r.section, r.indicateur, r.valeur, r.fiabilite, r.source].map(esc).join(";"));
+  const body = rows.map((r) =>
+    [r.section, r.indicateur, r.valeur, r.fiabilite, r.source].map(esc).join(";"),
+  );
   return (bom ? "\uFEFF" : "") + [head.join(";"), ...body].join("\r\n");
 }
 

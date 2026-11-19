@@ -23,6 +23,8 @@ export const entrepreneurProfileSchema = z.object({
     errorMap: () => ({ message: "Choisissez un stade" }),
   }),
   region: z.string().trim().min(2, "Indiquez votre région").max(80, "80 caractères maximum"),
+  department: z.string().trim().max(80).optional(),
+  commune: z.string().trim().max(80).optional(),
   description: z.string().trim().max(1000, "1000 caractères maximum"),
   website: z
     .string()
@@ -43,6 +45,8 @@ export function entrepreneurRow(userId: string, d: EntrepreneurProfileInput) {
     sector: d.sector.trim(),
     stage: d.stage,
     region: d.region.trim(),
+    department: d.department?.trim() ?? "",
+    commune: d.commune?.trim() ?? "",
     description: d.description.trim(),
     website: d.website.trim() === "" ? null : d.website.trim(),
     is_public: d.isPublic,

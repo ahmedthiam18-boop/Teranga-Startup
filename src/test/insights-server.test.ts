@@ -60,6 +60,30 @@ describe("INSIGHTS serveur — transport simulé, aucune donnée persistée", ()
     await expect(invoke(getInsights, filter)).rejects.toThrow("Accès réservé");
     expect(state.rpc).toHaveBeenCalledTimes(1);
   });
+  it("vérifie le rôle sur l’identité serveur et non sur un filtre client", async () => {
+    await invoke(getInsights, filter);
+    expect(state.rpc).toHaveBeenNthCalledWith(1, "has_role", {
+      _user_id: "session-owner",
+      _role: "admin",
+    });
+    state.rpc.mockClear();
+    await expect(invoke(getInsights, { ...filter, userId: "admin-injected" })).rejects.toThrow(
+      "Filtres invalides",
+    );
+    expect(state.rpc).not.toHaveBeenCalled();
+  });
+  it("préserve les répartitions masquées par la base au seuil de trois", async () => {
+    const result = {
+      by_region: { one: null, two: null, three: 3 },
+      by_department: { Dakar: null },
+      by_commune: { Yoff: 3 },
+    };
+    state.rpc.mockImplementation(async (name) => ({
+      data: name === "has_role" ? true : result,
+      error: null,
+    }));
+    expect(await invoke(getInsights, filter)).toEqual(result);
+  });
   it("admin utilise uniquement les agrégats protégés et garde CA confirmé à zéro", async () => {
     expect(await invoke(getInsights, filter)).toEqual({ commercial: { confirmed_payments: 0 } });
     expect(state.rpc).toHaveBeenLastCalledWith("insights_summary_v2", {

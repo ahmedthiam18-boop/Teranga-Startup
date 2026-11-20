@@ -185,15 +185,15 @@ export function buildRows(d: InsightsData): CsvRow[] {
   add(
     "Visiteurs",
     "Pages publiques consultées (global)",
-    d.traffic.page_views,
-    "B",
+    d.traffic.started_on ? d.traffic.page_views : "Donnée non collectée",
+    d.traffic.started_on ? "B" : "C",
     "insights_daily_counters",
   );
   add(
     "Opportunités",
     "Consultations de fiches (global)",
-    d.traffic.opportunity_views,
-    "B",
+    d.traffic.started_on ? d.traffic.opportunity_views : "Donnée non collectée",
+    d.traffic.started_on ? "B" : "C",
     "insights_daily_counters",
   );
   add(
@@ -366,17 +366,17 @@ function InsightsPage() {
         <Tabs defaultValue="overview" className="print:hidden">
           <TabsList className="h-auto flex-wrap print:hidden">
             {[
-              ["overview", "Vue générale"],
-              ["entrepreneurs", "Entrepreneurs"],
-              ["visitors", "Visiteurs"],
-              ["structures", "Structures"],
-              ["opportunities", "Opportunités"],
-              ["learning", "Formations"],
-              ["commercial", "Commercial"],
-              ["acquisition", "Acquisition"],
-            ].map(([v, l]) => (
-              <TabsTrigger key={v} value={v}>
-                {l}
+              { value: "overview", label: "Vue générale" },
+              { value: "entrepreneurs", label: "Entrepreneurs" },
+              { value: "visitors", label: "Visiteurs" },
+              { value: "structures", label: "Structures" },
+              { value: "opportunities", label: "Opportunités" },
+              { value: "learning", label: "Formations" },
+              { value: "commercial", label: "Commercial" },
+              { value: "acquisition", label: "Acquisition" },
+            ].map(({ value, label }) => (
+              <TabsTrigger key={value} value={value}>
+                {label}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -469,12 +469,12 @@ function InsightsPage() {
                 label="Visiteurs uniques"
                 value=""
                 r="C"
-                source="non collecté (pas d’identifiant sans consentement)"
+                source="aucun identifiant persistant ; personnes uniques non mesurées"
               />
               <Kpi
                 label="Pages publiques consultées"
                 value={fmt(d.traffic.page_views)}
-                r="B"
+                r={d.traffic.started_on ? "B" : "C"}
                 source="insights_daily_counters ; pages principales uniquement"
               />
               <Kpi
@@ -519,7 +519,7 @@ function InsightsPage() {
               <Kpi
                 label="Consultations de fiches publiées"
                 value={fmt(d.traffic.opportunity_views)}
-                r="B"
+                r={d.traffic.started_on ? "B" : "C"}
                 source="insights_daily_counters ; ouvertures, pas personnes uniques"
               />
               <Kpi

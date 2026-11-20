@@ -45,8 +45,9 @@ export function entrepreneurRow(userId: string, d: EntrepreneurProfileInput) {
     sector: d.sector.trim(),
     stage: d.stage,
     region: d.region.trim(),
-    department: d.department?.trim() ?? "",
-    commune: d.commune?.trim() ?? "",
+    // Omitted fields in older forms must not erase existing geography on upsert.
+    ...(d.department !== undefined ? { department: d.department.trim() } : {}),
+    ...(d.commune !== undefined ? { commune: d.commune.trim() } : {}),
     description: d.description.trim(),
     website: d.website.trim() === "" ? null : d.website.trim(),
     is_public: d.isPublic,

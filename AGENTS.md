@@ -28,3 +28,4 @@
 - Commercial pages reuse the existing default/override merge and commercial RPCs; admin caches are identity-scoped and sensitive saves require confirmation. Why: keep one catalogue authority, private requests and audited manual activation without payment or entrepreneur gating.
 - Insights reads use the admin-checked summary RPC with server-side small-group suppression; geographic extensions stay owner-readable only. Why: aggregated reporting must not expose private profiles.
 - Insights traffic uses fixed daily counters through a narrow server function, never visitor identifiers or client-supplied counts; public opportunity views must reference published UUIDs. Why: measure openings, not unique people, without profiling.
+- Optional geography is omitted from legacy profile upserts unless supplied; database defaults cover new rows. Why: older forms must not erase saved department or commune.

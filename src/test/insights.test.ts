@@ -75,4 +75,25 @@ describe("INSIGHTS — règles de confidentialité et cohérence", () => {
     expect(publicEntrepreneurView({ ...row, is_public: true })).not.toHaveProperty("department");
     expect(publicEntrepreneurView({ ...row, is_public: true })).not.toHaveProperty("commune");
   });
+  it("un ancien formulaire n’efface pas la géographie enregistrée", () => {
+    const oldForm = entrepreneurProfileSchema.parse({
+      sector: "Artisanat",
+      stage: "idee",
+      region: "Dakar",
+      description: "",
+      website: "",
+      isPublic: false,
+    });
+    const row = entrepreneurRow("owner", oldForm);
+    expect(row).not.toHaveProperty("department");
+    expect(row).not.toHaveProperty("commune");
+    expect({ department: "Dakar", commune: "Yoff", ...row }).toMatchObject({
+      department: "Dakar",
+      commune: "Yoff",
+    });
+    expect(entrepreneurRow("owner", { ...oldForm, department: "", commune: "" })).toMatchObject({
+      department: "",
+      commune: "",
+    });
+  });
 });

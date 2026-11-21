@@ -846,10 +846,13 @@ export type Database = {
           channel: string
           classification: string
           created_at: string
+          data_origin: string
           id: string
           measured_at: string
+          metric_kind: string
           name: string
           source: string
+          task_id: string | null
           value: number
         }
         Insert: {
@@ -857,10 +860,13 @@ export type Database = {
           channel?: string
           classification: string
           created_at?: string
+          data_origin?: string
           id?: string
           measured_at?: string
+          metric_kind?: string
           name: string
           source: string
+          task_id?: string | null
           value: number
         }
         Update: {
@@ -868,20 +874,34 @@ export type Database = {
           channel?: string
           classification?: string
           created_at?: string
+          data_origin?: string
           id?: string
           measured_at?: string
+          metric_kind?: string
           name?: string
           source?: string
+          task_id?: string | null
           value?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "growth_metrics_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       growth_settings: {
         Row: {
+          acquisition_value_prop: string
           ai_pause_reason: string | null
           audiences: string
           brand_name: string
           budget_fcfa: number
+          cta_base_url: string | null
+          cta_label: string
           id: string
           networks: string[]
           objectives: string
@@ -889,12 +909,16 @@ export type Database = {
           updated_at: string
           updated_by: string | null
           validation_mode: string
+          weekly_target: number
         }
         Insert: {
+          acquisition_value_prop?: string
           ai_pause_reason?: string | null
           audiences?: string
           brand_name?: string
           budget_fcfa?: number
+          cta_base_url?: string | null
+          cta_label?: string
           id?: string
           networks?: string[]
           objectives?: string
@@ -902,12 +926,16 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
           validation_mode?: string
+          weekly_target?: number
         }
         Update: {
+          acquisition_value_prop?: string
           ai_pause_reason?: string | null
           audiences?: string
           brand_name?: string
           budget_fcfa?: number
+          cta_base_url?: string | null
+          cta_label?: string
           id?: string
           networks?: string[]
           objectives?: string
@@ -915,6 +943,7 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
           validation_mode?: string
+          weekly_target?: number
         }
         Relationships: []
       }
@@ -927,15 +956,24 @@ export type Database = {
           body: string
           channel: string
           created_at: string
+          cta_url: string
           executed_at: string | null
+          format: string
+          hashtags: string
+          hook: string
           id: string
+          manual_publication_note: string | null
+          manual_published_at: string | null
+          manual_published_by: string | null
           objective: string
+          pillar: string
           revision: number
           status: string
           task_type: string
           title: string
           tone: string
           updated_at: string
+          visual_brief: string
         }
         Insert: {
           approved_at?: string | null
@@ -945,15 +983,24 @@ export type Database = {
           body?: string
           channel?: string
           created_at?: string
+          cta_url?: string
           executed_at?: string | null
+          format?: string
+          hashtags?: string
+          hook?: string
           id?: string
+          manual_publication_note?: string | null
+          manual_published_at?: string | null
+          manual_published_by?: string | null
           objective?: string
+          pillar?: string
           revision?: number
           status?: string
           task_type: string
           title: string
           tone?: string
           updated_at?: string
+          visual_brief?: string
         }
         Update: {
           approved_at?: string | null
@@ -963,15 +1010,24 @@ export type Database = {
           body?: string
           channel?: string
           created_at?: string
+          cta_url?: string
           executed_at?: string | null
+          format?: string
+          hashtags?: string
+          hook?: string
           id?: string
+          manual_publication_note?: string | null
+          manual_published_at?: string | null
+          manual_published_by?: string | null
           objective?: string
+          pillar?: string
           revision?: number
           status?: string
           task_type?: string
           title?: string
           tone?: string
           updated_at?: string
+          visual_brief?: string
         }
         Relationships: []
       }
@@ -1267,6 +1323,10 @@ export type Database = {
         Returns: undefined
       }
       archive_news_article: { Args: { p_id: string }; Returns: undefined }
+      confirm_growth_manual_publication: {
+        Args: { p_note?: string; p_revision: number; p_task_id: string }
+        Returns: undefined
+      }
       ecosystem_proposal_url_valid: {
         Args: { p_url: string }
         Returns: boolean

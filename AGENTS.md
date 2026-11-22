@@ -29,3 +29,5 @@
 - Insights reads use the admin-checked summary RPC with server-side small-group suppression; geographic extensions stay owner-readable only. Why: aggregated reporting must not expose private profiles.
 - Insights traffic uses fixed daily counters through a narrow server function, never visitor identifiers or client-supplied counts; public opportunity views must reference published UUIDs. Why: measure openings, not unique people, without profiling.
 - Optional geography is omitted from legacy profile upserts unless supplied; database defaults cover new rows. Why: older forms must not erase saved department or commune.
+
+- Growth acquisition reuses proposal/review/manual-publication RPCs; transfers recheck approval and revision server-side, TikTok is video-only, and rates pair manual real measures by task/date/source/channel. Why: no stale exports, invented channel support or incomparable conversion rates.

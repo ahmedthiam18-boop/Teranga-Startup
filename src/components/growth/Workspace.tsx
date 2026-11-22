@@ -24,17 +24,29 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { getGrowth, growthAction, type GrowthAction } from "@/lib/growth/functions";
+import {
+  getGrowth,
+  growthAction,
+  getGrowthApprovedText,
+  type GrowthAction,
+} from "@/lib/growth/functions";
 import { useIsAdmin } from "@/lib/auth";
 import { channels, statuses, type GrowthTask, type taskTypes } from "@/lib/growth/schema";
 import { ProposalEditor } from "./ProposalEditor";
+import {
+  AcquisitionGenerator,
+  AcquisitionProfile,
+  WeeklyCalendar,
+  AcquisitionPerformance,
+} from "./Acquisition";
+import { approvedForTransfer } from "@/lib/growth/acquisition";
 import { channelPipeline, summarizeMetrics, unapprovedPlanned } from "@/lib/growth/insights";
 
 const views = [
   { id: "overview", label: "Tableau de bord", icon: LayoutDashboard },
   { id: "command", label: "Centre de commande IA", icon: Sparkles },
   { id: "strategy", label: "Stratégie & acquisition", icon: Target, type: "Stratégie" },
-  { id: "content", label: "Studio de contenu", icon: FileText, type: "Contenu" },
+  { id: "content", label: "Bibliothèque de contenus", icon: FileText, type: "Contenu" },
   { id: "calendar", label: "Calendrier éditorial", icon: CalendarDays },
   { id: "approvals", label: "Validation humaine", icon: ShieldCheck },
   { id: "campaigns", label: "Campagnes organiques", icon: Megaphone, type: "Campagne" },
@@ -54,6 +66,7 @@ export function GrowthWorkspace() {
   const admin = useIsAdmin();
   const fetchGrowth = useServerFn(getGrowth);
   const action = useServerFn(growthAction);
+  const approvedText = useServerFn(getGrowthApprovedText);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const search = useSearch({ from: "/_authenticated/growth" });
@@ -71,6 +84,9 @@ export function GrowthWorkspace() {
   const [comment, setComment] = useState("");
   const [scheduleTask, setScheduleTask] = useState("");
   const [scheduleDate, setScheduleDate] = useState("");
+  const [libraryQuery, setLibraryQuery] = useState("");
+  const [libraryChannel, setLibraryChannel] = useState("all");
+  const [libraryStatus, setLibraryStatus] = useState("all");
   async function mutate(data: GrowthAction) {
     setBusy(true);
     try {
@@ -138,19 +154,30 @@ export function GrowthWorkspace() {
   const data = query.data;
   if (!data) return null;
   const pending = data.tasks.filter((t) => t.status === "pending");
-  const filtered = data.tasks.filter((t) =>
-    view.id === "approvals"
-      ? t.status === "pending"
-      : view.id === "strategy"
-        ? t.task_type === "Stratégie"
-        : view.id === "content"
-          ? t.task_type === "Contenu"
-          : view.id === "campaigns"
-            ? t.task_type === "Campagne"
-            : view.id === "community"
-              ? ["Communauté", "Partenariat", "FAQ"].includes(t.task_type)
-              : true,
-  );
+  const filtered = data.tasks
+    .filter(
+      (t) =>
+        view.id !== "content" ||
+        (t.title.toLowerCase().includes(libraryQuery.toLowerCase()) &&
+          (libraryChannel === "all" || t.channel === libraryChannel) &&
+          (libraryStatus === "all" ||
+            (libraryStatus === "manual"
+              ? Boolean(t.manual_published_at)
+              : t.status === libraryStatus))),
+    )
+    .filter((t) =>
+      view.id === "approvals"
+        ? t.status === "pending"
+        : view.id === "strategy"
+          ? t.task_type === "Stratégie"
+          : view.id === "content"
+            ? t.task_type === "Contenu"
+            : view.id === "campaigns"
+              ? t.task_type === "Campagne"
+              : view.id === "community"
+                ? ["Communauté", "Partenariat", "FAQ"].includes(t.task_type)
+                : true,
+    );
   const initialType: (typeof taskTypes)[number] =
     view.id === "strategy"
       ? "Stratégie"
@@ -237,6 +264,7 @@ export function GrowthWorkspace() {
               initialType={initialType}
               aiAvailable={data.aiConfigured && !data.settings?.ai_pause_reason}
               aiReason={data.settings?.ai_pause_reason ?? undefined}
+              ctaBaseUrl={data.settings?.cta_base_url ?? ""}
               onCancel={() => setEditor(null)}
               onSave={async (proposal, id, revision) => {
                 await mutate({
@@ -249,6 +277,53 @@ export function GrowthWorkspace() {
               }}
             />
           )}
+          {view.id === "content" && (
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Input
+                aria-label="Rechercher un contenu"
+                placeholder="Rechercher un contenu"
+                value={libraryQuery}
+                onChange={(e) => setLibraryQuery(e.target.value)}
+              />
+              <select
+                aria-label="Canal de bibliothèque"
+                className="h-10 rounded-md border bg-background px-3"
+                value={libraryChannel}
+                onChange={(e) => setLibraryChannel(e.target.value)}
+              >
+                <option value="all">Tous les canaux</option>
+                {channels.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+              <select
+                aria-label="Statut de bibliothèque"
+                className="h-10 rounded-md border bg-background px-3"
+                value={libraryStatus}
+                onChange={(e) => setLibraryStatus(e.target.value)}
+              >
+                <option value="all">Tous les statuts</option>
+                {Object.entries(statuses).map(([v, l]) => (
+                  <option key={v} value={v}>
+                    {l}
+                  </option>
+                ))}
+                <option value="manual">Publié manuellement</option>
+              </select>
+            </div>
+          )}
+          {view.id === "campaigns" && (
+            <AcquisitionGenerator data={data} busy={busy} mutate={mutate} />
+          )}
+          {view.id === "strategy" && (
+            <AcquisitionProfile
+              key={data.settings?.updated_at ?? "empty"}
+              data={data}
+              busy={busy}
+              mutate={mutate}
+            />
+          )}
+          {view.id === "overview" && <AcquisitionPerformance data={data} />}
           {view.id === "overview" && (
             <>
               <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -296,7 +371,8 @@ export function GrowthWorkspace() {
               IA en pause : {data.settings.ai_pause_reason}
             </p>
           )}
-          {view.id === "calendar" && (
+          {view.id === "calendar" && <WeeklyCalendar data={data} busy={busy} mutate={mutate} />}
+          {false && view.id === "calendar" && (
             <>
               <form
                 className="grid gap-4 border-b pb-6 sm:grid-cols-2"
@@ -391,12 +467,15 @@ export function GrowthWorkspace() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-xs text-muted-foreground">
-                          {task.task_type} · {task.channel} · Révision {task.revision}
+                          {task.task_type} · {task.channel} · {task.format} · Révision{" "}
+                          {task.revision}
                         </p>
                         <h3 className="mt-1 break-words text-xl">{task.title}</h3>
                       </div>
                       <span className="rounded-md bg-secondary px-2 py-1 text-xs font-medium text-secondary-foreground">
-                        {statuses[task.status] ?? task.status}
+                        {task.manual_published_at
+                          ? "Publié manuellement"
+                          : (statuses[task.status] ?? task.status)}
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground">{task.objective}</p>
@@ -414,7 +493,9 @@ export function GrowthWorkspace() {
                       <Button
                         size="sm"
                         variant="outline"
-                        disabled={busy || task.status === "executed"}
+                        disabled={
+                          busy || task.status === "executed" || Boolean(task.manual_published_at)
+                        }
                         onClick={() => setEditor(task)}
                       >
                         Modifier
@@ -422,11 +503,47 @@ export function GrowthWorkspace() {
                       <Button
                         size="sm"
                         variant="outline"
-                        disabled
-                        title="Aucun compte ni permission de publication vérifié ; approbation et clic final requis."
+                        disabled={busy}
+                        onClick={() => {
+                          mutate({ action: "duplicate", id: task.id }).catch(() => {});
+                        }}
                       >
-                        Publication indisponible
+                        Dupliquer en brouillon
                       </Button>
+                      {approvedForTransfer(task) && !task.manual_published_at && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={busy}
+                          onClick={() => {
+                            const note = window.prompt(
+                              "Indiquez le lien réel ou une note de diffusion. Ne confirmez que si vous avez réellement publié ce contenu manuellement.",
+                            );
+                            if (
+                              !note?.trim() ||
+                              !window.confirm(
+                                "Je confirme avoir réellement diffusé ce contenu approuvé sur le canal indiqué. Aucun envoi ne sera effectué ici.",
+                              )
+                            )
+                              return;
+                            mutate({
+                              action: "manual-publication",
+                              id: task.id,
+                              revision: task.revision,
+                              note,
+                              confirmation: true,
+                            }).catch(() => {});
+                          }}
+                        >
+                          Confirmer une diffusion manuelle réelle
+                        </Button>
+                      )}
+                      {task.manual_published_at && (
+                        <p className="text-xs text-muted-foreground">
+                          Diffusion déclarée manuellement le {dateLabel(task.manual_published_at)} ·{" "}
+                          {task.manual_publication_note}
+                        </p>
+                      )}
                       {["draft", "rejected"].includes(task.status) && (
                         <Button
                           size="sm"
@@ -458,13 +575,18 @@ export function GrowthWorkspace() {
                         variant="ghost"
                         title="Copier la proposition"
                         aria-label={`Copier ${task.title}`}
-                        disabled={!task.body}
+                        disabled={busy || !approvedForTransfer(task)}
                         onClick={async () => {
                           try {
-                            await navigator.clipboard.writeText(task.body);
+                            const result = await approvedText({
+                              data: { id: task.id, revision: task.revision },
+                            });
+                            await navigator.clipboard.writeText(result.text);
                             toast.success("Proposition copiée.");
                           } catch {
-                            toast.error("Copie indisponible dans ce navigateur.");
+                            toast.error(
+                              "Copie refusée ou indisponible : vérifiez l’approbation et rechargez.",
+                            );
                           }
                         }}
                       >
@@ -473,23 +595,25 @@ export function GrowthWorkspace() {
                       <Button
                         size="icon"
                         variant="ghost"
-                        title="Exporter le brouillon"
+                        title="Exporter le contenu approuvé"
                         aria-label={`Exporter ${task.title}`}
-                        disabled={!task.body}
-                        onClick={() => {
-                          const url = URL.createObjectURL(
-                            new Blob(
-                              [
-                                `${task.title}\nStatut : ${statuses[task.status]} — révision ${task.revision}\n${task.channel}\n\n${task.body}`,
-                              ],
-                              { type: "text/plain;charset=utf-8" },
-                            ),
-                          );
-                          const link = document.createElement("a");
-                          link.href = url;
-                          link.download = `teranga-proposition-${task.id}.txt`;
-                          link.click();
-                          URL.revokeObjectURL(url);
+                        disabled={busy || !approvedForTransfer(task)}
+                        onClick={async () => {
+                          try {
+                            const result = await approvedText({
+                              data: { id: task.id, revision: task.revision },
+                            });
+                            const url = URL.createObjectURL(
+                              new Blob([result.text], { type: "text/plain;charset=utf-8" }),
+                            );
+                            const link = document.createElement("a");
+                            link.href = url;
+                            link.download = `teranga-contenu-${task.id}.txt`;
+                            link.click();
+                            URL.revokeObjectURL(url);
+                          } catch (err) {
+                            toast.error(err instanceof Error ? err.message : "Export impossible.");
+                          }
                         }}
                       >
                         <Download />
@@ -619,6 +743,7 @@ function Analytics({ data, busy, mutate }: { data: Data; busy: boolean; mutate: 
   return (
     <>
       <PlatformCounts counts={data.counts} />
+      <AcquisitionPerformance data={data} />
       <MetricSummaries data={data} />
       <p className="text-sm text-muted-foreground">
         Aucune mesure sociale automatique disponible. Les valeurs saisies conservent leur source et
@@ -646,6 +771,13 @@ function Analytics({ data, busy, mutate }: { data: Data; busy: boolean; mutate: 
               channel: String(f.get("channel")),
               date: String(f.get("date")),
               classification,
+              ...(f.get("task_id") ? { task_id: String(f.get("task_id")) } : {}),
+              metric_kind: ["reach", "interactions", "clicks", "registrations"].includes(
+                String(f.get("metric_kind")),
+              )
+                ? (String(f.get("metric_kind")) as
+                    "reach" | "interactions" | "clicks" | "registrations")
+                : "other",
             });
             form.reset();
           } catch {
@@ -653,6 +785,29 @@ function Analytics({ data, busy, mutate }: { data: Data; busy: boolean; mutate: 
           }
         }}
       >
+        <label className="space-y-2 text-sm font-medium">
+          Contenu diffusé (facultatif)
+          <select name="task_id" className="h-10 w-full rounded-md border bg-background px-3">
+            <option value="">Non rattaché</option>
+            {data.tasks
+              .filter((t) => t.manual_published_at)
+              .map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.title} · {t.channel}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label className="space-y-2 text-sm font-medium">
+          Type de mesure
+          <select name="metric_kind" className="h-10 w-full rounded-md border bg-background px-3">
+            <option value="reach">Portée</option>
+            <option value="interactions">Interactions</option>
+            <option value="clicks">Clics</option>
+            <option value="registrations">Inscriptions attribuées déclarées</option>
+            <option value="other">Autre</option>
+          </select>
+        </label>
         <label className="space-y-2 text-sm font-medium">
           Indicateur
           <Input name="name" required minLength={2} maxLength={200} />
@@ -690,7 +845,7 @@ function Analytics({ data, busy, mutate }: { data: Data; busy: boolean; mutate: 
         </Button>
       </form>
       {data.metrics.length === 0 ? (
-        <Empty text="Aucune mesure saisie. Portée, engagement et conversions sociales non disponibles." />
+        <Empty text="Non mesuré : aucune mesure manuelle saisie." />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -713,7 +868,7 @@ function Analytics({ data, busy, mutate }: { data: Data; busy: boolean; mutate: 
                   <td className="p-3 font-semibold">{m.value}</td>
                   <td className="p-3">
                     {m.classification === "real"
-                      ? "Donnée réelle"
+                      ? "Déclarée réelle · saisie manuelle"
                       : m.classification === "goal"
                         ? "Objectif"
                         : "Estimation"}
@@ -807,8 +962,8 @@ function MetricSummaries({ data }: { data: Data }) {
         )}
       </div>
       <p className="text-sm text-muted-foreground">
-        Dernière valeur par classification. La progression n’est calculée qu’entre une donnée réelle
-        et un objectif, jamais à partir d’une estimation.
+        Dernière valeur par classification. Progression uniquement pour des observations de même
+        date et source, jamais à partir d’une estimation.
       </p>
       {rows.length === 0 ? (
         <Empty text="Aucune synthèse : saisissez une première mesure ci-dessous." />

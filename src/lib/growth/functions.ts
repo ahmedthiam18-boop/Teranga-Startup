@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { proposalSchema, decisionSchema } from "./schema";
+import { proposalSchema, decisionSchema, channels } from "./schema";
+import { approvedForTransfer, draftFromTask, transferText } from "./acquisition";
 
 export const getGrowth = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -38,6 +39,32 @@ export const getGrowth = createServerFn({ method: "POST" })
   });
 
 const actionSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("duplicate"), id: z.string().uuid() }),
+  z.object({
+    action: z.literal("manual-publication"),
+    id: z.string().uuid(),
+    revision: z.number().int().positive(),
+    confirmation: z.literal(true),
+    note: z.string().trim().min(3).max(1000),
+  }),
+  z.object({
+    action: z.literal("acquisition-settings"),
+    value_prop: z.string().trim().min(3).max(4000),
+    cta_label: z.string().trim().min(3).max(200),
+    cta_base_url: z
+      .string()
+      .max(2000)
+      .refine((v) => {
+        if (!v) return true;
+        try {
+          const u = new URL(v);
+          return u.protocol === "https:" && !u.username && !u.password;
+        } catch {
+          return false;
+        }
+      }),
+    weekly_target: z.literal(6),
+  }),
   z.object({
     action: z.literal("save"),
     id: z.string().uuid().optional(),
@@ -60,6 +87,8 @@ const actionSchema = z.discriminatedUnion("action", [
     classification: z.enum(["real", "estimate", "goal"]),
     source: z.string().trim().min(2).max(500),
     channel: z.string().min(2).max(100),
+    task_id: z.string().uuid().optional(),
+    metric_kind: z.enum(["reach", "interactions", "clicks", "registrations", "other"]).optional(),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   }),
   z.object({
@@ -80,6 +109,40 @@ export const growthAction = createServerFn({ method: "POST" })
     });
     if (error || admin !== true) throw new Error("Accès réservé aux administrateurs.");
     const db = context.supabase;
+    if (data.action === "duplicate") {
+      const source = await db.from("growth_tasks").select("*").eq("id", data.id).single();
+      if (source.error) throw new Error(source.error.message);
+      const result = await db.rpc("save_growth_proposal", {
+        p_id: null as unknown as string,
+        p_form: draftFromTask(source.data),
+      });
+      if (result.error) throw new Error(result.error.message);
+      return result.data;
+    }
+    if (data.action === "manual-publication") {
+      const result = await db.rpc("confirm_growth_manual_publication", {
+        p_task_id: data.id,
+        p_revision: data.revision,
+        p_note: data.note,
+      });
+      if (result.error) throw new Error(result.error.message);
+      return null;
+    }
+    if (data.action === "acquisition-settings") {
+      const result = await db
+        .from("growth_settings")
+        .upsert({
+          id: "brand",
+          acquisition_value_prop: data.value_prop,
+          cta_label: data.cta_label,
+          cta_base_url: data.cta_base_url || null,
+          weekly_target: 6,
+          updated_by: context.userId,
+          updated_at: new Date().toISOString(),
+        });
+      if (result.error) throw new Error(result.error.message);
+      return null;
+    }
     if (data.action === "save") {
       const result = await db.rpc("save_growth_proposal", {
         // Generated RPC types omit PostgreSQL argument nullability; null means create.
@@ -128,6 +191,21 @@ export const growthAction = createServerFn({ method: "POST" })
         .upsert({ task_id: data.id, planned_at: data.date }, { onConflict: "task_id" });
       if (result.error) throw new Error(result.error.message);
     } else if (data.action === "metric") {
+      if (data.task_id) {
+        const task = await db
+          .from("growth_tasks")
+          .select("channel,manual_published_at")
+          .eq("id", data.task_id)
+          .single();
+        if (task.error || !task.data?.manual_published_at || task.data.channel !== data.channel)
+          throw new Error("Mesure liée : choisissez un contenu déclaré publié sur ce canal.");
+      }
+      if (
+        !Number.isFinite(Date.parse(data.date)) ||
+        new Date(data.date).toISOString().slice(0, 10) !== data.date ||
+        data.date > new Date().toISOString().slice(0, 10)
+      )
+        throw new Error("Date de mesure invalide.");
       const result = await db.from("growth_metrics").insert({
         name: data.name,
         value: data.value,
@@ -135,6 +213,9 @@ export const growthAction = createServerFn({ method: "POST" })
         source: data.source,
         channel: data.channel,
         measured_at: data.date,
+        task_id: data.task_id ?? null,
+        metric_kind: data.metric_kind ?? "other",
+        data_origin: "manual",
       });
       if (result.error) throw new Error(result.error.message);
     } else {
@@ -149,4 +230,27 @@ export const growthAction = createServerFn({ method: "POST" })
       if (result.error) throw new Error(result.error.message);
     }
     return null;
+  });
+
+/** Fresh server-side approval check; never transfers a client-supplied body. */
+export const getGrowthApprovedText = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z.object({ id: z.string().uuid(), revision: z.number().int().positive() }).parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const role = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (role.error || role.data !== true) throw new Error("Accès réservé aux administrateurs.");
+    const result = await context.supabase
+      .from("growth_tasks")
+      .select("*")
+      .eq("id", data.id)
+      .single();
+    if (result.error) throw new Error(result.error.message);
+    if (result.data.revision !== data.revision || !approvedForTransfer(result.data))
+      throw new Error("Approbation actuelle requise : rechargez le contenu.");
+    return { text: transferText(result.data) };
   });

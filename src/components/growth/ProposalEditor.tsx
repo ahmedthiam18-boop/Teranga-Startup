@@ -14,6 +14,7 @@ import {
 } from "@/lib/growth/schema";
 import { generateGrowth } from "@/lib/growth/ai.functions";
 import type { z } from "zod";
+import { channelFormats, pillars } from "@/lib/growth/acquisition";
 import {
   manualDraft,
   manualTemplates,
@@ -26,6 +27,7 @@ export function ProposalEditor({
   initialType = "Contenu",
   aiAvailable,
   aiReason,
+  ctaBaseUrl = "",
   onSave,
   onCancel,
 }: {
@@ -33,6 +35,7 @@ export function ProposalEditor({
   initialType?: (typeof taskTypes)[number];
   aiAvailable: boolean;
   aiReason?: string | undefined;
+  ctaBaseUrl?: string;
   onSave: (
     proposal: z.infer<typeof proposalSchema>,
     id?: string,
@@ -48,6 +51,12 @@ export function ProposalEditor({
     channel: task?.channel ?? channels[0],
     tone: task?.tone ?? "Professionnel, humain et accessible",
     body: task?.body ?? "",
+    format: task?.format ?? "Post",
+    pillar: task?.pillar ?? "",
+    hook: task?.hook ?? "",
+    hashtags: task?.hashtags ?? "",
+    visual_brief: task?.visual_brief ?? "",
+    cta_url: task?.cta_url ?? ctaBaseUrl,
   });
   const [busy, setBusy] = useState<"save" | "ai" | null>(null);
   const [error, setError] = useState("");
@@ -143,7 +152,13 @@ export function ProposalEditor({
           <select
             className={selectClass}
             value={form.channel}
-            onChange={(e) => update("channel", e.target.value)}
+            onChange={(e) =>
+              setForm((previous) => ({
+                ...previous,
+                channel: e.target.value,
+                format: e.target.value === "TikTok" ? "Reel" : previous.format,
+              }))
+            }
           >
             {channels.map((x) => (
               <option key={x}>{x}</option>
@@ -151,6 +166,72 @@ export function ProposalEditor({
           </select>
         </label>
       </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="space-y-2 text-sm font-medium">
+          Format
+          <select
+            className={selectClass}
+            value={form.format}
+            onChange={(e) => update("format", e.target.value)}
+          >
+            {channelFormats(form.channel).map((f) => (
+              <option key={f} value={f}>
+                {f === "Reel" ? "Vidéo courte / Reel" : f}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-2 text-sm font-medium">
+          Pilier
+          <select
+            className={selectClass}
+            value={form.pillar}
+            onChange={(e) => update("pillar", e.target.value)}
+          >
+            <option value="">À définir</option>
+            {pillars.map((p) => (
+              <option key={p.value} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {form.channel === "TikTok" && (
+        <p className="text-sm text-muted-foreground">
+          TikTok : script vidéo, scènes, texte écran, sous-titres, description et hashtags. Autres
+          formats non vérifiés.
+        </p>
+      )}
+      <label className="block space-y-2 text-sm font-medium">
+        Accroche
+        <Input maxLength={500} value={form.hook} onChange={(e) => update("hook", e.target.value)} />
+      </label>
+      <label className="block space-y-2 text-sm font-medium">
+        Brief visuel
+        <Textarea
+          maxLength={4000}
+          value={form.visual_brief}
+          onChange={(e) => update("visual_brief", e.target.value)}
+        />
+      </label>
+      <label className="block space-y-2 text-sm font-medium">
+        Hashtags
+        <Input
+          maxLength={1000}
+          value={form.hashtags}
+          onChange={(e) => update("hashtags", e.target.value)}
+        />
+      </label>
+      <label className="block space-y-2 text-sm font-medium">
+        Lien CTA public vérifié (facultatif)
+        <Input
+          type="url"
+          maxLength={2000}
+          value={form.cta_url}
+          onChange={(e) => update("cta_url", e.target.value)}
+        />
+      </label>
       <label className="block space-y-2 text-sm font-medium">
         Objectif
         <Textarea
@@ -214,9 +295,13 @@ export function ProposalEditor({
           variant="outline"
           disabled={Boolean(busy)}
           onClick={() => {
+            if (!ctaBaseUrl) {
+              setError("Aucune adresse publique vérifiée configurée. Le CTA reste vide.");
+              return;
+            }
             update(
               "body",
-              `${form.body}\n\nInscription : ${registrationLink(window.location.origin, form.channel, form.title)}`,
+              `${form.body}\n\nInscription : ${registrationLink(ctaBaseUrl, form.channel, form.title)}`,
             );
           }}
         >

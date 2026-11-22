@@ -42,7 +42,13 @@ export function summarizeMetrics(metrics: MetricRow[], channel = "all"): MetricS
       const estimate = latest(rows.filter((r) => r.classification === "estimate"));
       const goal = latest(rows.filter((r) => r.classification === "goal"));
       const progress =
-        real && goal && goal.value > 0 ? Math.round((real.value / goal.value) * 100) : null;
+        real &&
+        goal &&
+        goal.value > 0 &&
+        real.measured_at === goal.measured_at &&
+        real.source === goal.source
+          ? Math.round((real.value / goal.value) * 100)
+          : null;
       return {
         key,
         name: rows[0]?.name ?? "",

@@ -5,7 +5,11 @@ import type { ReactNode } from "react";
 const role = vi.hoisted(() => ({ data: true as boolean | undefined, isPending: false }));
 vi.mock("@/lib/auth", () => ({ useIsAdmin: () => role }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => vi.fn() }));
-vi.mock("@/lib/growth/functions", () => ({ getGrowth: vi.fn(), growthAction: vi.fn() }));
+vi.mock("@/lib/growth/functions", () => ({
+  getGrowth: vi.fn(),
+  growthAction: vi.fn(),
+  getGrowthApprovedText: vi.fn(),
+}));
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({}),
   useQuery: () => ({

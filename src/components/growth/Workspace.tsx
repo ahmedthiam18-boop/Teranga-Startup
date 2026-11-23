@@ -82,8 +82,6 @@ export function GrowthWorkspace() {
   const [selected, setSelected] = useState<GrowthTask | null>(null);
   const [decision, setDecision] = useState<"approved" | "rejected" | "correction">("approved");
   const [comment, setComment] = useState("");
-  const [scheduleTask, setScheduleTask] = useState("");
-  const [scheduleDate, setScheduleDate] = useState("");
   const [libraryQuery, setLibraryQuery] = useState("");
   const [libraryChannel, setLibraryChannel] = useState("all");
   const [libraryStatus, setLibraryStatus] = useState("all");
@@ -372,76 +370,6 @@ export function GrowthWorkspace() {
             </p>
           )}
           {view.id === "calendar" && <WeeklyCalendar data={data} busy={busy} mutate={mutate} />}
-          {false && view.id === "calendar" && (
-            <>
-              <form
-                className="grid gap-4 border-b pb-6 sm:grid-cols-2"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  try {
-                    await mutate({
-                      action: "schedule",
-                      id: scheduleTask,
-                      date: new Date(`${scheduleDate}:00Z`).toISOString(),
-                    });
-                    setScheduleTask("");
-                    setScheduleDate("");
-                  } catch {
-                    /* visible toast */
-                  }
-                }}
-              >
-                <label className="space-y-2 text-sm font-medium">
-                  Proposition
-                  <select
-                    required
-                    className="h-10 w-full rounded-md border bg-background px-3"
-                    value={scheduleTask}
-                    onChange={(e) => setScheduleTask(e.target.value)}
-                  >
-                    <option value="">Choisir une proposition</option>
-                    {data.tasks
-                      .filter((t) => t.status !== "executed")
-                      .map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.title}
-                        </option>
-                      ))}
-                  </select>
-                </label>
-                <label className="space-y-2 text-sm font-medium">
-                  Date prévue · Dakar (UTC)
-                  <Input
-                    type="datetime-local"
-                    min={new Date().toISOString().slice(0, 16)}
-                    required
-                    value={scheduleDate}
-                    onChange={(e) => setScheduleDate(e.target.value)}
-                  />
-                </label>
-                <Button type="submit" disabled={busy || data.tasks.length === 0}>
-                  <CalendarDays />
-                  Enregistrer la date
-                </Button>
-              </form>
-              <p className="text-sm text-muted-foreground">
-                Dates de préparation uniquement. Aucune publication programmée.
-              </p>
-              {data.calendar.length === 0 ? (
-                <Empty text="Aucune date éditoriale enregistrée." />
-              ) : (
-                data.calendar.map((item) => (
-                  <div key={item.id} className="flex flex-wrap justify-between gap-3 border-b py-4">
-                    <span>
-                      {data.tasks.find((t) => t.id === item.task_id)?.title ??
-                        "Proposition indisponible"}
-                    </span>
-                    <span className="text-sm text-primary">{dateLabel(item.planned_at)}</span>
-                  </div>
-                ))
-              )}
-            </>
-          )}
           {view.id === "analytics" && <Analytics data={data} busy={busy} mutate={mutate} />}
           {view.id === "settings" && (
             <SettingsPanel

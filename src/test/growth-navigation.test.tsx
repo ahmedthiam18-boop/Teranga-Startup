@@ -19,6 +19,12 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
 }));
 vi.mock("@/components/growth/ProposalEditor", () => ({ ProposalEditor: () => null }));
+vi.mock("@/components/growth/Acquisition", () => ({
+  AcquisitionGenerator: () => null,
+  AcquisitionProfile: () => null,
+  WeeklyCalendar: () => null,
+  AcquisitionPerformance: () => null,
+}));
 import { GrowthWorkspace } from "@/components/growth/Workspace";
 
 afterEach(() => {

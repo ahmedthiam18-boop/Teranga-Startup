@@ -129,17 +129,15 @@ export const growthAction = createServerFn({ method: "POST" })
       return null;
     }
     if (data.action === "acquisition-settings") {
-      const result = await db
-        .from("growth_settings")
-        .upsert({
-          id: "brand",
-          acquisition_value_prop: data.value_prop,
-          cta_label: data.cta_label,
-          cta_base_url: data.cta_base_url || null,
-          weekly_target: 6,
-          updated_by: context.userId,
-          updated_at: new Date().toISOString(),
-        });
+      const result = await db.from("growth_settings").upsert({
+        id: "brand",
+        acquisition_value_prop: data.value_prop,
+        cta_label: data.cta_label,
+        cta_base_url: data.cta_base_url || null,
+        weekly_target: 6,
+        updated_by: context.userId,
+        updated_at: new Date().toISOString(),
+      });
       if (result.error) throw new Error(result.error.message);
       return null;
     }

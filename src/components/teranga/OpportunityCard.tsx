@@ -17,8 +17,10 @@ const typeStyle: Record<string, string> = {
 export function OpportunityCard({ opportunity: o }: { opportunity: Opportunity }) {
   return (
     <Link
-      to="/opportunites/$id"
-      params={{ id: o.id }}
+      // Demo fiches have no detail page (demo data must never pass as real).
+      {...(o.isDemo
+        ? { to: "/opportunites" as const }
+        : { to: "/opportunites/$id" as const, params: { id: o.id } })}
       className="group flex flex-col rounded-3xl border bg-card p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-elegant"
     >
       <div className="flex items-start justify-between gap-3">

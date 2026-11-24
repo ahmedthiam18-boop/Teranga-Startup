@@ -47,9 +47,9 @@ describe("channelPipeline", () => {
     { id: "c1", task_id: "a", planned_at: "2026-11-08T09:00:00Z" },
     { id: "c2", task_id: "b", planned_at: "2026-12-20T09:00:00Z" },
   ];
-  it("counts statuses and upcoming dates per network, always 3 networks", () => {
+  it("counts statuses and upcoming dates per network, always the 4 networks", () => {
     const p = channelPipeline(tasks, cal, now);
-    expect(p.map((x) => x.channel)).toEqual(["LinkedIn", "Facebook", "Instagram"]);
+    expect(p.map((x) => x.channel)).toEqual(["LinkedIn", "Facebook", "Instagram", "TikTok"]);
     expect(p[0]).toMatchObject({ pending: 1, approved: 1, upcoming: 1 });
     expect(p[1]).toMatchObject({ pending: 0, upcoming: 0 });
   });

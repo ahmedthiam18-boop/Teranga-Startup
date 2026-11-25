@@ -6,6 +6,7 @@ import {
   BarChart3,
   CalendarDays,
   CheckCheck,
+  Clapperboard,
   ClipboardCopy,
   Download,
   FileText,
@@ -33,6 +34,7 @@ import {
 import { useIsAdmin } from "@/lib/auth";
 import { channels, statuses, type GrowthTask, type taskTypes } from "@/lib/growth/schema";
 import { ProposalEditor } from "./ProposalEditor";
+import { Studio } from "./Studio";
 import {
   AcquisitionGenerator,
   AcquisitionProfile,
@@ -49,6 +51,7 @@ const views = [
   { id: "content", label: "Bibliothèque de contenus", icon: FileText, type: "Contenu" },
   { id: "calendar", label: "Calendrier éditorial", icon: CalendarDays },
   { id: "approvals", label: "Validation humaine", icon: ShieldCheck },
+  { id: "studio", label: "Studio visuel & vidéo", icon: Clapperboard },
   { id: "campaigns", label: "Campagnes organiques", icon: Megaphone, type: "Campagne" },
   { id: "community", label: "Communauté & partenariats", icon: Handshake },
   { id: "analytics", label: "Analytics", icon: BarChart3 },
@@ -369,6 +372,7 @@ export function GrowthWorkspace() {
               IA en pause : {data.settings.ai_pause_reason}
             </p>
           )}
+          {view.id === "studio" && <Studio tasks={data.tasks} />}
           {view.id === "calendar" && <WeeklyCalendar data={data} busy={busy} mutate={mutate} />}
           {view.id === "analytics" && <Analytics data={data} busy={busy} mutate={mutate} />}
           {view.id === "settings" && (

@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { GrowthTask } from "@/lib/growth/schema";
+import { MediaLibrary, SaveMediaButton } from "./MediaLibrary";
 import {
   clampDuration,
   extensionFor,
-  mediaPersistence,
   moveScene,
   pickVideoMime,
   scenesFromScript,
@@ -127,15 +127,14 @@ export function Studio({ tasks }: { tasks: GrowthTask[] }) {
   return (
     <div className="space-y-4">
       <p className="rounded-md border border-gold/40 bg-gold-soft p-3 text-sm">
-        Aucun stockage cloud n’est configuré pour Growth : les visuels et vidéos sont générés dans
-        votre navigateur et téléchargés localement. Rien n’est enregistré ni publié. Le texte du
-        brouillon ne change pas ici ; pour le modifier, utilisez l’éditeur (toute modification
-        révoque l’approbation).
+        Médias conservés dans un stockage privé après enregistrement explicite. Chaque ajout,
+        remplacement ou suppression révoque l’approbation du brouillon. Aucun partage public ni
+        publication sociale. Téléchargement des médias enregistrés après nouvelle validation.
       </p>
       <div className="flex flex-wrap gap-2">
         <select
           aria-label="Brouillon source"
-          className="h-9 rounded-md border bg-background px-2 text-sm"
+          className="h-9 max-w-full rounded-md border bg-background px-2 text-sm"
           value={taskId}
           onChange={(e) => setTaskId(e.target.value)}
         >
@@ -167,6 +166,7 @@ export function Studio({ tasks }: { tasks: GrowthTask[] }) {
         ) : (
           <VisualStudio key={task.id} task={task} />
         ))}
+      {task && <MediaLibrary key={`${task.id}-${task.revision}`} task={task} />}
     </div>
   );
 }
@@ -204,7 +204,7 @@ function VisualStudio({ task }: { task: GrowthTask }) {
   const [media, setMedia] = useMedia();
   const ref = useRef<HTMLCanvasElement>(null);
   const size = visualTemplates[tpl];
-  const current = pages[page] ?? pages[0]!;
+  const current = pages[page] ?? pages[0] ?? { title: "", text: "", cta: "" };
   const img = useMemo(() => {
     if (!media || media.kind !== "image") return null;
     const i = new Image();
@@ -220,24 +220,10 @@ function VisualStudio({ task }: { task: GrowthTask }) {
   }, [size, current, img]);
   const update = (patch: Partial<Content>) =>
     setPages((ps) => ps.map((p, i) => (i === page ? { ...p, ...patch } : p)));
-  function exportImage(type: "image/png" | "image/jpeg") {
-    ref.current?.toBlob(
-      (b) => {
-        if (!b) {
-          toast.error("Export impossible dans ce navigateur.");
-          return;
-        }
-        const url = URL.createObjectURL(b);
-        download(
-          url,
-          `${slug(task.title)}-${tpl}-${page + 1}.${type === "image/png" ? "png" : "jpg"}`,
-        );
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        toast.success("Téléchargé localement (non enregistré au cloud).");
-      },
-      type,
-      0.92,
-    );
+  function imageBlob(type: "image/png" | "image/jpeg"): Promise<Blob | null> {
+    const canvas = ref.current;
+    if (!canvas) return Promise.resolve(null);
+    return new Promise((resolve) => canvas.toBlob(resolve, type, 0.92));
   }
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -317,15 +303,9 @@ function VisualStudio({ task }: { task: GrowthTask }) {
           N’utilisez que des photos dont vous détenez les droits ; aucun témoignage, partenaire ou
           opportunité non vérifié.
         </p>
-        <div className="flex gap-2">
-          <Button onClick={() => exportImage("image/png")}>
-            <Download />
-            PNG
-          </Button>
-          <Button variant="outline" onClick={() => exportImage("image/jpeg")}>
-            <Download />
-            JPG
-          </Button>
+        <div className="flex flex-wrap gap-2">
+          <SaveMediaButton task={task} getBlob={() => imageBlob("image/png")} details={{ width: size.width, height: size.height }} label={`Conserver PNG · page ${page + 1}`} />
+          <SaveMediaButton task={task} getBlob={() => imageBlob("image/jpeg")} details={{ width: size.width, height: size.height }} label={`Conserver JPG · page ${page + 1}`} />
         </div>
       </div>
       <canvas
@@ -357,6 +337,8 @@ function VideoStudio({ task }: { task: GrowthTask }) {
         ];
   });
   const [recording, setRecording] = useState(false);
+  const [assembled, setAssembled] = useState<{ blob: Blob; duration: number } | null>(null);
+  useEffect(() => { setAssembled(null); }, [scenes]);
   const ref = useRef<HTMLCanvasElement>(null);
   const total = scenes.reduce((a, s) => a + s.duration, 0);
   const set = (i: number, patch: Partial<Scene>) =>
@@ -377,7 +359,8 @@ function VideoStudio({ task }: { task: GrowthTask }) {
       toast.error("Ce navigateur ne permet pas l’assemblage vidéo local. Exportez le storyboard.");
       return;
     }
-    const ctx = canvas.getContext("2d")!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) { toast.error("Assemblage vidéo impossible."); return; }
     const rec = new MediaRecorder(canvas.captureStream(30), { mimeType: mime });
     const chunks: Blob[] = [];
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
@@ -407,11 +390,9 @@ function VideoStudio({ task }: { task: GrowthTask }) {
     rec.stop();
     await done;
     setRecording(false);
-    const url = URL.createObjectURL(new Blob(chunks, { type: mime }));
-    download(url, `${slug(task.title)}.${extensionFor(mime)}`);
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setAssembled({ blob: new Blob(chunks, { type: mime }), duration: total });
     toast.success(
-      `Vidéo ${extensionFor(mime).toUpperCase()} muette téléchargée localement ; ajoutez la voix off au montage.`,
+      `Vidéo ${extensionFor(mime).toUpperCase()} muette assemblée ; cliquez sur Conserver pour l’enregistrer.`,
     );
   }
   return (
@@ -530,11 +511,12 @@ function VideoStudio({ task }: { task: GrowthTask }) {
           </Button>
           <Button disabled={recording} onClick={exportVideo}>
             <Film />
-            {recording ? "Assemblage…" : "Exporter la vidéo (local)"}
+            {recording ? "Assemblage…" : "Assembler la vidéo"}
           </Button>
+          {assembled && <SaveMediaButton task={task} getBlob={async () => assembled.blob} details={{ width: 1080, height: 1920, duration: assembled.duration }} label="Conserver la vidéo privée" />}
         </div>
         <p className="text-xs text-muted-foreground">
-          Persistance : {mediaPersistence.cloud ? "cloud" : "téléchargement local uniquement"}.
+          La vidéo finale peut être conservée ; les fichiers sources des scènes restent locaux.
         </p>
       </div>
       <canvas

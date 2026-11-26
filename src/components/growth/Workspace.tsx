@@ -35,6 +35,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { channels, statuses, type GrowthTask, type taskTypes } from "@/lib/growth/schema";
 import { ProposalEditor } from "./ProposalEditor";
 import { Studio } from "./Studio";
+import { MediaLibrary } from "./MediaLibrary";
 import {
   AcquisitionGenerator,
   AcquisitionProfile,
@@ -411,6 +412,7 @@ export function GrowthWorkspace() {
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground">{task.objective}</p>
+                    {(view.id === "content" || view.id === "approvals") && <MediaLibrary key={`${task.id}-${task.revision}`} task={task} />}
                     {task.body && (
                       <details>
                         <summary className="cursor-pointer text-sm font-medium text-primary">

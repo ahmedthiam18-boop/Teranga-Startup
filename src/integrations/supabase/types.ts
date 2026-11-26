@@ -840,6 +840,56 @@ export type Database = {
         }
         Relationships: []
       }
+      growth_media: {
+        Row: {
+          author_id: string
+          created_at: string
+          duration_seconds: number | null
+          height: number | null
+          id: string
+          kind: string
+          mime: string
+          size_bytes: number
+          storage_path: string
+          task_id: string
+          width: number | null
+        }
+        Insert: {
+          author_id?: string
+          created_at?: string
+          duration_seconds?: number | null
+          height?: number | null
+          id?: string
+          kind: string
+          mime: string
+          size_bytes: number
+          storage_path: string
+          task_id: string
+          width?: number | null
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          duration_seconds?: number | null
+          height?: number | null
+          id?: string
+          kind?: string
+          mime?: string
+          size_bytes?: number
+          storage_path?: string
+          task_id?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_media_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       growth_metrics: {
         Row: {
           author_id: string
@@ -965,6 +1015,7 @@ export type Database = {
           manual_publication_note: string | null
           manual_published_at: string | null
           manual_published_by: string | null
+          media_revision: number
           objective: string
           pillar: string
           revision: number
@@ -992,6 +1043,7 @@ export type Database = {
           manual_publication_note?: string | null
           manual_published_at?: string | null
           manual_published_by?: string | null
+          media_revision?: number
           objective?: string
           pillar?: string
           revision?: number
@@ -1019,6 +1071,7 @@ export type Database = {
           manual_publication_note?: string | null
           manual_published_at?: string | null
           manual_published_by?: string | null
+          media_revision?: number
           objective?: string
           pillar?: string
           revision?: number
@@ -1327,6 +1380,10 @@ export type Database = {
         Args: { p_note?: string; p_revision: number; p_task_id: string }
         Returns: undefined
       }
+      delete_growth_media: {
+        Args: { p_id: string; p_revision: number }
+        Returns: string
+      }
       ecosystem_proposal_url_valid: {
         Args: { p_url: string }
         Returns: boolean
@@ -1349,6 +1406,10 @@ export type Database = {
       growth_decide: {
         Args: { p_comment?: string; p_decision: string; p_task_id: string }
         Returns: undefined
+      }
+      growth_media_upload_allowed: {
+        Args: { p_path: string }
+        Returns: boolean
       }
       growth_platform_counts: { Args: never; Returns: Json }
       has_role: {
@@ -1432,6 +1493,15 @@ export type Database = {
       save_ecosystem_proposal_notes: {
         Args: { p_id: string; p_notes: string }
         Returns: undefined
+      }
+      save_growth_media: {
+        Args: {
+          p_media: Json
+          p_replace_id?: string
+          p_revision: number
+          p_task_id: string
+        }
+        Returns: string
       }
       save_growth_proposal: {
         Args: { p_form: Json; p_id: string; p_revision?: number }

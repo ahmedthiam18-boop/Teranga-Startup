@@ -85,8 +85,8 @@ export function storyboardText(task: Pick<GrowthTask, "title" | "channel">, scen
   ].join("\n");
 }
 
-/** No storage bucket is configured for Growth: media are never persisted to the cloud. */
-export const mediaPersistence = { cloud: false, mode: "download-local" } as const;
+/** Explicit saving uses private Growth storage; source layers remain local. */
+export const mediaPersistence = { cloud: true, mode: "private-storage" } as const;
 
 /** First supported recorder type; never claims MP4 unless the browser supports it. */
 export function pickVideoMime(isSupported: (t: string) => boolean): string | null {

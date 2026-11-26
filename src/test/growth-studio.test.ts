@@ -47,8 +47,8 @@ describe("growth studio", () => {
     expect(srt).toContain("00:00:00,000 --> 00:00:02,000\nBonjour");
     expect(srt).toContain("00:00:02,000 --> 00:00:05,000\ny");
   });
-  it("no cloud storage claimed, never fake MP4", () => {
-    expect(mediaPersistence.cloud).toBe(false);
+  it("private cloud storage, never fake MP4", () => {
+    expect(mediaPersistence.cloud).toBe(true);
     expect(pickVideoMime((t) => t === "video/webm")).toBe("video/webm");
     expect(extensionFor("video/webm")).toBe("webm");
     expect(pickVideoMime(() => false)).toBeNull();

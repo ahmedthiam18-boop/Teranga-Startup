@@ -16,6 +16,7 @@ import { Header } from "@/components/teranga/Header";
 import { Footer } from "@/components/teranga/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { AssistWidget } from "@/components/teranga/AssistWidget";
+import { InstallApp } from "@/components/teranga/InstallApp";
 import { AuthProvider } from "@/lib/auth";
 import { useServerFn } from "@tanstack/react-start";
 import { recordTraffic } from "@/lib/insights/traffic.functions";
@@ -78,6 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#003821" },
       { title: "TERANGA STARTUP — Écosystème entrepreneurial sénégalais" },
       {
         name: "description",
@@ -96,6 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
@@ -147,6 +151,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <InstallApp />
         <Toaster />
         <AssistWidget />
       </AuthProvider>

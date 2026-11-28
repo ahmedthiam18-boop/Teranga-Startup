@@ -1,5 +1,7 @@
 # TERANGA STARTUP
 
+- [x] PWA phase 1 — manifeste et icônes officielles 192/512, maskable 512, Apple 180 ; installation conditionnelle/instructions iOS. 8 tests et lint ciblé PASS, build automatique OK. Chromium 320/390/1440 : trois routes HTTP 200, aucun débordement/erreur JS ; installation et iOS simulés, appareils réels NON TESTÉS. Aucun service worker, changement métier ni publication.
+
 - [ ] Growth médias permanents — bucket privé, liaison aux brouillons, bibliothèque, remplacement/suppression et révocation d’approbation ; tests simulés, configuration réelle et aperçu sans contenu de test persistant.
 
 - [ ] Growth acquisition — poursuivre 4635729 : TikTok vidéo uniquement, générateur multicanal, six créneaux hebdomadaires, bibliothèque/duplication, validation révisionnée, copie/export approuvés, confirmation manuelle, mesures manuelles comparables ; tests et aperçu sans connexion sociale ni publication.

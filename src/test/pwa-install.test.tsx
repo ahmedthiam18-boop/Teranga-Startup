@@ -19,8 +19,8 @@ describe("home-screen manifest", () => {
       start_url: "/",
       scope: "/",
       display: "standalone",
-      theme_color: "#003821",
-      background_color: "#003821",
+      theme_color: "#003822",
+      background_color: "#FFFFFF",
     });
     expect(manifest.icons).toEqual([
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

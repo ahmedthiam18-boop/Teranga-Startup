@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fireEvent, render, screen, cleanup, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InstallApp } from "@/components/teranga/InstallApp";
-import { installMode, isIosSafari } from "@/lib/pwa-install";
+import { installMode, isIosSafari, isMacSafari } from "@/lib/pwa-install";
 
 afterEach(() => {
   cleanup();
@@ -41,49 +41,63 @@ describe("home-screen manifest", () => {
 });
 
 describe("installation availability", () => {
-  it("never offers installation when already standalone", () => {
-    expect(installMode(true, true, true)).toBe("hidden");
-    expect(installMode(false, false, false)).toBe("hidden");
+  const NAME = "Installer l'application";
+  it("maps every browser state to a visible mode", () => {
+    expect(installMode(true, true, true)).toBe("installed");
     expect(installMode(false, true, false)).toBe("prompt");
     expect(installMode(false, false, true)).toBe("ios");
+    expect(installMode(false, false, false, true)).toBe("mac-safari");
+    expect(installMode(false, false, false)).toBe("manual");
   });
-  it("recognizes iPhone Safari and iPad desktop mode, not iOS Chrome", () => {
+  it("recognizes iPhone Safari, iPad desktop mode and macOS Safari", () => {
     expect(isIosSafari("iPhone Safari", "iPhone", 1)).toBe(true);
     expect(isIosSafari("Macintosh Safari", "MacIntel", 5)).toBe(true);
     expect(isIosSafari("iPhone CriOS Safari", "iPhone", 1)).toBe(false);
+    expect(isMacSafari("Macintosh Version/17 Safari", "MacIntel", 0)).toBe(true);
+    expect(isMacSafari("Macintosh Chrome Safari", "MacIntel", 0)).toBe(false);
   });
-  it("uses the browser prompt only on click and hides after installation", async () => {
+  it("is always visible and explains the browser menu without a prompt", () => {
     render(<InstallApp />);
-    expect(screen.queryByRole("button")).toBeNull();
+    const button = screen.getByRole("button", { name: NAME });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("dialog")).toHaveTextContent("menu du navigateur");
+  });
+  it("uses the native prompt only on click and then shows the installed state", async () => {
+    render(<InstallApp />);
     const prompt = vi.fn().mockResolvedValue(undefined);
     const event = new Event("beforeinstallprompt", { cancelable: true });
     Object.assign(event, { prompt, userChoice: Promise.resolve({ outcome: "accepted" }) });
     fireEvent(window, event);
     expect(event.defaultPrevented).toBe(true);
     expect(prompt).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Installer TERANGA STARTUP" }));
-    await waitFor(() => expect(screen.queryByRole("button")).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: NAME }));
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("Application installée"),
+    );
     expect(prompt).toHaveBeenCalledTimes(1);
   });
-  it("does not reuse a dismissed one-shot browser prompt", async () => {
+  it("does not claim success when the prompt is dismissed", async () => {
     render(<InstallApp />);
     const event = new Event("beforeinstallprompt");
     const prompt = vi.fn().mockResolvedValue(undefined);
     Object.assign(event, { prompt, userChoice: Promise.resolve({ outcome: "dismissed" }) });
     fireEvent(window, event);
-    fireEvent.click(screen.getByRole("button"));
-    await waitFor(() => expect(screen.queryByRole("button")).toBeNull());
-    expect(prompt).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: NAME }));
+    await waitFor(() => expect(prompt).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText("Application installée")).toBeNull();
+    expect(screen.getByRole("button", { name: NAME })).toBeInTheDocument();
   });
-  it("shows short Safari instructions without calling a nonexistent prompt", () => {
+  it("shows the exact iPhone steps and the installed state after appinstalled", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("iPhone Safari");
     render(<InstallApp />);
-    fireEvent.click(screen.getByRole("button"));
-    expect(screen.getByRole("status")).toHaveTextContent("Partager > Sur l'écran d'accueil");
+    fireEvent.click(screen.getByRole("button", { name: NAME }));
+    expect(screen.getByRole("dialog")).toHaveTextContent("Appuie sur Partager");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Ouvrir comme app");
     fireEvent(window, new Event("appinstalled"));
-    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("Application installée");
   });
-  it("handles prompt errors without an unhandled rejection", async () => {
+  it("handles prompt errors with menu guidance", async () => {
     render(<InstallApp />);
     const event = new Event("beforeinstallprompt");
     Object.assign(event, {
@@ -91,8 +105,9 @@ describe("installation availability", () => {
       userChoice: Promise.resolve({ outcome: "dismissed" }),
     });
     fireEvent(window, event);
-    fireEvent.click(screen.getByRole("button"));
-    await waitFor(() => expect(screen.queryByRole("button")).toBeNull());
-    expect(screen.getByRole("alert")).toHaveTextContent("Installation indisponible");
+    fireEvent.click(screen.getByRole("button", { name: NAME }));
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent("Installation indisponible"),
+    );
   });
 });

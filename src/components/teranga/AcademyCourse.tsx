@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAcademyNavigation } from "./use-academy-navigation";
 import { useCourseProgress } from "@/hooks/use-course-progress";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink } from "lucide-react";
@@ -17,6 +18,7 @@ import {
 export function AcademyCourse() {
   const lessons = courseTwo.modules.flatMap((m) => m.lessons);
   const [index, setIndex] = useState(0);
+  const { contentRef, programmeRef, showContent, showProgramme } = useAcademyNavigation();
   const saved = useCourseProgress(
     "creer-formaliser-entreprise-senegal",
     lessons.map((l) => l.id),
@@ -31,6 +33,7 @@ export function AcademyCourse() {
   const progress = lessonProgress(completed);
   if (!lesson || !module) return null;
   function go(next: number) {
+    showContent();
     setIndex(next);
     setGuide(false);
     setSummary(false);
@@ -54,7 +57,12 @@ export function AcademyCourse() {
         </div>
       </header>
       <div className="container-page grid gap-8 py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
-        <aside className="space-y-5" aria-label="Programme de formation">
+        <aside
+          ref={programmeRef}
+          tabIndex={-1}
+          className="scroll-mt-24 space-y-5"
+          aria-label="Programme de formation"
+        >
           <div>
             <p className="mb-2 text-sm font-semibold">
               {progress.done} / {progress.total} leçons marquées terminées
@@ -112,9 +120,15 @@ export function AcademyCourse() {
           </p>
         </aside>
         <article
-          className="min-w-0 space-y-7"
+          ref={contentRef}
+          tabIndex={-1}
+          className="min-w-0 scroll-mt-24 space-y-7"
           aria-label={summary ? "Synthèse de la formation" : "Leçon en cours"}
         >
+          <Button variant="outline" className="lg:hidden print:hidden" onClick={showProgramme}>
+            <ArrowLeft />
+            Retour à la liste des leçons
+          </Button>
           <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm text-gold-foreground">
             Contenu pédagogique d’orientation, sans avis juridique personnalisé. Aucun frais ni
             délai de traitement annoncé. Les démarches restent à confirmer auprès des services

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAcademyNavigation } from "./use-academy-navigation";
 import { useCourseProgress } from "@/hooks/use-course-progress";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Printer } from "lucide-react";
@@ -17,6 +18,7 @@ import {
 export function AcademyTenCourse() {
   const lessons = courseTen.modules.flatMap((module) => module.lessons);
   const [index, setIndex] = useState(0);
+  const { contentRef, programmeRef, showContent, showProgramme } = useAcademyNavigation();
   const saved = useCourseProgress(
     "developper-entreprise-croissance-partenariats-marches",
     lessons.map((lesson) => lesson.id),
@@ -39,6 +41,7 @@ export function AcademyTenCourse() {
       </p>
     );
   function go(next: number) {
+    showContent();
     setIndex(next);
     setView("lesson");
     setGuide(false);
@@ -77,7 +80,12 @@ export function AcademyTenCourse() {
         </div>
       </header>
       <div className="container-page grid gap-8 py-8 lg:grid-cols-[280px_minmax(0,1fr)] print:block">
-        <aside className="space-y-5 print:hidden" aria-label="Programme de formation">
+        <aside
+          ref={programmeRef}
+          tabIndex={-1}
+          className="scroll-mt-24 space-y-5 print:hidden"
+          aria-label="Programme de formation"
+        >
           <p className="text-sm font-semibold">
             {progress.done} / {progress.total} leçons · {progress.modulesDone} / 6 modules terminés
           </p>
@@ -143,7 +151,9 @@ export function AcademyTenCourse() {
           </p>
         </aside>
         <article
-          className="min-w-0 space-y-7"
+          ref={contentRef}
+          tabIndex={-1}
+          className="min-w-0 scroll-mt-24 space-y-7"
           aria-label={
             view === "lesson"
               ? "Leçon en cours"
@@ -152,6 +162,10 @@ export function AcademyTenCourse() {
                 : "Évaluation finale"
           }
         >
+          <Button variant="outline" className="lg:hidden print:hidden" onClick={showProgramme}>
+            <ArrowLeft />
+            Retour à la liste des leçons
+          </Button>
           <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm text-gold-foreground print:hidden">
             Cas fil rouge : SUNU PANIER, ses personnes, partenaires et chiffres de simulation sont
             entièrement fictifs. Aucun partenaire réel, financement ouvert ni résultat de croissance

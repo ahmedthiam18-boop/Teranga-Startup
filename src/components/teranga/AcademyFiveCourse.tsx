@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAcademyNavigation } from "./use-academy-navigation";
 import { useCourseProgress } from "@/hooks/use-course-progress";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ExternalLink, Printer } from "lucide-react";
@@ -18,6 +19,7 @@ import {
 export function AcademyFiveCourse() {
   const lessons = courseFive.modules.flatMap((module) => module.lessons);
   const [index, setIndex] = useState(0);
+  const { contentRef, programmeRef, showContent, showProgramme } = useAcademyNavigation();
   const saved = useCourseProgress(
     "rechercher-financement-preparer-dossier",
     lessons.map((lesson) => lesson.id),
@@ -40,6 +42,7 @@ export function AcademyFiveCourse() {
       </p>
     );
   function go(next: number) {
+    showContent();
     setIndex(next);
     setView("lesson");
     setGuide(false);
@@ -76,7 +79,12 @@ export function AcademyFiveCourse() {
         </div>
       </header>
       <div className="container-page grid gap-8 py-8 lg:grid-cols-[280px_minmax(0,1fr)] print:block">
-        <aside className="space-y-5 print:hidden" aria-label="Programme de formation">
+        <aside
+          ref={programmeRef}
+          tabIndex={-1}
+          className="scroll-mt-24 space-y-5 print:hidden"
+          aria-label="Programme de formation"
+        >
           <p className="text-sm font-semibold">
             {progress.done} / {progress.total} leçons · {progress.modulesDone} / 6 modules terminés
           </p>
@@ -142,7 +150,9 @@ export function AcademyFiveCourse() {
           </p>
         </aside>
         <article
-          className="min-w-0 space-y-7"
+          ref={contentRef}
+          tabIndex={-1}
+          className="min-w-0 scroll-mt-24 space-y-7"
           aria-label={
             view === "lesson"
               ? "Leçon en cours"
@@ -151,6 +161,10 @@ export function AcademyFiveCourse() {
                 : "Évaluation finale"
           }
         >
+          <Button variant="outline" className="lg:hidden print:hidden" onClick={showProgramme}>
+            <ArrowLeft />
+            Retour à la liste des leçons
+          </Button>
           <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm text-gold-foreground print:hidden">
             Cas fil rouge : NDEYE ATELIER et ses situations sont entièrement fictifs ; ses montants
             sont en unités monétaires fictives (UM). Aucun financement n’est présenté comme ouvert

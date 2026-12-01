@@ -16,7 +16,6 @@ import { Header } from "@/components/teranga/Header";
 import { Footer } from "@/components/teranga/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { AssistWidget } from "@/components/teranga/AssistWidget";
-import { InstallApp } from "@/components/teranga/InstallApp";
 import { AuthProvider } from "@/lib/auth";
 import { useServerFn } from "@tanstack/react-start";
 import { recordTraffic } from "@/lib/insights/traffic.functions";
@@ -151,7 +150,6 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
-        <InstallApp />
         <Toaster />
         <AssistWidget />
       </AuthProvider>

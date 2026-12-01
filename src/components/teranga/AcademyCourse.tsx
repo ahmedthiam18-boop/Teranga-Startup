@@ -60,7 +60,7 @@ export function AcademyCourse() {
         <aside
           ref={programmeRef}
           tabIndex={-1}
-          className="scroll-mt-24 space-y-5"
+          className="min-w-0 scroll-mt-24 space-y-5"
           aria-label="Programme de formation"
         >
           <div>
@@ -103,7 +103,7 @@ export function AcademyCourse() {
           </nav>
           <Button
             variant={summary ? "secondary" : "outline"}
-            className="w-full"
+            className="h-auto min-h-10 w-full whitespace-normal"
             onClick={() => setSummary(true)}
           >
             Synthèse et quiz final

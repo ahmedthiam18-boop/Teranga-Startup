@@ -80,7 +80,7 @@ export function AcademyThreeCourse() {
         <aside
           ref={programmeRef}
           tabIndex={-1}
-          className="scroll-mt-24 space-y-5 print:hidden"
+          className="min-w-0 scroll-mt-24 space-y-5 print:hidden"
           aria-label="Programme de formation"
         >
           <p className="text-sm font-semibold">
@@ -125,14 +125,14 @@ export function AcademyThreeCourse() {
           </nav>
           <Button
             variant={view === "study" ? "secondary" : "outline"}
-            className="w-full"
+            className="h-auto min-h-10 w-full whitespace-normal"
             onClick={() => setView("study")}
           >
             Mon étude et mon plan commercial
           </Button>
           <Button
             variant={view === "quiz" ? "secondary" : "outline"}
-            className="w-full"
+            className="h-auto min-h-10 w-full whitespace-normal"
             onClick={() => setView("quiz")}
           >
             Quiz final

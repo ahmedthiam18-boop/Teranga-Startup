@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { MessageCircleQuestion, RotateCcw, Send, X } from "lucide-react";
+import { RotateCcw, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import teraPortrait from "@/assets/tera_assistant_portrait.webp.asset.json";
 import { askAssist } from "@/lib/assist/assist.functions";
 import { ASSIST_LIMITS, ASSIST_TOPICS, matchTopics, type AssistLink } from "@/lib/assist/knowledge";
 
@@ -46,9 +47,9 @@ export function AssistWidget() {
 
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} aria-label="Ouvrir TERANGA ASSIST"
-        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg hover:opacity-90">
-        <MessageCircleQuestion className="h-5 w-5" aria-hidden /> <span className="hidden sm:inline">Besoin d’aide ?</span>
+      <button type="button" onClick={() => setOpen(true)} aria-label="Ouvrir l’assistante TÉRA" title="Ouvrir l’assistante TÉRA"
+        className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 h-16 w-16 overflow-hidden rounded-full border-[3px] border-[#003822] bg-white shadow-[0_0_0_4px_rgba(0,56,34,0.18),0_8px_20px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#F7BE2D] focus-visible:ring-offset-2 sm:h-[72px] sm:w-[72px]">
+        <img src={teraPortrait.url} alt="" aria-hidden width={72} height={72} className="h-full w-full object-cover" />
       </button>
     );
 

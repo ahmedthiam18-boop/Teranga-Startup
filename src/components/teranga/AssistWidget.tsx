@@ -47,10 +47,15 @@ export function AssistWidget() {
 
   if (!open)
     return (
+      <>
       <button type="button" onClick={() => setOpen(true)} aria-label="Ouvrir l’assistante TÉRA" title="Ouvrir l’assistante TÉRA"
-        className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 h-16 w-16 overflow-hidden rounded-full border-[3px] border-[#003822] bg-white shadow-[0_0_0_4px_rgba(0,56,34,0.18),0_8px_20px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#F7BE2D] focus-visible:ring-offset-2 sm:h-[72px] sm:w-[72px]">
+        className="peer fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 h-16 w-16 overflow-hidden rounded-full border-[3px] border-[#003822] bg-white shadow-[0_0_0_4px_rgba(0,56,34,0.18),0_8px_20px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#F7BE2D] focus-visible:ring-offset-2 sm:h-[72px] sm:w-[72px]">
         <img src={teraPortrait.url} alt="" aria-hidden width={72} height={72} className="h-full w-full object-cover" />
       </button>
+      <span aria-hidden className="pointer-events-none fixed right-[5.5rem] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+1.25rem)] z-50 translate-x-1 whitespace-nowrap rounded-full border-l-4 border-[#F7BE2D] bg-[#003822] px-3 py-1.5 font-sans text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:right-24 sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+1.5rem)]">
+        Bonjour, je suis TÉRA !
+      </span>
+      </>
     );
 
   return (

@@ -1,5 +1,5 @@
-import { useState, type ReactElement } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
@@ -64,6 +64,41 @@ export function Header() {
   const showAdmin = shouldShowAdminLink(!!session && !loading, admin.data, admin.isError);
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [menuTop, setMenuTop] = useState(0);
+
+  // Close the mobile menu on route change.
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  // Lock page scroll while the mobile menu is open; restore exact styles and position.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const el = menuRef.current;
+    if (el) setMenuTop(Math.max(0, el.getBoundingClientRect().top));
+    const html = document.documentElement;
+    const scrollY = window.scrollY;
+    const prev = { html: html.style.overflow, overscroll: html.style.overscrollBehavior };
+    // Only the root element: hiding body overflow too would make body the scroller and break the sticky header.
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => mq.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+      html.style.overflow = prev.html;
+      html.style.overscrollBehavior = prev.overscroll;
+      if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
+    };
+  }, [open]);
 
   async function signOut() {
     setOpen(false);
@@ -255,6 +290,7 @@ export function Header() {
           onClick={() => setOpen(!open)}
           aria-label="Menu"
           aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </Button>
@@ -285,7 +321,16 @@ export function Header() {
         </div>
       )}
       {open && (
-        <div className="border-t bg-background lg:hidden">
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full overflow-y-auto overscroll-contain border-t border-b bg-background shadow-lg lg:hidden"
+          style={{
+            maxHeight: `calc(100dvh - ${menuTop}px - env(safe-area-inset-bottom))`,
+            WebkitOverflowScrolling: "touch",
+            paddingBottom: "env(safe-area-inset-bottom)",
+          }}
+        >
           <nav className="container-page flex flex-col gap-1 py-4">
             <Button asChild className="mb-2 justify-start">
               <Link to="/diagnostic" onClick={() => setOpen(false)}>

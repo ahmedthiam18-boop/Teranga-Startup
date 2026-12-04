@@ -225,6 +225,20 @@
       "when": 1796347080198,
       "tag": "0031_diagnostic_report_access",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796398030791,
+      "tag": "0032_product_role_institution",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796398095702,
+      "tag": "0033_commercial_offers_audience_access",
+      "breakpoints": true
     }
   ]
 }

@@ -145,6 +145,23 @@ export function mergeOffers(overrides: Offer[], publicOnly = true) {
     .filter((o) => !publicOnly || o.active)
     .sort((a, b) => a.position - b.position || a.key.localeCompare(b.key));
 }
+export type Audience = (typeof audiences)[number];
+export type CommercialViewer =
+  "anonymous" | "admin" | "entrepreneur" | "startup" | "investor" | "partner" | "institution";
+/** Mirror of the database rule commercial_allowed_audiences (the database stays authoritative). */
+export function allowedAudiences(viewer: CommercialViewer): Audience[] {
+  if (viewer === "admin") return [...audiences];
+  if (viewer === "partner") return ["Structures", "Visibilité"];
+  if (viewer === "investor") return ["Investisseurs", "Visibilité"];
+  if (viewer === "institution") return ["Institutions", "Visibilité"];
+  return ["Visibilité"];
+}
+export function filterOffersForAudiences<T extends Pick<Offer, "audience">>(
+  offers: T[],
+  allowed: readonly string[],
+): T[] {
+  return offers.filter((o) => allowed.includes(o.audience));
+}
 export const requestSchema = z.object({
   offer_key: offerSchema.shape.key,
   kind: z.enum(["devis", "demonstration"]),

@@ -1,0 +1,1 @@
+ALTER TYPE public.product_role ADD VALUE IF NOT EXISTS 'institution';

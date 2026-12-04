@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,18 +15,15 @@ import {
 } from "@/components/ui/dialog";
 import { TrialPanel } from "@/components/teranga/commercial/TrialPanel";
 import { getPublicOffers, submitCommercialRequest } from "@/lib/commercial/functions";
+import { useAuth } from "@/lib/auth";
 import {
   audiences,
   DISCLAIMER,
   priceLabel,
   requestSchema,
+  type CommercialViewer,
   type Offer,
 } from "@/lib/commercial/model";
-
-const offersQuery = queryOptions({
-  queryKey: ["commercial", "public"],
-  queryFn: () => getPublicOffers(),
-});
 export const Route = createFileRoute("/nos-offres")({
   head: () => ({
     meta: [
@@ -46,11 +43,73 @@ export const Route = createFileRoute("/nos-offres")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(offersQuery),
   errorComponent: OffersError,
   notFoundComponent: () => <p className="container-page py-16">Offre introuvable.</p>,
   component: OffersPage,
 });
+
+const INTRO: Record<CommercialViewer, { eyebrow: string; title: string; text: string }> = {
+  anonymous: {
+    eyebrow: "Visibilité · Ouvert à tous",
+    title: "Découvrez les offres adaptées à votre profil",
+    text: "Seules les offres Visibilité sont présentées ici. Connectez-vous ou créez un compte pour découvrir les offres réservées à votre profil (structures d’accompagnement, investisseurs, institutions). Pour les entrepreneurs, l’essentiel reste gratuit.",
+  },
+  entrepreneur: {
+    eyebrow: "Entrepreneur · Gratuit",
+    title: "Votre projet, sans abonnement obligatoire",
+    text: "Le compte et les fonctionnalités essentielles restent gratuits, sans paywall ni limitation. Les offres Visibilité ci-dessous sont facultatives.",
+  },
+  startup: {
+    eyebrow: "Startup · Gratuit",
+    title: "Votre projet, sans abonnement obligatoire",
+    text: "Le compte et les fonctionnalités essentielles restent gratuits, sans paywall ni limitation. Les offres Visibilité ci-dessous sont facultatives.",
+  },
+  partner: {
+    eyebrow: "Partenaire · Structures d’accompagnement",
+    title: "Offres pour les structures d’accompagnement",
+    text: "Vous voyez les offres Structures et Visibilité correspondant à votre profil.",
+  },
+  investor: {
+    eyebrow: "Investisseur",
+    title: "Offres pour les investisseurs",
+    text: "Vous voyez les offres Investisseurs et Visibilité correspondant à votre profil.",
+  },
+  institution: {
+    eyebrow: "Institution",
+    title: "Offres pour les institutions",
+    text: "Vous voyez les offres Institutions et Visibilité correspondant à votre profil.",
+  },
+  admin: {
+    eyebrow: "Administration",
+    title: "Toutes les catégories",
+    text: "En tant qu’administrateur, vous voyez toutes les catégories d’offres.",
+  },
+};
+
+function ViewerIntro({ viewer }: { viewer: CommercialViewer }) {
+  const intro = INTRO[viewer];
+  return (
+    <section className="container-page grid gap-6 border-b py-10 md:grid-cols-[1fr_auto] md:items-center">
+      <div className="min-w-0">
+        <p className="font-semibold text-primary">{intro.eyebrow}</p>
+        <h2 className="mt-2 text-2xl">{intro.title}</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">{intro.text}</p>
+      </div>
+      {viewer === "anonymous" && (
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <Link to="/inscription">Créer un compte gratuit</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/connexion" search={{}}>
+              Se connecter
+            </Link>
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+}
 
 function OffersError() {
   const router = useRouter();
@@ -64,11 +123,27 @@ function OffersError() {
 }
 
 function OffersPage() {
-  const { data: offers } = useSuspenseQuery(offersQuery);
+  const { session, loading } = useAuth();
+  const uid = session?.user.id ?? null;
+  const fetchOffers = useServerFn(getPublicOffers);
+  // Identity-scoped: the server decides the visible audiences from the real profile.
+  const query = useQuery({
+    queryKey: ["commercial", "public", uid ?? "anonymous"],
+    queryFn: () => fetchOffers(),
+    enabled: !loading,
+  });
   const [selected, setSelected] = useState<{
     offer: Offer;
     kind: "devis" | "demonstration";
   } | null>(null);
+  if (query.isError) return <OffersError />;
+  if (!query.data)
+    return (
+      <section className="container-page flex justify-center py-16">
+        <Loader2 className="size-6 animate-spin text-primary" aria-label="Chargement des offres" />
+      </section>
+    );
+  const { offers, viewer } = query.data;
   return (
     <>
       <section className="border-b bg-secondary">
@@ -81,26 +156,7 @@ function OffersPage() {
           </p>
         </div>
       </section>
-      <section className="container-page grid gap-6 border-b py-10 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <p className="font-semibold text-primary">Entrepreneurs · Gratuit</p>
-          <h2 className="mt-2 text-2xl">Votre projet, sans abonnement obligatoire</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">
-            Le compte et les fonctionnalités essentielles existantes restent gratuits, sans paywall
-            ni limitation liée à une offre professionnelle.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button asChild>
-            <Link to="/inscription">Créer un compte gratuit</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/connexion" search={{}}>
-              Se connecter
-            </Link>
-          </Button>
-        </div>
-      </section>
+      <ViewerIntro viewer={viewer} />
       <section className="container-page py-10">
         <p className="border-l-4 border-gold bg-gold-soft p-4 text-sm text-gold-foreground">
           {DISCLAIMER}. Le périmètre et la disponibilité des prestations proposées sont à confirmer
@@ -151,9 +207,7 @@ function OffersPage() {
           ) : null;
         })}
         <TrialPanel offers={offers} />
-        {offers.length === 0 && (
-          <p className="py-10">Aucune offre professionnelle disponible actuellement.</p>
-        )}
+        {offers.length === 0 && <p className="py-10">Aucune offre disponible actuellement.</p>}
         <p className="mt-10 text-sm text-muted-foreground">
           Les offres professionnelles n’autorisent pas la vente de données personnelles. Les profils
           privés nécessitent un consentement explicite ; les contenus sponsorisés doivent être

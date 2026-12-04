@@ -10,6 +10,7 @@ export const ROLES: { value: ProductRole; label: string }[] = [
   { value: "startup", label: "Startup" },
   { value: "investor", label: "Investisseur" },
   { value: "partner", label: "Partenaire" },
+  { value: "institution", label: "Institution" },
 ];
 export const ROLE_LABEL: Record<ProductRole, string> = Object.fromEntries(
   ROLES.map((r) => [r.value, r.label]),
@@ -30,7 +31,7 @@ export const signUpSchema = z
     fullName: z.string().trim().min(2, "Indiquez votre nom complet").max(100),
     email,
     phone,
-    role: z.enum(["entrepreneur", "startup", "investor", "partner"], {
+    role: z.enum(["entrepreneur", "startup", "investor", "partner", "institution"], {
       errorMap: () => ({ message: "Choisissez un profil" }),
     }),
     password,

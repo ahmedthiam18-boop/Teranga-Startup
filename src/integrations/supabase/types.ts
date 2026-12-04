@@ -1455,6 +1455,11 @@ export type Database = {
         Returns: undefined
       }
       archive_news_article: { Args: { p_id: string }; Returns: undefined }
+      commercial_allowed_audiences: {
+        Args: { p_uid: string }
+        Returns: string[]
+      }
+      commercial_offer_audience: { Args: { p_key: string }; Returns: string }
       confirm_growth_manual_publication: {
         Args: { p_note?: string; p_revision: number; p_task_id: string }
         Returns: undefined
@@ -1527,6 +1532,10 @@ export type Database = {
       }
       is_open_opportunity: { Args: { _id: string }; Returns: boolean }
       is_published_opportunity: { Args: { _id: string }; Returns: boolean }
+      my_commercial_audiences: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       news_sources_valid: { Args: { p_sources: Json }; Returns: boolean }
       publish_news_article: { Args: { p_id: string }; Returns: undefined }
       record_insights_view: {
@@ -1643,7 +1652,12 @@ export type Database = {
         | "Concours"
         | "Incubation"
         | "Accompagnement"
-      product_role: "entrepreneur" | "startup" | "investor" | "partner"
+      product_role:
+        | "entrepreneur"
+        | "startup"
+        | "investor"
+        | "partner"
+        | "institution"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1789,7 +1803,13 @@ export const Constants = {
         "Incubation",
         "Accompagnement",
       ],
-      product_role: ["entrepreneur", "startup", "investor", "partner"],
+      product_role: [
+        "entrepreneur",
+        "startup",
+        "investor",
+        "partner",
+        "institution",
+      ],
     },
   },
 } as const

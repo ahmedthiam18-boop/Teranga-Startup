@@ -37,3 +37,4 @@
 - Academy lesson navigation shares post-commit focus/scroll below the two-column breakpoint, with a return to the programme; why: stacked phone/tablet layouts must reveal selected content without changing progress or desktop navigation.
 
 - Diagnostic full report is built only in server code (diagnostic-report.server.ts) after a paid+confirmed row in diagnostic_report_access, which clients can only read; price lives in src/lib/diagnostic-offer.ts. Why: paid content must never ship to or be unlockable by the browser.
+- Commercial offer visibility is by audience: the DB (commercial_allowed_audiences from profiles role/has_role, RLS on commercial_offers, checks in submit_commercial_request and request_commercial_trial) is authoritative; server functions use the caller's verified session and also filter defaults. Why: professional offers must never reach other roles via URL or direct calls.

@@ -3,7 +3,11 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import {
+  audiences,
+  filterOffersForAudiences,
   mergeOffers,
+  type Audience,
+  type CommercialViewer,
   offerSchema,
   requestSchema,
   saveSchema,
@@ -20,12 +24,36 @@ export async function assertCommercialAdmin(context: {
   });
   if (error || data !== true) throw new Error("Accès réservé aux administrateurs.");
 }
+type ViewerDb = Awaited<ReturnType<typeof import("./public.server").commercialViewerClient>>;
+/** Reads the real allowed audiences and role from the database; never from browser input. */
+async function resolveViewer({ client, userId }: ViewerDb) {
+  const aud = await client.rpc("my_commercial_audiences");
+  if (aud.error) throw new Error("Impossible de vérifier votre profil.");
+  const allowed = ((aud.data as string[] | null) ?? []).filter((a): a is Audience =>
+    (audiences as readonly string[]).includes(a),
+  );
+  let viewer: CommercialViewer = "anonymous";
+  if (userId) {
+    if (allowed.length === audiences.length) viewer = "admin";
+    else {
+      const profile = await client.from("profiles").select("role").eq("id", userId).maybeSingle();
+      viewer = (profile.data?.role as CommercialViewer | undefined) ?? "entrepreneur";
+    }
+  }
+  return { allowed, viewer };
+}
 export const getPublicOffers = createServerFn({ method: "GET" }).handler(async () => {
-  const { commercialPublicClient } = await import("./public.server");
-  // Includes inactive keys only to suppress policy defaults; no private fields are in this table.
-  const { data, error } = await commercialPublicClient().from("commercial_offers").select("*");
+  const { commercialViewerClient } = await import("./public.server");
+  const db = await commercialViewerClient();
+  const { allowed, viewer } = await resolveViewer(db);
+  // RLS returns only overrides of allowed audiences; defaults are filtered the same way below.
+  const { data, error } = await db.client.from("commercial_offers").select("*");
   if (error) throw new Error("Impossible de charger les offres.");
-  return mergeOffers((data ?? []).map((o) => offerSchema.parse(o)));
+  const offers = filterOffersForAudiences(
+    mergeOffers((data ?? []).map((o) => offerSchema.parse(o))),
+    allowed,
+  );
+  return { offers, allowed, viewer };
 });
 export const submitCommercialRequest = createServerFn({ method: "POST" })
   .inputValidator((v: unknown) => {
@@ -35,22 +63,24 @@ export const submitCommercialRequest = createServerFn({ method: "POST" })
     return parsed.data;
   })
   .handler(async ({ data }) => {
-    const { commercialPublicClient } = await import("./public.server");
-    const db = commercialPublicClient();
-    const offers = await db.from("commercial_offers").select("*");
+    const { commercialViewerClient } = await import("./public.server");
+    const db = await commercialViewerClient();
+    const { allowed } = await resolveViewer(db);
+    const offers = await db.client.from("commercial_offers").select("*");
     if (offers.error) throw new Error("Impossible de vérifier l’offre.");
-    if (
-      !mergeOffers((offers.data ?? []).map((o) => offerSchema.parse(o))).some(
-        (o) => o.key === data.offer_key,
-      )
-    )
-      throw new Error("Offre indisponible.");
-    const result = await db.rpc("submit_commercial_request", { p_form: data });
+    const visible = filterOffersForAudiences(
+      mergeOffers((offers.data ?? []).map((o) => offerSchema.parse(o))),
+      allowed,
+    );
+    if (!visible.some((o) => o.key === data.offer_key)) throw new Error("Offre indisponible.");
+    const result = await db.client.rpc("submit_commercial_request", { p_form: data });
     if (result.error)
       throw new Error(
         result.error.message.includes("patienter")
           ? "Veuillez patienter avant une nouvelle demande."
-          : "La demande n’a pas pu être enregistrée. Réessayez.",
+          : result.error.message.includes("non autorisée")
+            ? "Offre indisponible."
+            : "La demande n’a pas pu être enregistrée. Réessayez.",
       );
     return { saved: true };
   });
@@ -114,6 +144,7 @@ const trialErrors: Record<string, string> = {
   "Essai déjà utilisé": "Votre compte a déjà bénéficié d’un essai gratuit.",
   "Offre non éligible": "Cette offre n’ouvre pas droit à un essai.",
   "Consentement requis": "Confirmez votre choix pour demander l’essai.",
+  "non autorisée": "Cette offre n’ouvre pas droit à un essai pour votre profil.",
 };
 export const requestCommercialTrial = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

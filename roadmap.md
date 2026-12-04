@@ -114,3 +114,9 @@
 - [ ] Mes alertes : affichage d'une alerte réelle, marquer comme lu, badge non vide et isolation entre comptes non vérifiés (aucune donnée) ; pas d'envoi en arrière-plan (rappels calculés à l'ouverture) ; stade non utilisé (absent des opportunités).
 
 - [x] Growth AI : génération de propositions via Lovable AI côté serveur (admin uniquement, texte non enregistré, erreurs 402/403/429/5xx expliquées, limite de longueur) — testée en réel hors interface.
+
+## Offres par profil (déc. 2026) — fait
+- Profil « Institution » ajouté à l’inscription (rôle `institution`, migrations 0032/0033, création de profil adaptée).
+- /nos-offres : visiteurs = Visibilité seule ; Partenaire = Structures + Visibilité ; Investisseur = Investisseurs + Visibilité ; Institution = Institutions + Visibilité ; Entrepreneur/Startup = Visibilité (essentiel gratuit) ; admin = tout.
+- Filtrage serveur + RLS sur les offres ; demandes de devis/démo et essais refusés hors profil par la base.
+- Limites : aucun test avec de vrais comptes connectés (partenaire, investisseur, institution, admin) ; la correspondance offre → catégorie par défaut est dupliquée entre le catalogue et la base.

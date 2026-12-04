@@ -159,6 +159,9 @@ function DashboardPage() {
                 <Button asChild size="sm" variant="outline" className="mt-4">
                   <Link to="/diagnostic">Consulter ou mettre à jour</Link>
                 </Button>
+                <Button asChild size="sm" variant="ghost" className="mt-4 ml-2">
+                  <Link to="/diagnostic-rapport">Mon rapport</Link>
+                </Button>
               </>
             )}
           </Card>

@@ -118,3 +118,65 @@ export const getDiagnosticOrganizations = createServerFn({ method: "POST" })
     if (res.error) throw new Error("Impossible de charger les structures.");
     return matchOrganizations(parsed.data, res.data ?? []);
   });
+
+/** Free preview for every completed diagnostic; full report only with a confirmed entitlement. */
+export const getDiagnosticReport = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { assembleReportResponse } = await import("./diagnostic-report.server");
+    const { DIAGNOSTIC_REPORT_OFFER, hasConfirmedAccess } = await import("./diagnostic-offer");
+    const db = context.supabase;
+    const diag = await db
+      .from("entrepreneur_diagnostics")
+      .select("answers,status")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (diag.error) throw new Error("Impossible de charger votre rapport.");
+    return assembleReportResponse({
+      diag: diag.data,
+      parse: (v) => {
+        const p = answersSchema.safeParse(v ?? {});
+        return p.success ? p.data : null;
+      },
+      hasAccess: async () => {
+        const res = await db
+          .from("diagnostic_report_access")
+          .select("status,product_key,confirmed_at")
+          .eq("user_id", context.userId)
+          .eq("product_key", DIAGNOSTIC_REPORT_OFFER.productKey)
+          .eq("status", "paid");
+        if (res.error) throw new Error("Impossible de vérifier votre accès.");
+        return hasConfirmedAccess(res.data ?? []);
+      },
+      loadMatches: async (answers) => {
+        const { publicClient } = await import("./public-opportunities.server");
+        const [opps, orgs] = await Promise.all([
+          db
+            .from("opportunities")
+            .select("id,title,type,sector,region,deadline")
+            .eq("status", "published")
+            .limit(200),
+          publicClient()
+            .from("ecosystem_organizations")
+            .select(PUBLIC_ORG_COLUMNS)
+            .eq("status", "published")
+            .limit(300)
+            .returns<PublicOrg[]>(),
+        ]);
+        if (opps.error || orgs.error) throw new Error("Impossible de charger les correspondances.");
+        return {
+          opportunities: matchOpportunities(answers, opps.data ?? []).map((o) => ({
+            id: o.id,
+            title: o.title,
+            reasons: o.reasons,
+          })),
+          organizations: matchOrganizations(answers, orgs.data ?? []).map((o) => ({
+            id: o.id,
+            slug: o.slug,
+            name: o.name,
+            reasons: o.reasons,
+          })),
+        };
+      },
+    });
+  });

@@ -143,7 +143,8 @@ export function maturity(a: Answers) {
   return { total, max, level, dims };
 }
 
-export function priorities(a: Answers): string[] {
+/** Every applicable priority, most foundational first. */
+export function priorityList(a: Answers): string[] {
   const p: string[] = [];
   if (a.customers !== "valide")
     p.push("Valider le besoin auprès de clients potentiels (entretiens, prévente).");
@@ -154,7 +155,11 @@ export function priorities(a: Answers): string[] {
   if (a.formalized !== "oui")
     p.push("Formaliser la structure juridique : souvent demandé par les financeurs.");
   if (a.competition !== "oui") p.push("Analyser la concurrence et votre différenciation.");
-  return p.slice(0, 4);
+  return p;
+}
+
+export function priorities(a: Answers): string[] {
+  return priorityList(a).slice(0, 4);
 }
 
 /** Opportunity types that answer each declared need. */

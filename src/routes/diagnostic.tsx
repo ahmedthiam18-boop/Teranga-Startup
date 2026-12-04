@@ -9,24 +9,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth";
-import { ORG_CATEGORY_LABEL, type OrgCategory } from "@/lib/ecosystem";
-import { safeOfficialUrl } from "@/lib/public-opportunities";
 import {
   NEEDS,
   STEPS,
   firstIncompleteStep,
   isComplete,
-  maturity,
-  priorities,
   stepMissing,
   type Answers,
 } from "@/lib/diagnostic";
-import {
-  getDiagnosticMatches,
-  getDiagnosticOrganizations,
-  getMyDiagnostic,
-  saveMyDiagnostic,
-} from "@/lib/diagnostic.functions";
+import { getDiagnosticReport, getMyDiagnostic, saveMyDiagnostic } from "@/lib/diagnostic.functions";
+import { Paywall, PreviewCard } from "@/components/diagnostic/DiagnosticReport";
 
 export const Route = createFileRoute("/diagnostic")({
   head: () => ({
@@ -408,196 +400,37 @@ function Wizard({ userId }: { userId: string }) {
   );
 }
 
-function Summary({
-  answers,
-  userId,
-  completed,
-}: {
-  answers: Answers;
-  userId: string;
-  completed: boolean;
-}) {
-  const m = maturity(answers);
-  const p = priorities(answers);
-  const fetchMatches = useServerFn(getDiagnosticMatches);
-  const matches = useQuery({
-    queryKey: ["diagnostic-matches", userId],
-    queryFn: () => fetchMatches(),
+function Summary({ userId, completed }: { answers: Answers; userId: string; completed: boolean }) {
+  const load = useServerFn(getDiagnosticReport);
+  const report = useQuery({
+    queryKey: ["diagnostic-report", userId],
+    queryFn: () => load(),
     enabled: completed,
   });
+  if (!completed)
+    return (
+      <p className="text-sm text-muted-foreground">
+        Enregistrez et terminez le diagnostic pour voir votre aperçu gratuit.
+      </p>
+    );
+  if (report.isPending) return <p className="text-sm">Calcul de votre aperçu…</p>;
+  if (report.error || report.data.state === "incomplete")
+    return (
+      <p role="alert" className="text-sm text-destructive">
+        Impossible de charger votre aperçu.
+      </p>
+    );
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs uppercase text-muted-foreground">Niveau d'orientation</p>
-        <h2 className="text-3xl text-primary-deep">{m.level.label}</h2>
-        <p className="mt-1 text-muted-foreground">{m.level.text}</p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Repère indicatif ({m.total}/{m.max} points selon vos réponses), pas une évaluation
-          scientifique ni une décision d'éligibilité.
-        </p>
-      </div>
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {m.dims.map((d) => (
-          <li key={d.key} className="rounded-xl border p-4">
-            <div className="flex justify-between text-sm font-medium">
-              <span>{d.label}</span>
-              <span>
-                {d.points}/{d.max}
-              </span>
-            </div>
-            <div className="mt-2 h-2 rounded-full bg-muted" aria-hidden>
-              <div
-                className="h-2 rounded-full bg-primary"
-                style={{ width: `${(d.points / d.max) * 100}%` }}
-              />
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground">{d.reason}</p>
-          </li>
-        ))}
-      </ul>
-      <div>
-        <h3 className="font-semibold">Priorités d'action</h3>
-        {p.length ? (
-          <ul className="mt-2 space-y-1">
-            {p.map((x) => (
-              <li key={x} className="flex gap-2 text-sm">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-                {x}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            Vos fondamentaux sont solides : concentrez-vous sur la croissance et les partenariats.
-          </p>
-        )}
-      </div>
-      <div>
-        <h3 className="font-semibold">Opportunités correspondantes</h3>
-        {!completed ? (
-          <p className="text-sm text-muted-foreground">
-            Terminez le diagnostic pour voir les opportunités.
-          </p>
-        ) : matches.isPending ? (
-          <p className="text-sm">Recherche…</p>
-        ) : matches.error ? (
-          <p role="alert" className="text-sm text-destructive">
-            Impossible de charger les opportunités.
-          </p>
-        ) : matches.data?.length ? (
-          <ul className="mt-2 space-y-2">
-            {matches.data.map((o) => (
-              <li key={o.id} className="rounded-xl border p-4">
-                <Link
-                  to="/opportunites/$id"
-                  params={{ id: o.id }}
-                  className="font-medium text-primary underline-offset-2 hover:underline"
-                >
-                  {o.title}
-                </Link>
-                <p className="text-xs text-muted-foreground">{o.reasons.join(" · ")}</p>
-              </li>
-            ))}
-            <li className="text-xs text-muted-foreground">
-              Vérifiez les critères d'éligibilité sur chaque fiche avant de candidater.
-            </li>
-          </ul>
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            Aucune opportunité publiée ne correspond pour l'instant à vos besoins, secteur et
-            région.{" "}
-            <Link to="/opportunites" className="underline">
-              Voir toutes les opportunités
-            </Link>
-          </p>
-        )}
-      </div>
-      <DirectorySuggestions userId={userId} completed={completed} />
+      <PreviewCard preview={report.data.preview} />
+      {report.data.state === "preview" && <Paywall preview={report.data.preview} />}
+      <Button asChild variant={report.data.state === "full" ? "default" : "outline"}>
+        <Link to="/diagnostic-rapport">
+          {report.data.state === "full"
+            ? "Ouvrir mon rapport complet"
+            : "Voir mon rapport dans mon espace"}
+        </Link>
+      </Button>
     </div>
-  );
-}
-
-function DirectorySuggestions({ userId, completed }: { userId: string; completed: boolean }) {
-  const fetchOrgs = useServerFn(getDiagnosticOrganizations);
-  const orgs = useQuery({
-    queryKey: ["diagnostic-organizations", userId],
-    queryFn: () => fetchOrgs(),
-    enabled: completed,
-  });
-  return (
-    <section aria-labelledby="diag-orgs">
-      <h3 id="diag-orgs" className="font-semibold">
-        Structures de l'écosystème à contacter
-      </h3>
-      <p className="text-xs text-muted-foreground">
-        Suggestions fondées sur vos besoins et la catégorie des fiches vérifiées de l'annuaire.
-        Elles n'indiquent ni un appel à candidatures ouvert ni un financement garanti.
-      </p>
-      {!completed ? (
-        <p className="mt-2 text-sm text-muted-foreground">
-          Terminez le diagnostic pour voir les structures suggérées.
-        </p>
-      ) : orgs.isPending ? (
-        <p className="mt-2 text-sm">Recherche…</p>
-      ) : orgs.error ? (
-        <div className="mt-2 space-y-2">
-          <p role="alert" className="text-sm text-destructive">
-            Impossible de charger les structures.
-          </p>
-          <Button size="sm" variant="outline" onClick={() => void orgs.refetch()}>
-            Réessayer
-          </Button>
-        </div>
-      ) : orgs.data?.length ? (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-          {orgs.data.map((o) => {
-            const site = safeOfficialUrl(o.website);
-            return (
-              <li key={o.id} className="min-w-0 rounded-xl border p-4">
-                <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-primary">
-                  {ORG_CATEGORY_LABEL[o.category as OrgCategory] ?? o.category}
-                </span>
-                <Link
-                  to="/ecosysteme/$slug"
-                  params={{ slug: o.slug }}
-                  className="mt-2 block break-words font-medium text-primary underline-offset-2 hover:underline"
-                >
-                  {o.name}
-                </Link>
-                {(o.city || o.region) && (
-                  <p className="text-xs text-muted-foreground">
-                    {[o.city, o.region].filter(Boolean).join(", ")}
-                  </p>
-                )}
-                <p className="mt-2 line-clamp-3 text-sm">{o.description}</p>
-                <p className="mt-2 text-xs text-muted-foreground">{o.reasons.join(" · ")}</p>
-                {site && (
-                  <a
-                    href={site}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="mt-2 inline-block text-xs underline"
-                  >
-                    Site officiel
-                  </a>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="mt-2 text-sm text-muted-foreground">
-          Aucune structure publiée de l'annuaire ne correspond pour l'instant à vos besoins.{" "}
-          <Link to="/ecosysteme" className="underline">
-            Consulter l'annuaire
-          </Link>
-        </p>
-      )}
-      {completed && (
-        <Button asChild size="sm" variant="outline" className="mt-4">
-          <Link to="/ecosysteme">Explorer tout l'annuaire</Link>
-        </Button>
-      )}
-    </section>
   );
 }

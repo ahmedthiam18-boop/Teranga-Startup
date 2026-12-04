@@ -35,3 +35,5 @@
 - Home-screen support is manifest-only; icons rasterize the existing Logo symbol and CSS tokens, and installation UI uses browser availability/standalone state. Why: preserve branding without introducing offline caches.
 - The install control is a fixed bottom-left button mounted once in __root (Assist sits bottom-right); it never claims success without the native prompt and falls back to manual browser instructions.
 - Academy lesson navigation shares post-commit focus/scroll below the two-column breakpoint, with a return to the programme; why: stacked phone/tablet layouts must reveal selected content without changing progress or desktop navigation.
+
+- Diagnostic full report is built only in server code (diagnostic-report.server.ts) after a paid+confirmed row in diagnostic_report_access, which clients can only read; price lives in src/lib/diagnostic-offer.ts. Why: paid content must never ship to or be unlockable by the browser.

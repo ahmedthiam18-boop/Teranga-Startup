@@ -6,12 +6,17 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:plesk": "vite build --config vite.plesk.config.ts",
+    "start": "node app.cjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "overrides": {
     "rolldown": "1.2.1"

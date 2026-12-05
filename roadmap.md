@@ -1,5 +1,8 @@
 # TERANGA STARTUP
 
+- [x] Cible Node.js/Plesk séparée : `build:plesk`, démarrage `app.cjs`, sortie `.output` et guide `PLESK.md` ; aucun changement métier/Cloud ni publication.
+- [ ] Déploiement Plesk réel — nécessite l’accès au serveur et ses variables ; compilation Node complète, Passenger, connexion et parcours privés à vérifier sur cet hébergement.
+
 - [x] Diagnostic hybride — questionnaire et aperçu gratuits (niveau, indice, 2 forces, 2 priorités) ; rapport complet (dimensions, forces/faiblesses, risques, priorités, recommandations, formations, opportunités/structures réelles, feuille de route 30/60/90) construit côté serveur seulement si un droit payé et confirmé existe. Prix central 1 500 FCFA (`src/lib/diagnostic-offer.ts`). Table `diagnostic_report_access` (migration 0031) : lecture propriétaire/admin, aucune écriture client. Page `/diagnostic-rapport` avec impression/PDF navigateur. 25 tests ciblés PASS.
 - [ ] Paiement du rapport diagnostic — EN ATTENTE d'un prestataire choisi et d'un webhook signé (ou décision explicite de confirmation admin). Bouton « Paiement en ligne bientôt disponible » désactivé d'ici là. NON TESTÉ : accès complet réel (aucun droit confirmé en base), impression papier, appareils réels.
 

@@ -38,3 +38,4 @@
 
 - Diagnostic full report is built only in server code (diagnostic-report.server.ts) after a paid+confirmed row in diagnostic_report_access, which clients can only read; price lives in src/lib/diagnostic-offer.ts. Why: paid content must never ship to or be unlockable by the browser.
 - Commercial offer visibility is by audience: the DB (commercial_allowed_audiences from profiles role/has_role, RLS on commercial_offers, checks in submit_commercial_request and request_commercial_trial) is authoritative; server functions use the caller's verified session and also filter defaults. Why: professional offers must never reach other roles via URL or direct calls.
+- Manual Plesk deployment uses vite.plesk.config.ts with Nitro node-server and app.cjs on Node >=22.12; keep the default Lovable adapter unchanged. Why: the sandbox forces its edge target, while Passenger needs a Node listener and a private server directory.

@@ -23,6 +23,7 @@ vi.mock("@/lib/auth", () => ({
 }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { signOut: vi.fn() } } }));
 vi.mock("@tanstack/react-router", () => ({
+  useRouterState: () => "/",
   useNavigate: () => vi.fn(),
   Link: ({
     to,

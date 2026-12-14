@@ -49,10 +49,10 @@ export function AssistWidget() {
     return (
       <>
       <button type="button" onClick={() => setOpen(true)} aria-label="Ouvrir l’assistante TÉRA" title="Ouvrir l’assistante TÉRA"
-        className="peer fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 h-16 w-16 overflow-hidden rounded-full border-[3px] border-[#003822] bg-white shadow-[0_0_0_4px_rgba(0,56,34,0.18),0_8px_20px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#F7BE2D] focus-visible:ring-offset-2 sm:h-[72px] sm:w-[72px]">
+        className="peer fixed right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+var(--bottom-nav-offset,0px))] z-50 h-16 w-16 overflow-hidden rounded-full border-[3px] border-[#003822] bg-white shadow-[0_0_0_4px_rgba(0,56,34,0.18),0_8px_20px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#F7BE2D] focus-visible:ring-offset-2 sm:h-[72px] sm:w-[72px]">
         <img src={teraPortrait.url} alt="" aria-hidden width={72} height={72} className="h-full w-full object-cover" />
       </button>
-      <span aria-hidden className="pointer-events-none fixed right-[5.5rem] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+1.25rem)] z-50 translate-x-1 whitespace-nowrap rounded-full border-l-4 border-[#F7BE2D] bg-[#003822] px-3 py-1.5 font-sans text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:right-24 sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+1.5rem)]">
+      <span aria-hidden className="pointer-events-none fixed right-[5.5rem] bottom-[calc(max(1rem,env(safe-area-inset-bottom))+1.25rem+var(--bottom-nav-offset,0px))] z-50 translate-x-1 whitespace-nowrap rounded-full border-l-4 border-[#F7BE2D] bg-[#003822] px-3 py-1.5 font-sans text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200 peer-hover:translate-x-0 peer-hover:opacity-100 peer-focus-visible:translate-x-0 peer-focus-visible:opacity-100 sm:right-24 sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+1.5rem+var(--bottom-nav-offset,0px))]">
         Bonjour, je suis TÉRA !
       </span>
       </>
@@ -60,7 +60,7 @@ export function AssistWidget() {
 
   return (
     <section role="dialog" aria-label="TERANGA ASSIST"
-      className="fixed inset-x-2 bottom-2 z-50 flex max-h-[80vh] flex-col rounded-2xl border bg-card shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-96">
+      className="fixed inset-x-2 bottom-[calc(0.5rem+var(--bottom-nav-offset,0px))] z-50 flex max-h-[min(80vh,calc(100dvh-1rem-var(--bottom-nav-offset,0px)))] flex-col rounded-2xl border bg-card shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-[calc(1rem+var(--bottom-nav-offset,0px))] sm:w-96">
       <header className="flex items-center justify-between border-b px-4 py-3">
         <div>
           <p className="font-semibold">TERANGA ASSIST</p>

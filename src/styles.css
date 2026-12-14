@@ -157,3 +157,11 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* Installed-app bottom navigation: reserve room so the bar never covers content or floating controls. */
+html[data-bottom-nav] {
+  --bottom-nav-offset: calc(3.75rem + env(safe-area-inset-bottom));
+}
+html[data-bottom-nav] body {
+  padding-bottom: var(--bottom-nav-offset);
+}

@@ -123,3 +123,7 @@
 - /nos-offres : visiteurs = Visibilité seule ; Partenaire = Structures + Visibilité ; Investisseur = Investisseurs + Visibilité ; Institution = Institutions + Visibilité ; Entrepreneur/Startup = Visibilité (essentiel gratuit) ; admin = tout.
 - Filtrage serveur + RLS sur les offres ; demandes de devis/démo et essais refusés hors profil par la base.
 - Limites : aucun test avec de vrais comptes connectés (partenaire, investisseur, institution, admin) ; la correspondance offre → catégorie par défaut est dupliquée entre le catalogue et la base.
+
+## Barre de navigation de l'application installée (déc. 2026) — fait
+- Barre fixe en bas (Accueil, Opportunités, Apprendre, Favoris, Mon espace) uniquement en mode application installée sous 1024 px ; absente en navigation web, sur ordinateur et dans l'administration.
+- Limites : vérifiée en simulation (signal iOS) seulement ; pas d'essai sur iPhone/Android réels ni avec un compte connecté ou administrateur.

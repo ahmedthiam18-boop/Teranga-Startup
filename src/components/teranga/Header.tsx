@@ -326,7 +326,7 @@ export function Header() {
           id="mobile-menu"
           className="absolute inset-x-0 top-full overflow-y-auto overscroll-contain border-t border-b bg-background shadow-lg lg:hidden"
           style={{
-            maxHeight: `calc(100dvh - ${menuTop}px - env(safe-area-inset-bottom))`,
+            maxHeight: `calc(100dvh - ${menuTop}px - env(safe-area-inset-bottom) - var(--bottom-nav-offset, 0px))`,
             WebkitOverflowScrolling: "touch",
             paddingBottom: "env(safe-area-inset-bottom)",
           }}

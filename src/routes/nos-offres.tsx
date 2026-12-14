@@ -1,3 +1,4 @@
+import { LegalNotice } from "@/components/teranga/LegalNotice";
 import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -327,6 +328,7 @@ function CommercialRequestForm({
         J’accepte que ces informations soient utilisées uniquement pour traiter cette demande
         commerciale.
       </label>
+      <LegalNotice docs={["privacy", "cgv"]} />
       {errors.map((e) => (
         <p key={e} role="alert" className="text-sm text-destructive">
           {e}

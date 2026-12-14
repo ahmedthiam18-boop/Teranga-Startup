@@ -9,6 +9,7 @@ import { AuthCard, Field, FormError, inputCls } from "@/components/teranga/AuthU
 import { supabase } from "@/integrations/supabase/client";
 import { authErrorFr, ROLES, signUpSchema, type SignUpInput } from "@/lib/profiles";
 import { useAuth } from "@/lib/auth";
+import { LEGAL_DOCS, cguAcceptance } from "@/lib/legal/config";
 
 export const Route = createFileRoute("/inscription")({
   head: () => ({
@@ -31,6 +32,8 @@ function InscriptionPage() {
   const { session } = useAuth();
   const [err, setErr] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [acceptedCgu, setAcceptedCgu] = useState(false);
+  const [cguError, setCguError] = useState(false);
   const {
     register,
     handleSubmit,
@@ -46,12 +49,13 @@ function InscriptionPage() {
 
   const onSubmit = handleSubmit(async (d) => {
     setErr(null);
+    if (!acceptedCgu) return setCguError(true);
     const { data, error } = await supabase.auth.signUp({
       email: d.email,
       password: d.password,
       options: {
         emailRedirectTo: `${window.location.origin}/dashboard`,
-        data: { full_name: d.fullName, phone: d.phone, role: d.role },
+        data: { full_name: d.fullName, phone: d.phone, role: d.role, ...cguAcceptance() },
       },
     });
     if (error) return setErr(authErrorFr(error.message));
@@ -133,6 +137,48 @@ function InscriptionPage() {
                     {...register("confirm")}
                   />
                 </Field>
+              </div>
+              <div>
+                <label className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    className="mt-1"
+                    checked={acceptedCgu}
+                    aria-invalid={cguError}
+                    aria-describedby={cguError ? "cgu-error" : undefined}
+                    onChange={(e) => {
+                      setAcceptedCgu(e.target.checked);
+                      if (e.target.checked) setCguError(false);
+                    }}
+                  />
+                  <span>
+                    J’accepte les{" "}
+                    <Link
+                      to={LEGAL_DOCS.cgu.path}
+                      target="_blank"
+                      className="font-semibold text-primary underline"
+                    >
+                      conditions générales d’utilisation
+                    </Link>
+                    .
+                  </span>
+                </label>
+                {cguError && (
+                  <p id="cgu-error" role="alert" className="mt-1 text-sm text-destructive">
+                    Cochez la case pour accepter les conditions générales d’utilisation.
+                  </p>
+                )}
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Vos données sont traitées comme décrit dans la{" "}
+                  <Link
+                    to={LEGAL_DOCS.privacy.path}
+                    target="_blank"
+                    className="font-medium text-primary underline"
+                  >
+                    politique de confidentialité
+                  </Link>
+                  .
+                </p>
               </div>
               <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                 {isSubmitting ? "Création…" : "Créer mon compte"}

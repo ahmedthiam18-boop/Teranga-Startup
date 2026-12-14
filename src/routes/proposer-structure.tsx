@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { PageHeader } from "@/components/teranga/PageHeader";
 import { Button } from "@/components/ui/button";
+import { LegalNotice } from "@/components/teranga/LegalNotice";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ORG_CATEGORIES, ORG_CATEGORY_LABEL, type OrgCategory } from "@/lib/ecosystem";
@@ -140,6 +141,11 @@ function ProposalPage() {
                 {error}
               </p>
             )}
+            <LegalNotice
+              docs={["privacy"]}
+              intro="Les informations transmises servent uniquement à étudier cette proposition."
+              className="sm:col-span-2"
+            />
             <div className="flex flex-wrap gap-3 sm:col-span-2">
               <Button disabled={busy} type="submit">
                 {busy ? "Envoi en cours…" : "Envoyer la proposition"}

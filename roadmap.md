@@ -127,3 +127,8 @@
 ## Barre de navigation de l'application installée (déc. 2026) — fait
 - Barre fixe en bas (Accueil, Opportunités, Apprendre, Favoris, Mon espace) uniquement en mode application installée sous 1024 px ; absente en navigation web, sur ordinateur et dans l'administration.
 - Limites : vérifiée en simulation (signal iOS) seulement ; pas d'essai sur iPhone/Android réels ni avec un compte connecté ou administrateur.
+
+## Documents juridiques (provisoires)
+- [x] Pages /cgu, /confidentialite, /cgv, liens footer et formulaires, case CGU à l'inscription (version + date).
+- [ ] En attente du propriétaire : relecture juridique et valeurs de `LEGAL_SETTINGS` (contact, paiement, facturation, remboursement, résiliation, durées de conservation, prestataires).
+- [ ] Acceptation des CGV à enregistrer lorsqu'un vrai parcours de paiement existera.

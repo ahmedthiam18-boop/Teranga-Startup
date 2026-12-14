@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, Lock, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LegalNotice } from "@/components/teranga/LegalNotice";
 import { DIAGNOSTIC_REPORT_OFFER, formatFcfa } from "@/lib/diagnostic-offer";
 import type { DiagnosticPreview } from "@/lib/diagnostic-report";
 import type { getDiagnosticReport } from "@/lib/diagnostic.functions";
@@ -82,6 +83,7 @@ export function Paywall({ preview }: { preview: DiagnosticPreview }) {
         </Link>
         .
       </p>
+      <LegalNotice docs={["cgv", "privacy"]} className="mt-2" />
     </section>
   );
 }

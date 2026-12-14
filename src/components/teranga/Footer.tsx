@@ -27,13 +27,21 @@ const cols = [
       ["/a-propos", "À propos"],
     ],
   },
+  {
+    title: "Informations légales",
+    links: [
+      ["/cgu", "Conditions d’utilisation"],
+      ["/confidentialite", "Confidentialité"],
+      ["/cgv", "Conditions de vente"],
+    ],
+  },
 ] as const;
 
 export function Footer() {
   return (
     <footer className="mt-24 bg-primary-deep text-primary-foreground">
-      <div className="container-page grid gap-10 py-16 md:grid-cols-5">
-        <div className="md:col-span-2">
+      <div className="container-page grid gap-10 py-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        <div className="sm:col-span-2 md:col-span-3 lg:col-span-2">
           <Logo light />
           <p className="mt-4 font-display text-xl text-gold">
             Informer. Former. Orienter. Connecter.

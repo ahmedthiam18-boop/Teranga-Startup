@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LegalNotice } from "@/components/teranga/LegalNotice";
 import { AcademyCover } from "@/components/teranga/AcademyCover";
 import { courseOne } from "@/lib/academy-one";
 import { courseTwo } from "@/lib/academy";
@@ -55,6 +56,11 @@ function FormationsPage() {
           <p className="mt-4 max-w-2xl text-muted-foreground">
             Des parcours concrets pour construire votre projet au Sénégal, à votre rythme.
           </p>
+          <LegalNotice
+            docs={["cgu", "privacy"]}
+            intro="Formations en libre accès, sans diplôme ni certification."
+            className="mt-4"
+          />
         </div>
       </header>
       <section className="container-page py-10">

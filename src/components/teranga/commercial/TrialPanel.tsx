@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LegalNotice } from "@/components/teranga/LegalNotice";
 import { useAuth } from "@/lib/auth";
 import { getMyCommercialTrial, requestCommercialTrial } from "@/lib/commercial/functions";
 import {
@@ -116,6 +117,7 @@ export function TrialPanel({ offers }: { offers: Offer[] }) {
             />
             Je choisis cette offre payante et j’ai compris qu’aucun paiement n’est prélevé.
           </label>
+          <LegalNotice docs={["cgv", "privacy"]} />
           {error && (
             <p role="alert" className="text-sm text-destructive">
               {error}

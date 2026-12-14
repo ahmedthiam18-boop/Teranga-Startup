@@ -85,7 +85,7 @@ export function BottomNav() {
         paddingRight: "env(safe-area-inset-right)",
       }}
     >
-      <ul className="mx-auto grid h-[3.75rem] max-w-xl grid-cols-[1fr_1.3fr_1fr_1fr_1fr]">
+      <ul className="mx-auto grid h-[4.25rem] max-w-xl grid-cols-[1fr_1.3fr_1fr_1fr_1fr]">
         {BOTTOM_NAV_ITEMS.map((item) => {
           const Icon = ICONS[item.key];
           const active = isBottomNavItemActive(item, pathname);
@@ -95,7 +95,7 @@ export function BottomNav() {
                 to={item.to}
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex h-full min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] leading-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E94E1B] min-[380px]:text-[11px] ${
+                className={`relative flex h-full min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 pb-2 text-[10px] leading-tight transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E94E1B] min-[380px]:text-[11px] ${
                   active ? "font-semibold text-primary" : "font-medium text-muted-foreground"
                 }`}
               >

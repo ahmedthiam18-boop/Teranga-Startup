@@ -36,6 +36,8 @@ describe("home-screen manifest", () => {
       const bytes = readFileSync(`public/${file}`);
       expect(bytes.readUInt32BE(16)).toBe(size);
       expect(bytes.readUInt32BE(20)).toBe(size);
+      // Opaque brand-green tile (no transparency): iOS would otherwise fill it with black.
+      expect(bytes.readUInt8(25)).toBe(2);
     }
   });
 });

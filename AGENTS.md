@@ -32,7 +32,7 @@
 
 - Growth acquisition reuses proposal/review/manual-publication RPCs; transfers recheck approval and revision server-side, TikTok is video-only, and rates pair manual real measures by task/date/source/channel. Why: no stale exports, invented channel support or incomparable conversion rates.
 - Growth media use a private bucket, immutable unique paths and revision-locked metadata RPCs; media changes increment the task revision and revoke approval. Signed previews expire; orphan cleanup never deletes linked files. Why: durable private assets must not bypass review or overwrite approved media.
-- Home-screen support is manifest-only; icons rasterize the existing Logo symbol and CSS tokens, and installation UI uses browser availability/standalone state. Why: preserve branding without introducing offline caches.
+- Home-screen support is manifest-only; app icons are opaque #003822 tiles showing the Africa map extracted pixel-for-pixel from the official logo asset in white (never redrawn; maskable variant keeps it inside the 80% safe zone), and installation UI uses browser availability/standalone state. Why: preserve branding without introducing offline caches.
 - The install control is a fixed bottom-left button mounted once in __root (Assist sits bottom-right); it never claims success without the native prompt and falls back to manual browser instructions.
 - Academy lesson navigation shares post-commit focus/scroll below the two-column breakpoint, with a return to the programme; why: stacked phone/tablet layouts must reveal selected content without changing progress or desktop navigation.
 

@@ -132,3 +132,8 @@
 - [x] Pages /cgu, /confidentialite, /cgv, liens footer et formulaires, case CGU à l'inscription (version + date).
 - [ ] En attente du propriétaire : relecture juridique et valeurs de `LEGAL_SETTINGS` (contact, paiement, facturation, remboursement, résiliation, durées de conservation, prestataires).
 - [ ] Acceptation des CGV à enregistrer lorsqu'un vrai parcours de paiement existera.
+
+## Growth AI — studio multicanal (déc. 2026)
+- [x] Textes distincts par canal (accroche, texte, hashtags, brief visuel), aperçus par réseau, visuels au logo officiel (1080×1080, 1080×1350, 1080×1920, carrousel 10 slides), génération d'image Lovable AI, bibliothèque centrale des médias, suivi 6 créneaux, migration 0034_growth_video_jobs.
+- [ ] Non vérifié en réel : génération d'un plan vidéo (coûteuse en crédits, non lancée), génération de textes et d'image depuis l'interface, enregistrement d'un média — aucune donnée de test créée.
+- [ ] Limites : les textes modifiés dans le Studio ne sont pas reportés dans le brouillon ; le plan vidéo généré est une séquence muette de 8 s, pas le montage du script ; pas d'ordre explicite des slides enregistrées (ordre de création).

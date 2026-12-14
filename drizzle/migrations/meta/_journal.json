@@ -239,6 +239,13 @@
       "when": 1796398095702,
       "tag": "0033_commercial_offers_audience_access",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797282851810,
+      "tag": "0034_growth_video_jobs",
+      "breakpoints": true
     }
   ]
 }

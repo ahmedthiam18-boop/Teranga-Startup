@@ -20,9 +20,9 @@ export const audiences = [
 ] as const;
 export const statuses: Record<string, string> = {
   draft: "Brouillon",
-  pending: "En attente",
-  approved: "Approuvé",
-  rejected: "Rejeté",
+  pending: "À valider",
+  approved: "Validé",
+  rejected: "Refusé",
   executed: "Exécuté",
 };
 export const proposalSchema = z

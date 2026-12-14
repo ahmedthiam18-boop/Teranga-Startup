@@ -29,6 +29,12 @@ vi.mock("@/components/growth/Acquisition", () => ({
   WeeklyCalendar: () => null,
   AcquisitionPerformance: () => null,
 }));
+vi.mock("@/components/growth/Studio", () => ({ Studio: () => null }));
+vi.mock("@/components/growth/MediaLibrary", () => ({
+  MediaLibrary: () => null,
+  CentralMediaLibrary: () => null,
+}));
+vi.mock("@/components/growth/ChannelPreview", () => ({ ChannelPreview: () => null }));
 import { GrowthWorkspace } from "@/components/growth/Workspace";
 
 afterEach(() => {

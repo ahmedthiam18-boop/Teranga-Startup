@@ -15,6 +15,8 @@ import {
 import { generateGrowth } from "@/lib/growth/ai.functions";
 import type { z } from "zod";
 import { channelFormats, pillars } from "@/lib/growth/acquisition";
+import { parseGenerated } from "@/lib/growth/channel-guide";
+import { ChannelPreview } from "./ChannelPreview";
 import {
   manualDraft,
   manualTemplates,
@@ -93,7 +95,14 @@ export function ProposalEditor({
       const result = await generate({ data: parsed.data });
       if (result.error) setError(result.error);
       else {
-        update("body", result.text);
+        const parsed = parseGenerated(result.text);
+        setForm((previous) => ({
+          ...previous,
+          body: parsed.body,
+          hook: parsed.hook || previous.hook,
+          hashtags: parsed.hashtags || previous.hashtags,
+          visual_brief: parsed.visual_brief || previous.visual_brief,
+        }));
         toast.success("Proposition générée, non enregistrée.");
       }
     } catch (err) {
@@ -330,8 +339,21 @@ export function ProposalEditor({
           onChange={(e) => update("body", e.target.value)}
         />
       </label>
+      {form.task_type === "Contenu" && (
+        <ChannelPreview
+          channel={form.channel}
+          format={form.format}
+          hook={form.hook}
+          body={form.body}
+          hashtags={form.hashtags}
+          task={task ? { id: task.id, revision: task.revision } : undefined}
+        />
+      )}
       {(task?.status === "approved" || task?.status === "pending") && (
-        <p className="text-sm text-sunset">Toute modification annule l’approbation précédente.</p>
+        <p className="text-sm text-sunset">
+          Toute modification annule la validation précédente et exige une nouvelle validation
+          humaine.
+        </p>
       )}
       {error && (
         <p role="alert" className="text-sm text-destructive">

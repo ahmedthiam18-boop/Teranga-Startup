@@ -99,3 +99,52 @@ export const extensionFor = (mime: string) => (mime.startsWith("video/mp4") ? "m
 /** Studio may only start from a draft; transfers stay limited to approved revisions. */
 export const videoEligible = (t: Pick<GrowthTask, "channel"> & { format?: string | null }) =>
   t.channel === "TikTok" || t.format === "Reel" || t.format === "Story";
+
+/** Safe margin of every exported visual, in pixels on a 1080 px wide canvas. */
+export const VISUAL_MARGIN = 80;
+export type Box = { x: number; y: number; w: number; h: number };
+/** Editorial grid: official logo top-left, optional image block, text column, CTA anchored at the bottom margin. */
+export function visualLayout(w: number, h: number, hasImage: boolean) {
+  const m = VISUAL_MARGIN;
+  const logo: Box = { x: m, y: m - 16, w: 252, h: 100 };
+  const image: Box | null = hasImage
+    ? { x: m, y: logo.y + logo.h + 44, w: w - 2 * m, h: Math.round(h * 0.4) }
+    : null;
+  const cta: Box = { x: m, y: h - m - 88, w: w - 2 * m, h: 88 };
+  const top = image ? image.y + image.h + 56 : Math.max(logo.y + logo.h + 120, Math.round(h * 0.3));
+  const text: Box = { x: m, y: top, w: w - 2 * m, h: cta.y - 48 - top };
+  return { logo, image, text, cta };
+}
+
+/** Wraps text at the largest size that fits `maxLines`; the last line gets an ellipsis when it still overflows. */
+export function fitLines(
+  measure: (text: string, size: number) => number,
+  text: string,
+  maxWidth: number,
+  maxLines: number,
+  sizes: number[],
+) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  let best = { size: sizes[sizes.length - 1] ?? 32, lines: [] as string[], truncated: false };
+  if (!words.length || maxLines < 1) return best;
+  for (const size of sizes) {
+    const lines: string[] = [];
+    let line = "";
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (line && measure(test, size) > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else line = test;
+    }
+    lines.push(line);
+    best = { size, lines, truncated: lines.length > maxLines };
+    if (!best.truncated && lines.every((l) => measure(l, size) <= maxWidth)) return best;
+  }
+  const kept = best.lines.slice(0, maxLines);
+  let last = `${kept[maxLines - 1] ?? ""}…`;
+  while (last.length > 2 && measure(last, best.size) > maxWidth)
+    last = `${last.slice(0, -2).trimEnd()}…`;
+  kept[maxLines - 1] = last;
+  return { size: best.size, lines: kept, truncated: true };
+}

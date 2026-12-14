@@ -35,7 +35,8 @@ import { useIsAdmin } from "@/lib/auth";
 import { channels, statuses, type GrowthTask, type taskTypes } from "@/lib/growth/schema";
 import { ProposalEditor } from "./ProposalEditor";
 import { Studio } from "./Studio";
-import { MediaLibrary } from "./MediaLibrary";
+import { CentralMediaLibrary, MediaLibrary } from "./MediaLibrary";
+import { ChannelPreview } from "./ChannelPreview";
 import {
   AcquisitionGenerator,
   AcquisitionProfile,
@@ -314,6 +315,18 @@ export function GrowthWorkspace() {
               </select>
             </div>
           )}
+          {view.id === "content" && (
+            <CentralMediaLibrary
+              channel={libraryChannel}
+              onOpenDraft={(id) => {
+                const draft = data.tasks.find((t) => t.id === id);
+                if (draft) {
+                  setLibraryQuery(draft.title);
+                  setLibraryStatus("all");
+                }
+              }}
+            />
+          )}
           {view.id === "campaigns" && (
             <AcquisitionGenerator data={data} busy={busy} mutate={mutate} />
           )}
@@ -373,7 +386,12 @@ export function GrowthWorkspace() {
               IA en pause : {data.settings.ai_pause_reason}
             </p>
           )}
-          {view.id === "studio" && <Studio tasks={data.tasks} />}
+          {view.id === "studio" && (
+            <Studio
+              tasks={data.tasks}
+              ai={{ configured: data.aiConfigured, paused: data.settings?.ai_pause_reason ?? null }}
+            />
+          )}
           {view.id === "calendar" && <WeeklyCalendar data={data} busy={busy} mutate={mutate} />}
           {view.id === "analytics" && <Analytics data={data} busy={busy} mutate={mutate} />}
           {view.id === "settings" && (
@@ -412,7 +430,27 @@ export function GrowthWorkspace() {
                       </span>
                     </div>
                     <p className="text-sm text-muted-foreground">{task.objective}</p>
-                    {(view.id === "content" || view.id === "approvals") && <MediaLibrary key={`${task.id}-${task.revision}`} task={task} />}
+                    {(view.id === "content" || view.id === "approvals") && (
+                      <MediaLibrary key={`${task.id}-${task.revision}`} task={task} />
+                    )}
+                    {task.task_type === "Contenu" &&
+                      (view.id === "content" || view.id === "approvals") && (
+                        <details>
+                          <summary className="cursor-pointer text-sm font-medium text-primary">
+                            Aperçu {task.channel}
+                          </summary>
+                          <div className="mt-3">
+                            <ChannelPreview
+                              channel={task.channel}
+                              format={task.format}
+                              hook={task.hook}
+                              body={task.body}
+                              hashtags={task.hashtags}
+                              task={{ id: task.id, revision: task.revision }}
+                            />
+                          </div>
+                        </details>
+                      )}
                     {task.body && (
                       <details>
                         <summary className="cursor-pointer text-sm font-medium text-primary">

@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { generateGrowth } from "@/lib/growth/ai.functions";
-import { proposalSchema, type GrowthTask } from "@/lib/growth/schema";
+import { proposalSchema, statuses } from "@/lib/growth/schema";
+import { parseGenerated } from "@/lib/growth/channel-guide";
 import {
   channels,
   formats,
@@ -136,7 +137,7 @@ export function AcquisitionGenerator({ data, busy, mutate }: Props) {
         const result = await generate({ data: proposal });
         if (result.error) throw new Error(result.error);
         if (!result.text.trim()) throw new Error("Aucun contenu renvoyé.");
-        await mutate({ action: "save", proposal: { ...proposal, body: result.text } });
+        await mutate({ action: "save", proposal: { ...proposal, ...parseGenerated(result.text) } });
         setSaved((previous) => [...previous, channel]);
       }
     } catch (err) {
@@ -197,8 +198,9 @@ export function AcquisitionGenerator({ data, busy, mutate }: Props) {
         ))}
       </fieldset>
       <p className="text-sm text-muted-foreground">
-        TikTok : script vidéo courte uniquement. Stories et autres formats non vérifiés. Chaque
-        canal crée son propre brouillon, jamais une publication.
+        Chaque canal reçoit un texte propre (longueur, ton, structure), avec accroche, hashtags et
+        brief visuel, enregistré comme brouillon distinct — jamais une publication. TikTok : script
+        vidéo courte uniquement.
       </p>
       {!data.aiConfigured && (
         <p role="alert" className="text-destructive">
@@ -237,6 +239,9 @@ export function WeeklyCalendar({ data, busy, mutate }: Props) {
   const [error, setError] = useState("");
   const slots = weekSlots(start);
   const monday = slots[0];
+  const filled = slots.filter((d) =>
+    data.calendar.some((c) => c.planned_at.slice(0, 10) === d),
+  ).length;
   const sunday = monday
     ? new Date(new Date(`${monday}T00:00:00Z`).getTime() + 6 * 86400000).toISOString().slice(0, 10)
     : "";
@@ -255,6 +260,15 @@ export function WeeklyCalendar({ data, busy, mutate }: Props) {
           />
         </label>
       </div>
+      <p role="status" className="border-l-2 border-gold pl-4 text-sm">
+        <span className="font-semibold">
+          {filled} / {WEEKLY_TARGET} créneaux préparés
+        </span>{" "}
+        cette semaine
+        {filled < WEEKLY_TARGET
+          ? ` · ${WEEKLY_TARGET - filled} publication(s) à planifier pour tenir la cadence.`
+          : " · cadence hebdomadaire couverte."}
+      </p>
       <p className="text-sm text-muted-foreground">
         Dates de préparation à Dakar (UTC), sans envoi automatique. Les déclinaisons d’un même sujet
         peuvent partager un créneau.
@@ -282,8 +296,13 @@ export function WeeklyCalendar({ data, busy, mutate }: Props) {
                 const t = data.tasks.find((t) => t.id === c.task_id);
                 return (
                   <p key={c.id} className="break-words text-sm">
-                    {t?.title ?? "Contenu indisponible"} · {t?.channel} ·{" "}
-                    {c.planned_at.slice(11, 16)}
+                    {t?.title ?? "Contenu indisponible"} · {t?.channel} · {t?.format} ·{" "}
+                    {c.planned_at.slice(11, 16)} ·{" "}
+                    <span className="font-medium">
+                      {t?.manual_published_at
+                        ? "Publié manuellement"
+                        : (statuses[t?.status ?? ""] ?? "État inconnu")}
+                    </span>
                   </p>
                 );
               })}

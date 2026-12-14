@@ -1155,6 +1155,60 @@ export type Database = {
         }
         Relationships: []
       }
+      growth_video_jobs: {
+        Row: {
+          author_id: string
+          created_at: string
+          duration_seconds: number
+          error: string
+          id: string
+          media_id: string | null
+          model: string
+          prompt: string
+          provider_job_id: string
+          status: string
+          task_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          created_at?: string
+          duration_seconds: number
+          error?: string
+          id?: string
+          media_id?: string | null
+          model: string
+          prompt: string
+          provider_job_id: string
+          status?: string
+          task_id: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          duration_seconds?: number
+          error?: string
+          id?: string
+          media_id?: string | null
+          model?: string
+          prompt?: string
+          provider_job_id?: string
+          status?: string
+          task_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_video_jobs_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "growth_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       insights_daily_counters: {
         Row: {
           day: string
